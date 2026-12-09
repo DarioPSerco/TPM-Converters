@@ -316,3 +316,63 @@ def test_polarisation_channels_schema_values():
     assert polarisation_channels(["VV", "VH", "HV", "HH"]) == "HH, HV, VH, VV"
     with pytest.raises(Exception):
         polarisation_channels(["HH", "VV", "HV"])
+
+
+def test_lineage_fixed_values_per_spec(tmp_path):
+    """Check report DAMPS.ACR.FCR.005: Table 18 fixes the processStep
+    description in upper case; the specialization edition is 1.01."""
+    work = tmp_path / "work"
+    work.mkdir()
+    _, _, feature = _feature(HIM_H5, HIM_EO_NAME, work)
+    step = feature["properties"]["productInformation"]["resourceLineage"][0]["processStep"][0]
+    assert step["description"] == "EOPF-EOS Converter for COSMO-SKYMED"
+    assert step["reference"][0]["title"] == "EOPF-EOS Specialization for COSMO-SkyMed products"
+    assert step["reference"][0]["edition"] == "1.01"
+
+
+def test_ground_range_quicklook_mirrored_to_map(tmp_path):
+    """Check report DAMPS.ACR.FCR.005: the HIMAGE DGM is descending and
+    right-looking, so its first column (NEAR) is the east edge. The overview
+    must be flipped east-west to match the footprint; lines stay (EARLY is
+    north for a descending pass)."""
+    work = tmp_path / "work"
+    work.mkdir()
+    prod, _ = _extract(HIM_H5, work)
+    assert prod.preview_flips() == (False, True)
+
+    png = tmp_path / ("%s.PNG" % HIM_EO_NAME)
+    prod.writeQuicklook(str(png))
+    import numpy as np
+    from PIL import Image
+    native = np.arange(48, dtype=np.uint8).reshape(6, 8)
+    expected = product_cosmoskymed.Product_CosmoSkymed._to_uint8(native)[:, ::-1]
+    with Image.open(png) as im:
+        assert np.array_equal(np.asarray(im), expected)
+
+
+def test_geocoded_quicklook_not_flipped(tmp_path):
+    """A GEC product is already north up / east right: no flip."""
+    work = tmp_path / "work"
+    work.mkdir()
+    prod, _ = _extract(GEC_TGZ, work)
+    assert prod.preview_flips() == (False, False)
+
+
+def test_quicklook_flips_follow_corners(tmp_path):
+    """Ascending right-looking: first line is south, first column west."""
+    work = tmp_path / "work"
+    work.mkdir()
+    prod, _ = _extract(HIM_H5, work)
+    prod.image_attrs = dict(prod.image_attrs)
+    prod.image_attrs.update({
+        "Top Left Geodetic Coordinates": [40.0, 10.0, 0.0],
+        "Top Right Geodetic Coordinates": [40.1, 10.6, 0.0],
+        "Bottom Right Geodetic Coordinates": [40.5, 10.5, 0.0],
+        "Bottom Left Geodetic Coordinates": [40.4, 9.9, 0.0],
+        "Lines Order": "EARLY-LATE",
+        "Columns Order": "NEAR-FAR",
+    })
+    assert prod.preview_flips() == (True, False)
+    # a quicklook stored in the reverse column order toggles the column flip
+    prod.quicklook_attrs = {"Quick Look Columns Order": "FAR-NEAR"}
+    assert prod.preview_flips() == (True, True)

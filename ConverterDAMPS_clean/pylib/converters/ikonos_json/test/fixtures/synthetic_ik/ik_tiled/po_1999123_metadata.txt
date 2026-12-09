@@ -1,0 +1,109 @@
+Version Number: 2.0
+======================================================================
+Company Information
+   Address
+      GeoEye (SYNTHETIC)
+======================================================================
+Product Order Metadata
+   Creation Date: 2003-03-05
+   Product Order Number: 1999123
+   Customer Project Name: EOPF-EOS test
+   Ground Station ID: PGS
+   Product Order Area (Geographic Coordinates)
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1526100900 degrees
+      Longitude: -66.4429126400 degrees
+      Coordinate: 2
+      Latitude: -24.1512926300 degrees
+      Longitude: -66.3655104800 degrees
+      Coordinate: 3
+      Latitude: -24.2290437400 degrees
+      Longitude: -66.3639118600 degrees
+      Coordinate: 4
+      Latitude: -24.2303659700 degrees
+      Longitude: -66.4413608600 degrees
+   Sensor Type: Satellite
+   Processing Level: Standard Geometrically Corrected
+   Image Type: PAN/MSI
+   Interpolation Method: Cubic Convolution
+   Stereo: Mono
+   Mosaic: No
+   Map Projection: Geographic (Lat/Long)
+   Datum: WGS84
+   Product Order Pixel Size: 1.0000000000 meters
+   Product Media Format: GeoTIFF
+   Bits per Pixel per Band: 11 bits per pixel
+======================================================================
+Source Image Metadata
+   Number of Source Images: 1
+   Source Image ID: 2023010112131400000011606100
+   Product Image ID: 000
+   Sensor: IKONOS-2
+   Acquired Nominal GSD
+      Cross Scan: 0.84 meters
+      Along Scan: 0.86 meters
+   Scan Azimuth: 179.98 degrees
+   Scan Direction: Reverse
+   Nominal Collection Azimuth: 120.5 degrees
+   Nominal Collection Elevation: 65.0 degrees
+   Sun Angle Azimuth: 140.25 degrees
+   Sun Angle Elevation: 48.5 degrees
+   Acquisition Date/Time: 2003-03-01 10:51 GMT
+======================================================================
+Product Space Metadata
+   Number of Image Components: 2
+   Product MBR Geographic Coordinates
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1526100900 degrees
+      Longitude: -66.4429126400 degrees
+      Coordinate: 2
+      Latitude: -24.1512926300 degrees
+      Longitude: -66.3655104800 degrees
+      Coordinate: 3
+      Latitude: -24.2290437400 degrees
+      Longitude: -66.3639118600 degrees
+      Coordinate: 4
+      Latitude: -24.2303659700 degrees
+      Longitude: -66.4413608600 degrees
+======================================================================
+Product Component Metadata
+   Number of Components: 2
+   Component ID: 0000000
+   Product Image ID: 000
+   Component File Name: po_1999123_pan_0000000.tif po_1999123_blu_0000000.tif po_1999123_grn_0000000.tif po_1999123_red_0000000.tif po_1999123_nir_0000000.tif
+   Component Geographic Corner Coordinates
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1526100900 degrees
+      Longitude: -66.4429126400 degrees
+      Coordinate: 2
+      Latitude: -24.1512926300 degrees
+      Longitude: -66.3655104800 degrees
+      Coordinate: 3
+      Latitude: -24.1901681800 degrees
+      Longitude: -66.3647111700 degrees
+      Coordinate: 4
+      Latitude: -24.1914880300 degrees
+      Longitude: -66.4421367500 degrees
+   Percent Component Cloud Cover: 10
+   Component ID: 0010000
+   Product Image ID: 000
+   Component File Name: po_1999123_pan_0010000.tif po_1999123_blu_0010000.tif po_1999123_grn_0010000.tif po_1999123_red_0010000.tif po_1999123_nir_0010000.tif
+   Component Geographic Corner Coordinates
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1914880300 degrees
+      Longitude: -66.4421367500 degrees
+      Coordinate: 2
+      Latitude: -24.1901681800 degrees
+      Longitude: -66.3647111700 degrees
+      Coordinate: 3
+      Latitude: -24.2290437400 degrees
+      Longitude: -66.3639118600 degrees
+      Coordinate: 4
+      Latitude: -24.2303659700 degrees
+      Longitude: -66.4413608600 degrees
+   Percent Component Cloud Cover: 30
+======================================================================

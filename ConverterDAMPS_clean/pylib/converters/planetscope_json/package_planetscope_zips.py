@@ -59,7 +59,7 @@ def package_one(mf):
         out.name, item_id, len(files), ptype, browse.name))
     with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED, allowZip64=True) as zf:
         zf.write(mf, "%s.JSON" % product)
-        zf.write(browse, "preview/overviews/%s.PNG" % product)
+        zf.write(browse, "previews/overviews/%s.PNG" % product)
         for p in files:
             zf.write(p, "measurements/%s" % p.relative_to(native).as_posix())
     print("   done  %.1f MB" % (out.stat().st_size / 1e6))

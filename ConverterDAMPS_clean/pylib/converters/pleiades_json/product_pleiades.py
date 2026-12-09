@@ -40,13 +40,15 @@ PRODUCT_TYPES = {'L1APRI_PAN', 'L3_ORT_PAN', 'L1APRI_MS_', 'L3_ORT_MS_',
                  'L1APRI_BDL', 'L2_PRO_BDL', 'L3_ORT_BDL'}
 OPERATIONAL_MODE = {'PAN': 'PAN', 'MS': 'MS', 'PSH': 'MS'}
 
-# spec Tables 15 / 16, in metres. The PSH NIR row of Table 15 repeats the
-# VNIR bounds (480-820 nm), an edit left-over: the NIR band of the MS rows
-# (775-915 nm) is used.
+# spec Tables 15 / 16, in metres. The PSH NIR row of Table 15 gives
+# 480-820 nm (same bounds as VNIR); it is applied as written, as required
+# by the ACRI-ST check report DAMPS.ACR.FCR.007 (issue 2.1). The MS / BDL
+# NIR row keeps the 775-915 nm band of Table 16.
 VNIR = ('VNIR', ((480e-09, 820e-09),))
 VIS = ('VIS', ((450e-09, 530e-09), (510e-09, 590e-09), (620e-09, 700e-09)))
 NIR = ('NIR', ((775e-09, 915e-09),))
-SPECTRAL_RANGES = {'PAN': (VNIR,), 'MS': (VIS, NIR), 'PSH': (VNIR, VIS, NIR)}
+NIR_PSH = ('NIR', ((480e-09, 820e-09),))
+SPECTRAL_RANGES = {'PAN': (VNIR,), 'MS': (VIS, NIR), 'PSH': (VNIR, VIS, NIR_PSH)}
 
 # bundle components in the example's order, with their overview suffix
 BUNDLE_ORDER = ('MS', 'PAN')

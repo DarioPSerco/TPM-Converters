@@ -1,0 +1,243 @@
+{
+  "type": "Feature",
+  "id": "AL1_OPER_L0_MD1_PAN_20230101T121314_20230101T121417_0000",
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      
+        [
+          [
+            -66.44291264,
+            -24.15261009
+          ],
+          [
+            -66.44136086,
+            -24.23036597
+          ],
+          [
+            -66.36391186,
+            -24.22904374
+          ],
+          [
+            -66.36551048,
+            -24.15129263
+          ],
+          [
+            -66.44291264,
+            -24.15261009
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -66.44291264,
+            -24.15261009
+          ],
+          [
+            -66.44136086,
+            -24.23036597
+          ],
+          [
+            -66.36391186,
+            -24.22904374
+          ],
+          [
+            -66.36551048,
+            -24.15129263
+          ],
+          [
+            -66.44291264,
+            -24.15261009
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            -66.44291264,
+            -24.15261009
+          ],
+          [
+            -66.44136086,
+            -24.23036597
+          ],
+          [
+            -66.36391186,
+            -24.22904374
+          ],
+          [
+            -66.36551048,
+            -24.15129263
+          ],
+          [
+            -66.44291264,
+            -24.15261009
+          ]
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "AL1_OPER_L0_MD1_PAN_20230101T121314_20230101T121417_0000",
+    "date": "2016-05-01T14:46:06.800Z/2016-05-01T14:46:06.800Z",
+    "created": "2021-02-01T15:30:23.000Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "ALOS-1",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "PRISM",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "acquisitionType": "NOMINAL",
+            "acquisitionStation": "HAJ",
+            "beginningDateTime": "2016-05-01T14:46:06.800Z",
+            "endingDateTime": "2016-05-01T14:46:06.800Z",
+            "operationalMode": "PAN",
+            "resolution": 2.5,
+            "orbitNumber": 53,
+            "orbitDirection": "ASCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25,
+              "illuminationElevationAngle": 230
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 5.2e-07,
+                "endWavelength": 7.7e-07,
+                "discreteWavelengths": [
+                  6.45e-07
+                ]
+              }
+            ]
+          },
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "2016-05-01T14:46:06.800Z",
+            "endingDateTime": "2016-05-01T14:46:06.800Z",
+            "orbitNumber": 53,
+            "orbitDirection": "ASCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25,
+              "illuminationElevationAngle": 230
+            }
+          },
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "2016-05-01T14:46:06.800Z",
+            "endingDateTime": "2016-05-01T14:46:06.800Z",
+            "orbitNumber": 53,
+            "orbitDirection": "ASCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25,
+              "illuminationElevationAngle": 230
+            }
+          },
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "2016-05-01T14:46:06.800Z",
+            "endingDateTime": "2016-05-01T14:46:06.800Z",
+            "orbitNumber": 53,
+            "orbitDirection": "ASCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25,
+              "illuminationElevationAngle": 230
+            }
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 627642676,
+      "productType": "L0_MD1_PAN",
+      "timeliness": "NOMINAL",
+      "processingDate": "2020-05-01T14:46:06.800Z",
+      "processingLevel": "0",
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for ALOS-1",
+              "stepDateTime": {
+                "created": "2021-02-01T15:30:23.000Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for ALOS-1 Optical products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "<Native product name>"
+                  },
+                  "processedLevel": {
+                    "code": "L0"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "<EOPF-EOS Converter name>",
+                  "edition": "<EOPF-EOS Converter version>"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "AL1_OPER_L0_MD1_PAN_20230101T121314_20230101T121417_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/<native_product>",
+          "type": "application/octet-stream",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/AL1_OPER_L0_MD1_PAN_20230101T121314_20230101T121417_0000.JPG",
+          "type": "image/jpeg",
+          "title": "Preview Image",
+          "category": "OVERVIEW"
+        }
+      ],
+      "quality": [
+        {
+          "href": "/quality/<inventory>.CSV",
+          "type": "text/csv",
+          "title": "<inventory>.CSV",
+          "category": "QUALITY"
+        }
+      ]
+    }
+  }
+}

@@ -9,21 +9,18 @@ id - the same rule the packager uses to fill measurements/. Planet ships no
 asset XML for SkySat: every metadata value comes from the item JSON, the CRS
 from the GeoTIFF GeoKeys.
 
-Supported product types (EOPF-EOS specialization for SkySat, Tables 2 and 3):
+Product types (EOPF-EOS specialization for SkySat 1.01, section 1.1 and
+Table 2): every SkySat product is a bundle.
 
-SkySatScene item, keyed by the main image asset (first hit in SCENE_ASSETS):
-L3_ORT_PSH: <id>_pansharpened.tif                           4-band pansharpened
-L3_ORT_MS_: <id>_analytic_SR.tif / _analytic.tif / _analytic_dn.tif
-L3_ORTVMS_: <id>_visual.tif                                 3-band visual
-L3_ORT_PAN: <id>_panchromatic.tif / _panchromatic_dn.tif
-L1BBDN_MSP: <id>_basic_panchromatic[_dn].tif (+ _basic_analytic[_dn].tif)
-L1BBDN_MS_: <id>_basic_analytic[_dn].tif
-L1ABDN_PAN: <id>_basic_l1a_panchromatic_dn.tif              super resolution
+SYNORT_BDL: SkySatScene item. Ortho and basic assets.
+L3_ORT_BDL: SkySatCollect item. Ortho assets only.
 
-SkySatCollect item -> SYNORT_BDL, one component per image kind found
-(BUNDLE_COMPONENTS): 3-band pansharpened (visual), 4-band pansharpened,
-4-band analytic, panchromatic. Each component gets its own
-acquisitionParameters entry, measurements link and overview.
+One component per image kind found (COMPONENTS, spec Table 2 / Table 14):
+3-band pansharpened (visual), 4-band pansharpened, 4-band analytic,
+panchromatic, and for a scene the basic analytic, basic panchromatic and
+basic L1A panchromatic images. Each component gets its own
+acquisitionParameters entry and measurements link; the product has one
+overview <package name>.PNG (spec section 4).
 """
 import json
 import os
@@ -37,13 +34,14 @@ from eoSip_converter.base import processInfo as pinfo
 from eoSip_converter.esaProducts import formatUtils, metadata, product_EOSIP
 from eoSip_converter.esaProducts.product_directory import Product_Directory
 
-__version__ = '1.0.0'
+__version__ = '1.1.0'
 
 METADATA_SUFFIX = "_metadata.json"
 
 ITEM_TYPE_SCENE = "SkySatScene"
 ITEM_TYPE_COLLECT = "SkySatCollect"
-BUNDLE_TYPECODE = 'SYNORT_BDL'
+# spec section 1.1: the Scene bundle and the Collect bundle
+TYPECODES = {ITEM_TYPE_SCENE: 'SYNORT_BDL', ITEM_TYPE_COLLECT: 'L3_ORT_BDL'}
 
 # custom metadata keys (mission-local, like PlanetScope's)
 ITEM_ID = 'item_id'
@@ -60,64 +58,44 @@ IMAGE_KINDS = {
     'PAN': (1, (0, 0, 0)),
 }
 
-# SkySatScene main image assets, in order of preference: (regex on the file
-# name after the item id, product type, native level, image kind). The
-# regexes are anchored at the item id, so '_analytic' never matches
-# '_basic_analytic'.
-SCENE_ASSETS = (
-    (r"_pansharpened\.tiff?$", 'L3_ORT_PSH', 'L3B', 'PSH4B'),
-    (r"_analytic_sr\.tiff?$", 'L3_ORT_MS_', 'L3B', 'MS4B'),
-    (r"_analytic\.tiff?$", 'L3_ORT_MS_', 'L3B', 'MS4B'),
-    (r"_analytic_dn\.tiff?$", 'L3_ORT_MS_', 'L3B', 'MS4B'),
-    (r"_visual\.tiff?$", 'L3_ORTVMS_', 'L3B', 'PSH3B'),
-    (r"_panchromatic\.tiff?$", 'L3_ORT_PAN', 'L3B', 'PAN'),
-    (r"_panchromatic_dn\.tiff?$", 'L3_ORT_PAN', 'L3B', 'PAN'),
-    (r"_basic_panchromatic(_dn)?\.tiff?$", 'L1BBDN_MSP', 'L1B', 'PAN'),
-    (r"_basic_analytic(_dn)?\.tiff?$", 'L1BBDN_MS_', 'L1B', 'MS4B'),
-    (r"_basic_l1a_panchromatic_dn\.tiff?$", 'L1ABDN_PAN', 'L1A', 'PAN'),
-)
-# L1BBDN_MSP is the panchromatic + 4-band basic scene: the basic analytic
-# image, when delivered too, is a second measurements link
-MSP_COMPANION = r"_basic_analytic(_dn)?\.tiff?$"
-
 # visual assets are colour-balanced 8-bit RGB, used as-is for the overview
 VISUAL_ASSET = r"_visual\.tiff?$"
 
-# spec Table 3 / Table 16, in this order (the specialization example's):
-# (component, preview suffix, asset regexes in preference order,
-#  operationalMode, spectral ranges)
-BUNDLE_COMPONENTS = (
-    ('PSH3B', '_PSH3B', (r"_visual\.tiff?$",), 'MS', ('VNIR', 'VIS')),
-    ('PSH4B', '_PSH4B', (r"_pansharpened\.tiff?$",), 'MS', ('VNIR', 'VIS', 'NIR')),
-    ('MS4B', '_MS', (r"_analytic_sr\.tiff?$", r"_analytic\.tiff?$", r"_analytic_dn\.tiff?$"),
-     'MS4B', ('VIS', 'NIR')),
-    ('PAN', '_PAN', (r"_panchromatic\.tiff?$", r"_panchromatic_dn\.tiff?$"), 'PAN', ('VNIR',)),
+# spec Table 2 (assets, operational mode) and Table 14 (spectral ranges),
+# in the specialization example's order: (image kind, asset regexes in
+# preference order, operationalMode, spectral ranges, ortho). The regexes
+# are matched on the file name after the item id, so '_analytic' never
+# matches '_basic_analytic'. Basic (not ortho) assets come with SkySatScene
+# items only.
+COMPONENTS = (
+    ('PSH3B', (VISUAL_ASSET,), 'MS', ('VNIR', 'VIS'), True),
+    ('PSH4B', (r"_pansharpened\.tiff?$",), 'MS', ('VNIR', 'VIS', 'NIR'), True),
+    ('MS4B', (r"_analytic_sr\.tiff?$", r"_analytic\.tiff?$", r"_analytic_dn\.tiff?$"),
+     'MS4B', ('VIS', 'NIR'), True),
+    # the calibrated ortho panchromatic asset is named <id>_ortho_panchromatic.tif
+    # in real deliveries (Planet asset ortho_panchromatic)
+    ('PAN', (r"_ortho_panchromatic\.tiff?$", r"_panchromatic\.tiff?$", r"_panchromatic_dn\.tiff?$"),
+     'PAN', ('VNIR',), True),
+    ('MS4B', (r"_basic_analytic\.tiff?$", r"_basic_analytic_dn\.tiff?$"),
+     'MS4B', ('VIS', 'NIR'), False),
+    ('PAN', (r"_basic_panchromatic\.tiff?$", r"_basic_panchromatic_dn\.tiff?$"),
+     'PAN', ('VNIR',), False),
+    ('PAN', (r"_basic_l1a_panchromatic_dn\.tiff?$",), 'PAN', ('VNIR',), False),
 )
 
-# spec Table 2 (operationalMode) and Table 15 (spectral ranges) per
-# non-bundle product type
-PRODUCT_TYPES = {
-    'L1ABDN_PAN': ('PAN', ('VNIR',)),
-    'L1BBDN_MS_': ('MS4B', ('VIS', 'NIR')),
-    'L1BBDN_MSP': ('MS', ('VNIR', 'VIS', 'NIR')),
-    'L3_ORTVMS_': ('MS', ('VIS',)),
-    'L3_ORT_PSH': ('MS', ('VNIR', 'VIS', 'NIR')),
-    'L3_ORT_MS_': ('MS', ('VIS', 'NIR')),
-    'L3_ORT_PAN': ('PAN', ('VNIR',)),
-}
+# spec Table 10
+OPERATIONAL_MODES = ('MS', 'MS4B', 'PAN')
 
-# spec Table 11
-OPERATIONAL_MODES = ('MS3B', 'MS4B', 'MS', 'PAN')
-
-# spec Tables 15 and 16, in metres: band (start, end) per spectral range
+# spec Table 14, in metres: band (start, end) per spectral range
 SPECTRAL_RANGES = {
     'VNIR': [(450e-9, 900e-9)],
     'VIS': [(450e-9, 515e-9), (515e-9, 595e-9), (605e-9, 695e-9)],
     'NIR': [(740e-9, 900e-9)],
 }
 
-# native level -> processingLevel (spec Table 18); the bundle is ortho
-PROCESSING_LEVEL = {'L1A': '1A', 'L1B': '1B', 'L3B': '3', 'SYN': '3'}
+# processingLevel (spec Table 16) and processedLevel code (Table 17): the
+# only allowed value
+PROCESSING_LEVEL = 'SYN'
 
 OVERVIEW_MAX_SIZE = 1000
 
@@ -172,7 +150,7 @@ def media_type_of(filename):
 
 
 def wavelengths(spectral_ranges):
-    """spec Tables 15 / 16 rows: one entry per spectral range, start / end
+    """spec Table 14 rows: one entry per spectral range, start / end
     the outer bounds of its bands, discreteWavelengths the band centres (the
     specialization example's encoding)."""
     out = []
@@ -226,17 +204,15 @@ class Product_Skysat(Product_Directory):
             raise Exception("unsupported SkySat item_type: '%s' in %s" % (self.item_type, path))
 
         self.files = item_files(self.EO_FOLDER, self.item_id)
-        self.typecode = None
-        self.native_level = None
-        # one dict per acquisitionParameters entry / measurements image /
-        # overview: kind, file (absolute), operationalMode, spectral ranges,
-        # preview suffix ('' outside the bundle)
-        self.components = []
-        self.measurement_files = []
-        if self.item_type == ITEM_TYPE_COLLECT:
-            self._select_bundle_assets()
-        else:
-            self._select_scene_assets()
+        self.typecode = TYPECODES[self.item_type]
+        # one dict per acquisitionParameters entry / measurements image:
+        # kind, file (absolute), operationalMode, spectral ranges, ortho
+        self.components = self._select_components()
+        self.measurement_files = [c['file'] for c in self.components]
+        # the single overview: the visual asset when delivered, else the
+        # first component's image
+        visual = [c for c in self.components if c['kind'] == 'PSH3B']
+        self.overview_component = (visual or self.components)[0]
 
         if self.debug != 0:
             print(" init class Product_Skysat (%s, %s)" % (self.item_id, self.item_type))
@@ -248,46 +224,23 @@ class Product_Skysat(Product_Directory):
         regex = re.compile(pattern, re.IGNORECASE)
         return [f for f in self.files if regex.match(os.path.basename(f)[len(self.item_id):])]
 
-    def _no_image(self, wanted):
-        return Exception("no supported SkySat %s image asset for item %s (%s) in %s; files: %s"
-                         % (wanted, self.item_id, self.item_type, self.EO_FOLDER,
-                            ", ".join(os.path.basename(f) for f in self.files) or "none"))
-
-    def _select_scene_assets(self):
-        for pattern, typecode, level, kind in SCENE_ASSETS:
-            hits = self._match(pattern)
-            if hits:
-                image = hits[0]
-                self.typecode, self.native_level = typecode, level
-                break
-        else:
-            raise self._no_image("scene")
-
-        mode, ranges = PRODUCT_TYPES[self.typecode]
-        # the overview of an ortho scene comes from its visual asset when
-        # the item carries one, as for PlanetScope
-        visual = self._match(VISUAL_ASSET) if level == 'L3B' else []
-        self.components = [{'kind': kind, 'file': image, 'overview': visual[0] if visual else image,
-                            'operationalMode': mode, 'spectralRanges': ranges, 'suffix': ''}]
-        self.measurement_files = [image]
-        if self.typecode == 'L1BBDN_MSP':
-            companion = self._match(MSP_COMPANION)
-            if companion:
-                self.measurement_files.append(companion[0])
-
-    def _select_bundle_assets(self):
-        self.typecode, self.native_level = BUNDLE_TYPECODE, 'SYN'
-        for kind, suffix, patterns, mode, ranges in BUNDLE_COMPONENTS:
+    def _select_components(self):
+        ortho_only = self.item_type == ITEM_TYPE_COLLECT
+        components = []
+        for kind, patterns, mode, ranges, ortho in COMPONENTS:
+            if ortho_only and not ortho:
+                continue
             for pattern in patterns:
                 hits = self._match(pattern)
                 if hits:
-                    self.components.append({'kind': kind, 'file': hits[0], 'overview': hits[0],
-                                            'operationalMode': mode, 'spectralRanges': ranges,
-                                            'suffix': suffix})
+                    components.append({'kind': kind, 'file': hits[0], 'operationalMode': mode,
+                                       'spectralRanges': ranges, 'ortho': ortho})
                     break
-        if not self.components:
-            raise self._no_image("collect (visual / pansharpened / analytic / panchromatic)")
-        self.measurement_files = [c['file'] for c in self.components]
+        if not components:
+            raise Exception("no supported SkySat image asset for item %s (%s) in %s; files: %s"
+                            % (self.item_id, self.item_type, self.EO_FOLDER,
+                               ", ".join(os.path.basename(f) for f in self.files) or "none"))
+        return components
 
     def prop(self, name, default=None):
         value = self.properties.get(name)
@@ -325,20 +278,15 @@ class Product_Skysat(Product_Directory):
         return os.path.relpath(path, self.EO_FOLDER).replace(os.sep, "/")
 
     def overview_names(self, eo_name):
-        """Overview file names: '<package name>.PNG', or for the bundle one
-        '<package name>_<PSH3B|PSH4B|MS|PAN>.PNG' per component (spec
-        section 4)."""
-        return ["%s%s.PNG" % (eo_name, c['suffix']) for c in self.components]
+        """Overview file name: '<package name>.PNG' (spec section 4)."""
+        return ["%s.PNG" % eo_name]
 
     def writeQuicklooks(self, out_dir, eo_name):
-        """Write every overview PNG in out_dir; return their paths."""
-        paths = []
-        for component, name in zip(self.components, self.overview_names(eo_name)):
-            dest = os.path.join(out_dir, name)
-            self.writeQuicklook(component, dest)
-            paths.append(dest)
-        self.preview_paths = paths
-        return paths
+        """Write the overview PNG in out_dir; return its path in a list."""
+        dest = os.path.join(out_dir, self.overview_names(eo_name)[0])
+        self.writeQuicklook(self.overview_component, dest)
+        self.preview_paths = [dest]
+        return self.preview_paths
 
     def writeQuicklook(self, component, destPath):
         """Write one overview PNG at destPath from the component overview
@@ -351,7 +299,7 @@ class Product_Skysat(Product_Directory):
         import tifffile
         from PIL import Image
 
-        source = component['overview']
+        source = component['file']
         is_visual = re.search(VISUAL_ASSET, os.path.basename(source), re.IGNORECASE) is not None
 
         def spatial_size(level):
@@ -413,17 +361,17 @@ class Product_Skysat(Product_Directory):
     def buildTypeCode(self, processInfo):
         for component in self.components:
             if component['operationalMode'] not in OPERATIONAL_MODES:
-                raise Exception("operational mode %s not allowed (spec Table 11)"
+                raise Exception("operational mode %s not allowed (spec Table 10)"
                                 % component['operationalMode'])
-        # the main mode: the first component's (the only one outside the bundle)
+        # the main mode: the first component's
         mode = self.components[0]['operationalMode']
         self.metadata.setMetadataPair(metadata.METADATA_SENSOR_OPERATIONAL_MODE, mode)
-        self.metadata.setMetadataPair(metadata.METADATA_PROCESSING_LEVEL,
-                                      PROCESSING_LEVEL[self.native_level])
-        self.metadata.setMetadataPair(PROCESSED_LEVEL_CODE, self.native_level)
+        self.metadata.setMetadataPair(metadata.METADATA_PROCESSING_LEVEL, PROCESSING_LEVEL)
+        self.metadata.setMetadataPair(PROCESSED_LEVEL_CODE, PROCESSING_LEVEL)
         self.metadata.setMetadataPair(metadata.METADATA_TYPECODE, self.typecode)
-        print(("TYPECODE SET TO: %s (mode %s, level %s, %d component(s))"
-               % (self.typecode, mode, self.native_level, len(self.components))))
+        print(("TYPECODE SET TO: %s (mode %s, %d component(s): %s)"
+               % (self.typecode, mode, len(self.components),
+                  ", ".join(c['kind'] for c in self.components))))
 
     def extractMetadata(self, met: Optional[metadata.Metadata] = None,
                         processInfo: Optional[pinfo.processInfo] = None):
@@ -448,13 +396,13 @@ class Product_Skysat(Product_Directory):
         met.setMetadataPair(metadata.METADATA_STOP_TIME, stop.split('T')[1].rstrip('Z'))
         met.setMetadataPair(metadata.METADATA_TIME_POSITION, stop)
 
-        # native processing date (spec Table 18): when Planet published the item
+        # native processing date (spec Table 16): when Planet published the item
         processed = normalise_utc(self.prop('published') or self.prop('updated'))
         if processed is None:
             raise Exception("no 'published' / 'updated' date in %s" % self.path)
         met.setMetadataPair(metadata.METADATA_PROCESSING_TIME, processed)
 
-        # package creation date (spec Table 7): now, the conversion time
+        # package creation date (spec Table 6): now, the conversion time
         created = normalise_utc(datetime.now(timezone.utc).isoformat())
         met.setMetadataPair(CREATION_TIME, created)
         met.setMetadataPair(metadata.METADATA_DATASET_PRODUCTION_DATE, created)
@@ -488,7 +436,7 @@ class Product_Skysat(Product_Directory):
         met.setMetadataPair(metadata.METADATA_SUN_AZIMUTH, float(sun_azimuth))
         met.setMetadataPair(metadata.METADATA_SUN_ELEVATION, float(sun_elevation))
 
-        # across track incidence angle (spec Table 13): the item view angle,
+        # across track incidence angle (spec Table 12): the item view angle,
         # the off-nadir angle, the only one the item properties carry
         incidence = self.prop('view_angle')
         if incidence is None:
@@ -496,18 +444,20 @@ class Product_Skysat(Product_Directory):
         met.setMetadataPair(metadata.METADATA_INSTRUMENT_INCIDENCE_ANGLE, float(incidence))
 
         # cloud cover, percent: cloud_percent (0-100), else cloud_cover (0-1);
-        # optional (spec Table 20), left out when the item has neither
+        # optional (spec Table 18), left out when the item has neither
         cloud = self.prop('cloud_percent')
         if cloud is None and self.prop('cloud_cover') is not None:
             cloud = float(self.prop('cloud_cover')) * 100.0
         if cloud is not None:
             met.setMetadataPair(metadata.METADATA_CLOUD_COVERAGE, round(float(cloud), 2))
 
-        # CRS of a geo-referenced (ortho) product (spec Table 17); basic
-        # scenes are in the raw sensor frame and carry none
+        # CRS of a geo-referenced product (spec Table 15), from its first
+        # ortho image; a scene of basic images only is in the raw sensor
+        # frame and carries none
         epsg = None
-        if self.native_level in ('L3B', 'SYN'):
-            epsg = epsg_of(self.components[0]['file'])
+        ortho = [c for c in self.components if c['ortho']]
+        if ortho:
+            epsg = epsg_of(ortho[0]['file'])
             if epsg is not None:
                 met.addLocalAttribute("referenceSystemIdentifier",
                                       "http://www.opengis.net/def/crs/EPSG/0/%d" % epsg)
@@ -515,7 +465,6 @@ class Product_Skysat(Product_Directory):
         met.addLocalAttribute("components", [{
             "operationalMode": c['operationalMode'],
             "spectralRanges": list(c['spectralRanges']),
-            "previewSuffix": c['suffix'],
         } for c in self.components])
         met.addLocalAttribute("measurements", [{
             "href": self.href_of(f),

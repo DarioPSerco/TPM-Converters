@@ -162,7 +162,7 @@ def build_layers(met, product, eo_product_name, native_product_name=None):
                     "href": "/measurements/%s" % image if image else None,
                     "type": _la(met, "measurementsMediaType"),
                 }],
-                "previews": [{"href": "/preview/overviews/%s.PNG" % eo_product_name}],
+                "previews": [{"href": "/previews/overviews/%s.PNG" % eo_product_name}],
             },
         },
     }

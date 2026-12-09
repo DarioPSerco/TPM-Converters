@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "id": "SSC_OPER_L3_ORT_PSH_20180428T125611_20180428T125611_0001",
+  "id": "SSC_OPER_SYNORT_BDL_20180428T125611_20180428T125611_0001",
   "geometry": {
     "type": "Polygon",
     "coordinates": [
@@ -30,7 +30,7 @@
   },
   "properties": {
     "status": "ACQUIRED",
-    "title": "SSC_OPER_L3_ORT_PSH_20180428T125611_20180428T125611_0001",
+    "title": "SSC_OPER_SYNORT_BDL_20180428T125611_20180428T125611_0001",
     "date": "2018-04-28T12:56:11.806Z/2018-04-28T12:56:11.806Z",
     "created": "2021-02-01T15:30:23.000Z",
     "acquisitionInformation": [
@@ -44,6 +44,38 @@
           "sensorType": "OPTICAL"
         },
         "acquisitionParameters": [
+          {
+            "beginningDateTime": "2018-04-28T12:56:11.806Z",
+            "endingDateTime": "2018-04-28T12:56:11.806Z",
+            "operationalMode": "MS",
+            "resolution": 0.5,
+            "acquisitionType": "NOMINAL",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 33.3,
+              "illuminationElevationAngle": 44.1,
+              "acrossTrackIncidenceAngle": 0.7
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 4.5e-07,
+                "endWavelength": 9e-07,
+                "discreteWavelengths": [
+                  6.75e-07
+                ]
+              },
+              {
+                "spectralRange": "VIS",
+                "startWavelength": 4.5e-07,
+                "endWavelength": 6.95e-07,
+                "discreteWavelengths": [
+                  4.825e-07,
+                  5.55e-07,
+                  6.5e-07
+                ]
+              }
+            ]
+          },
           {
             "beginningDateTime": "2018-04-28T12:56:11.806Z",
             "endingDateTime": "2018-04-28T12:56:11.806Z",
@@ -89,9 +121,9 @@
     ],
     "productInformation": {
       "size": 4356,
-      "productType": "L3_ORT_PSH",
+      "productType": "SYNORT_BDL",
       "processingDate": "2018-04-29T02:10:33.000Z",
-      "processingLevel": "3",
+      "processingLevel": "SYN",
       "resourceLineage": [
         {
           "processStep": [
@@ -123,20 +155,20 @@
                     "title": "20180428_125611_ssc3d2_0017_metadata.json"
                   },
                   "processedLevel": {
-                    "code": "L3B"
+                    "code": "SYN"
                   }
                 }
               ],
               "processingInformation": {
                 "softwareReference": {
                   "title": "EOPF-EOS Converter for SkySat",
-                  "edition": "1.0.0"
+                  "edition": "1.1.0"
                 }
               },
               "output": [
                 {
                   "sourceCitation": {
-                    "title": "SSC_OPER_L3_ORT_PSH_20180428T125611_20180428T125611_0001.ZIP"
+                    "title": "SSC_OPER_SYNORT_BDL_20180428T125611_20180428T125611_0001.ZIP"
                   }
                 }
               ]
@@ -150,6 +182,12 @@
     "links": {
       "measurements": [
         {
+          "href": "/measurements/20180428_125611_ssc3d2_0017_visual.tif",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        },
+        {
           "href": "/measurements/20180428_125611_ssc3d2_0017_pansharpened.tif",
           "type": "image/tiff",
           "title": "Native EO Product",
@@ -158,7 +196,7 @@
       ],
       "previews": [
         {
-          "href": "/previews/overviews/SSC_OPER_L3_ORT_PSH_20180428T125611_20180428T125611_0001.PNG",
+          "href": "/previews/overviews/SSC_OPER_SYNORT_BDL_20180428T125611_20180428T125611_0001.PNG",
           "type": "image/png",
           "title": "Preview Image",
           "category": "OVERVIEW"

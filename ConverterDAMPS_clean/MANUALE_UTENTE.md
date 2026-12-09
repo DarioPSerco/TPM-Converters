@@ -6,7 +6,7 @@ Il progetto converte dataset satellitari nei manifest JSON definiti dai template
 
 - il manifest JSON;
 - il prodotto nativo nella cartella `measurements/`;
-- il quicklook PNG nella cartella `preview/overviews/`.
+- il quicklook PNG nella cartella `previews/overviews/`.
 
 Le missioni supportate sono:
 
@@ -25,6 +25,8 @@ Le missioni supportate sono:
 - RapidEye: `rapideye`
 - KOMPSAT-1 / KOMPSAT-2: `kompsat`
 - IRS-P5 (Cartosat-1) / IRS-P6: `cartosat`
+- IKONOS-2: `ikonos`
+- ALOS-1 (PRISM): `alos1`
 
 ## 2. Prerequisiti
 
@@ -122,6 +124,8 @@ Esempi di file di ingresso:
 | RapidEye | `<prodotto>_metadata.xml` |
 | KOMPSAT-1 / KOMPSAT-2 | `EOC_*.txt`; `MSC_*PN*_1R.txt` / `MSC_*PN*_1G.txt` |
 | IRS-P5 / IRS-P6 | `<consegna>_oid.txt`; `em3d_*_dsm.tif`; `metadata.xml` (IRS-P6) |
+| IKONOS-2 | `po_<ordine>_metadata.txt` |
+| ALOS-1 (PRISM) | `IVPSM<...>.CSV` (L0); `<P>.MD.XML` (L1B) |
 
 Esempio GeoEye:
 
@@ -162,6 +166,8 @@ Sostituire `geoeye1` con la missione desiderata:
 ..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py rapideye
 ..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py kompsat
 ..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py cartosat
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py ikonos
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py alos1
 ```
 
 È possibile usare anche `py` se l'ambiente globale contiene tutte le dipendenze:
@@ -213,7 +219,7 @@ Il delivery ZIP ha questa struttura:
 <PRODUCT_ID>.ZIP
 ├── <PRODUCT_ID>.JSON
 ├── measurements\
-└── preview\overviews\<PRODUCT_ID>.PNG
+└── previews\overviews\<PRODUCT_ID>.PNG
 ```
 
 Il JSON deve avere la struttura del template della missione in `TDS\template\`. Per GeoEye, WorldView, QuickBird e ICEYE, i template aggiornati usano array nei nodi previsti, ad esempio:
@@ -436,7 +442,12 @@ conversione, senza inventare un codice.
 - Nessun prodotto PINGPONG ne' Second Generation (CSG) e' stato ancora provato
   su dati reali: le mappature esistono e sono verificate dai test, ma non da una
   conversione.
-- L'overview mantiene l'orientamento nativo del quicklook, senza riorientamento.
+- L'overview e' riorientata nord in alto / est a destra in base alle coordinate
+  geodetiche degli angoli dell'immagine: i prodotti in ground/slant range (es.
+  DGM discendente right-looking) vengono specchiati est-ovest, i geocodificati
+  GEC/GTC restano come sono (report DAMPS.ACR.FCR.005, convertitore 1.1.1).
+- `processStep[0].description` vale `EOPF-EOS Converter for COSMO-SKYMED`
+  (maiuscolo, Tabella 18 della specifica); `reference[0].edition` vale `1.01`.
 
 ## 14. PlanetScope
 
@@ -572,35 +583,38 @@ Conversione completa:
 Risultato:
 
 - `TDS\SKYSAT\OUTSPACE\<ID>.JSON`, il manifest;
-- `TDS\SKYSAT\OUTSPACE\<ID>.PNG`, l'overview generata dal GeoTIFF (come per
-  PlanetScope; un'immagine pancromatica da' un'overview in grigio). Per una
-  collect `SYNORT_BDL` le overview sono quattro: `<ID>_PSH3B.PNG`,
-  `<ID>_PSH4B.PNG`, `<ID>_MS.PNG`, `<ID>_PAN.PNG`;
-- `TDS\SKYSAT\PRODUCTS\<ID>.ZIP`, il delivery, con le overview in
+- `TDS\SKYSAT\OUTSPACE\<ID>.PNG`, l'unica overview, generata dal GeoTIFF
+  visual se c'e', altrimenti dalla prima immagine trovata (un'immagine
+  pancromatica da' un'overview in grigio);
+- `TDS\SKYSAT\PRODUCTS\<ID>.ZIP`, il delivery, con l'overview in
   `previews/overviews/`.
 
 `<ID>` segue la convenzione della specializzazione, per esempio
-`SSC_OPER_L3_ORT_PSH_20180428T125611_20180428T125611_0001`.
+`SSC_OPER_SYNORT_BDL_20180428T125611_20180428T125611_0001`.
 
 ### Codice di tipo prodotto
 
-Per una scena decide l'asset immagine principale, il primo trovato in questa
-lista (gli altri file dell'item finiscono comunque in `measurements/`):
+Dalla specializzazione v1.01C tutti i prodotti SkySat sono bundle:
 
-| asset immagine | tipo prodotto | modo |
+| item Planet | tipo prodotto |
+|---|---|
+| `SkySatScene` | `SYNORT_BDL` |
+| `SkySatCollect` | `L3_ORT_BDL` |
+
+Livello di processamento `SYN` per entrambi. Ogni immagine trovata e' un
+componente, con i propri parametri di acquisizione e il proprio link
+`measurements` (gli altri file dell'item finiscono comunque in
+`measurements/`):
+
+| asset immagine | modo | solo scena |
 |---|---|---|
-| `_pansharpened.tif` | `L3_ORT_PSH` | MS |
-| `_analytic_SR.tif` / `_analytic.tif` / `_analytic_dn.tif` | `L3_ORT_MS_` | MS |
-| `_visual.tif` | `L3_ORTVMS_` | MS |
-| `_panchromatic.tif` / `_panchromatic_dn.tif` | `L3_ORT_PAN` | PAN |
-| `_basic_panchromatic[_dn].tif` (+ `_basic_analytic[_dn].tif`) | `L1BBDN_MSP` | MS |
-| `_basic_analytic[_dn].tif` | `L1BBDN_MS_` | MS4B |
-| `_basic_l1a_panchromatic_dn.tif` | `L1ABDN_PAN` | PAN |
-
-Una collect (`SkySatCollect`) e' sempre `SYNORT_BDL`: un componente per ogni
-immagine trovata tra visual (MS), pansharpened (MS), analytic (MS4B) e
-panchromatic (PAN), ciascuno con i propri parametri di acquisizione, link
-`measurements` e overview.
+| `_visual.tif` | MS | no |
+| `_pansharpened.tif` | MS | no |
+| `_analytic_SR.tif` / `_analytic.tif` / `_analytic_dn.tif` | MS4B | no |
+| `_ortho_panchromatic.tif` / `_panchromatic.tif` / `_panchromatic_dn.tif` | PAN | no |
+| `_basic_analytic[_dn].tif` | MS4B | si' |
+| `_basic_panchromatic[_dn].tif` | PAN | si' |
+| `_basic_l1a_panchromatic_dn.tif` | PAN | si' |
 
 ### Limiti attuali
 
@@ -845,3 +859,99 @@ Limiti noti:
 - I campioni reali non contengono consegne ortho con piu' immagini
   (`EM_Ortho_Image_2`, ...): il caso e' verificato solo con fixture
   sintetiche (`cartosat_json\test\fixtures\SYNTHETIC_FIXTURE_NOTE.md`).
+
+## 20. IKONOS-2
+
+Il file d'ingresso e' il metadata GeoEye `po_<ordine>_metadata.txt`. Le
+immagini dello stesso ordine entrano nello stesso pacchetto: la PAN
+(`po_<ordine>_pan_<tile>.tif`) e la componente MS, come un'unica immagine a 4
+bande (`bgrn` o `msi`) oppure come un'immagine per banda (`blu`, `grn`, `red`,
+`nir`). La cartella dell'ordine (o il suo ZIP) va copiata dentro
+`TDS\IKONOS\INBOX`:
+
+```text
+TDS\IKONOS\INBOX\po_123456\
+  po_123456_metadata.txt
+  po_123456_pan_0000000.tif
+  po_123456_bgrn_0000000.tif
+  license.txt
+```
+
+Avvio, dalla cartella `ConverterDAMPS_clean`:
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py ikonos
+```
+
+Risultati in `TDS\IKONOS\OUTSPACE\` (manifest e overview) e
+`TDS\IKONOS\PRODUCTS\` (delivery ZIP, overview in `previews\overviews\`).
+
+| Livello nativo | Tipo prodotto | Componenti |
+|---|---|---|
+| Standard Geometrically Corrected (PAN/MSI) | `L1_GEO_BDL` | PAN 1 m + MS4B 4 m |
+
+Limiti noti:
+
+- Sono accettati solo prodotti Standard Geometrically Corrected con PAN e MS:
+  altri livelli, o un ordine senza PAN o senza MS, falliscono.
+- Il metadata non contiene il numero d'orbita: nel manifest va il valore
+  `METADATA_ORBIT` del cfg (0), con un WARNING nel log. La direzione d'orbita
+  e' ricavata dall'ora solare locale; gli angoli di incidenza along / across
+  track sono calcolati da azimut ed elevazione nominali di acquisizione.
+- Copertura nuvolosa, angoli del sole, angoli nominali di acquisizione e
+  coordinate del footprint sono obbligatori: se mancano la conversione
+  fallisce.
+- Nessun prodotto IKONOS reale e' stato ancora convertito: la specializzazione
+  non descrive il formato nativo e converter e test sono verificati solo su
+  fixture sintetiche (vedere
+  `ikonos_json\test\fixtures\SYNTHETIC_FIXTURE_NOTE.md`). Al primo prodotto
+  reale controllare il manifest e, se la conversione fallisce per un metadato
+  mancante, segnalare l'errore.
+
+## 21. ALOS-1 (PRISM)
+
+Un solo converter per i prodotti ottici ALOS-1 PRISM, secondo "EOPF-EOS
+Specialization for ALOS-1 Optical products" 1.0. Due tipi di prodotto
+nativo, da copiare in `TDS\ALOS1\INBOX` (lo ZIP cosi' com'e', oppure la
+cartella gia' estratta):
+
+```text
+TDS\ALOS1\INBOX\AL1_OESR_PSM_OB2_11_<...>_0001.ZIP     scena Level 1B (pacchetto ESA)
+    <P>.MD.XML                                         file di ingresso
+    <P>.QR.PDF / <P>.QR.XML                            report di qualita'
+    <P>.SI.XML, <P>_BID_..._W.PNG, <P>_BI_..._B.PNG
+    <P>\ALPSMW...\VOL-..., IMG-..., ...                prodotto CEOS per vista
+TDS\ALOS1\INBOX\AL1_OESR_PSM_OB2_0P_<...>_0002\        stripline Level 0
+    IVPSM<...>.CSV                                     file di ingresso (inventario scene)
+    AL_PSM_<n>_..._STRP, AL_PSM_<n>_..._<nnnn>.<nnn>   canali PRISM
+    FRFTP<...>, L0RN<...>, AL_TL*_..., TN*.jpg
+```
+
+Conversione completa:
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py alos1
+```
+
+Risultati in `TDS\ALOS1\OUTSPACE\` (manifest e overview) e
+`TDS\ALOS1\PRODUCTS\` (delivery ZIP: manifest, prodotto in `measurements\`,
+overview in `previews\overviews\`, report di qualita' in `quality\`). Lo ZIP
+originale viene cancellato dopo il successo; `DONESPACE` contiene il
+prodotto estratto.
+
+| Nativo | Tipo prodotto | Geometria | Overview | Qualita' |
+|---|---|---|---|---|
+| PSM_OB1_0P / PSM_OB2_0P (L0) | `L0_MD1_PAN` / `L0_MD2_PAN` | MultiPolygon, uno per scena | `.JPG` | inventario `.CSV` |
+| PSM_OB1_11 / PSM_OB2_11 (L1B) | `L1BMD1_PAN` / `L1BMD2_PAN` | Polygon | `.PNG` | `.QR.PDF` + `.QR.XML` |
+
+Limiti noti:
+
+- AVNIR-2 (`L0_OPT_MS_`, `L1BRPC_MS_`, `L1CGEO_MS_`) e `L1CMD1_PAN` non sono
+  ancora supportati: la conversione fallisce indicando il tipo prodotto.
+- Level 0: se manca un file elencato nei file di stato STRP o nella lista
+  FRFTP, oppure un file dati ha una dimensione diversa, la conversione
+  fallisce. Il packaging del Level 0 e' verificato solo su fixture
+  sintetiche: un prodotto reale pesa circa 20 GB e lo ZIP finale altrettanto,
+  controllare lo spazio su disco.
+- Level 1B: la stazione (`eop:acquisitionStation`) e i report di qualita'
+  sono obbligatori.

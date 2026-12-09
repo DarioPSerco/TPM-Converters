@@ -13,14 +13,14 @@ Includes the logging standardization (per-run `log/<MISSION_ID>/<YYYY-MM-DD>/`
 tree, `MISSION_ID` cfg key, shared `makeConversionReport`, SUCCESS/FAILED run
 markers) and the 2026-07-24 EO-SIP ZIP layout standardization (manifest
 verbatim in the ZIP, native under `measurements/`, browse at
-`preview/overviews/`). Logs land under `log/<mission>/<date>/` — nothing
+`previews/overviews/`). Logs land under `log/<mission>/<date>/` — nothing
 writes to a flat `log/` or the repo root.
 
 ## Contents
 
 | dir | role |
 |---|---|
-| `pylib/converters/{geoeye1,worldview,quickbird,iceye,pleiades,pneo,geosat,cosmoskymed,planetscope,radarsat1,terrasarx,skysat,dmc,radarsat2,rapideye,kompsat,cartosat}_json/` | the seventeen converters (code + `ingest_*.cfg` + packager + tests) |
+| `pylib/converters/{geoeye1,worldview,quickbird,iceye,pleiades,pneo,geosat,cosmoskymed,planetscope,radarsat1,terrasarx,skysat,dmc,radarsat2,rapideye,kompsat,cartosat,ikonos,alos1}_json/` | the nineteen converters (code + `ingest_*.cfg` + packager + tests) |
 | `pylib/converters/common/` | mission-agnostic JSON template engine + `feature_template.json` + `spaces.py` |
 | `pylib/converters/run_mission.py` | one-command runner: convert + package + archive per mission |
 | `pylib/eoSip_converter/` | base ingester package — **pruned**: `data/shapefile/` (186 MB) and `proj/` (5 MB) removed, never touched in any trace |
@@ -49,7 +49,7 @@ native products into `TDS/<MISSION>/INBOX/` first (a raw `.zip` in INBOX is
 silently skipped), then:
 
 ```bash
-.venv/Scripts/python pylib/converters/run_mission.py <geoeye1|worldview|quickbird|iceye|pleiades|pneo|geosat|cosmoskymed|planetscope|radarsat1|terrasarx|skysat|dmc|radarsat2|rapideye|kompsat|cartosat>
+.venv/Scripts/python pylib/converters/run_mission.py <geoeye1|worldview|quickbird|iceye|pleiades|pneo|geosat|cosmoskymed|planetscope|radarsat1|terrasarx|skysat|dmc|radarsat2|rapideye|kompsat|cartosat|ikonos|alos1>
 ```
 
 The runner converts every INBOX product, packages the delivery ZIPs into
@@ -69,7 +69,7 @@ PYTHONPATH="pylib/xml_nodes/v101;pylib/converters" \
 
 | converter                                                | xml_nodes version on PYTHONPATH |
 |----------------------------------------------------------|---------------------------------|
-| geoeye1_json, worldview_json, quickbird_json, iceye_json, cosmoskymed_json, planetscope_json, radarsat1_json, terrasarx_json, skysat_json, dmc_json, radarsat2_json, rapideye_json, kompsat_json, cartosat_json | `pylib/xml_nodes/v101` |
+| geoeye1_json, worldview_json, quickbird_json, iceye_json, cosmoskymed_json, planetscope_json, radarsat1_json, terrasarx_json, skysat_json, dmc_json, radarsat2_json, rapideye_json, kompsat_json, cartosat_json, ikonos_json, alos1_json | `pylib/xml_nodes/v101` |
 | pleiades_json, pneo_json, geosat_json                    | `pylib/xml_nodes/v100`          |
 
 `v200` is used only by the geoeye1/worldview/quickbird test conftests.
@@ -88,9 +88,9 @@ The outer `pylib/eoSip_converter/` folder would shadow the installed
 .venv/Scripts/python -m pytest pylib/converters -q
 ```
 
-434 tests (GE1 3, WV 2, QB2 3, ICEYE 4, PL1 22, PNEO 28, GEOSAT 47, CSK 12, PSC 19, RS1 13,
-TSX 19, SSC 27, DMC 60, RS2 39, RE 37, KO 30, IR5 69). The
-iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/cartosat suites read `TDS/template/*.json` via a relative
+512 tests (GE1 3, WV 2, QB2 3, ICEYE 4, PL1 22, PNEO 28, GEOSAT 47, CSK 12, PSC 19, RS1 13,
+TSX 19, SSC 29, DMC 60, RS2 39, RE 37, KO 30, IR5 69, IK 36, AL1 40). The
+iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/cartosat/ikonos/alos1 suites read `TDS/template/*.json` via a relative
 `parents[4]` hop — keep the tree depth as-is.
 
 ## Delivery-ZIP layout (all packagers)
@@ -100,10 +100,10 @@ iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/c
 ├── <PRODUCT_ID>.JSON       manifest, byte-identical to the OUTSPACE JSON
 ├── measurements/           full native product tree (a COSMO-SkyMed .tgz
 │                           delivery is expanded here, uncompressed)
-└── preview/overviews/<PRODUCT_ID>.PNG
+└── previews/overviews/<PRODUCT_ID>.PNG
 ```
 
-The manifest `links` hrefs (`measurements/...`, `preview/overviews/...`)
+The manifest `links` hrefs (`measurements/...`, `previews/overviews/...`)
 resolve inside the ZIP — packagers copy the manifest verbatim, no rewrite.
 
 ## Known limits
@@ -116,12 +116,17 @@ resolve inside the ZIP — packagers copy the manifest verbatim, no rewrite.
 - IRS-P5 (Cartosat-1) / IRS-P6: validated end to end (`run_mission.py cartosat`) on the eight
   real TDS samples (one IRS-P5 ortho delivery, six DSM tiles, one IRS-P6 delivery); see its
   section below.
+- IKONOS-2: synthetic fixtures only, no real TDS yet, see its section below.
+- ALOS-1 PRISM: Level 1B validated end to end on one real package, Level 0 on one
+  real product (packaging on fixtures only); AVNIR-2 and L1C not supported yet; see
+  its section below.
 - COSMO-SkyMed validated end to end on two real TDS products: CSK HIMAGE
   DGM_B (Level 1B, HDF5 delivery) and CSK WIDEREGION GEC_B (Level 1C,
   GeoTIFF-in-`.tgz` delivery). Open points: no PINGPONG and no Second
   Generation (CSG) product seen yet — those mappings are covered by fixtures
-  and table assertions only; the overview PNG keeps the native quicklook
-  orientation, with no re-orientation.
+  and table assertions only. Converter 1.1.1 closes check report
+  DAMPS.ACR.FCR.005 (preview orientation, upper-case processStep
+  description, specialization edition 1.01).
 
 ## COSMO-SkyMed specifics (`cosmoskymed_json`)
 
@@ -151,7 +156,15 @@ knowing, all in `pylib/converters/cosmoskymed_json/`:
 - **Overview**: COSMO-SkyMed ships its quicklook as an HDF5 dataset, so the
   converter writes `<EO name>.PNG` next to the manifest in OUTSPACE and the
   packager zips that file — it does not look for a browse file in the native
-  delivery.
+  delivery. The quicklook is re-oriented north up / east right from the image
+  geodetic corners (`Product_CosmoSkymed.preview_flips`): ground / slant range
+  products keep the acquisition geometry (lines EARLY-LATE, columns NEAR-FAR),
+  so a descending right-looking scene is flipped east-west; geocoded GEC / GTC
+  products (NORTH-SOUTH / WEST-EAST) are written as they are.
+- **Lineage fixed values**: `processStep[0].description` is
+  `EOPF-EOS Converter for COSMO-SKYMED` (upper case, as spec Table 18 fixes
+  it) and `reference[0].edition` is `1.01`, the specialization version the
+  converter implements.
 - **Manifest shapes chosen where the spec contradicts itself**: the wavelength
   block is `acquisitionParameters[0].wavelengths[0]` (plural), and the lineage
   source follows the normative Table 16
@@ -248,40 +261,38 @@ with `run_mission.py terrasarx`. Differences worth knowing, all in
 
 ## SkySat specifics (`skysat_json`)
 
-Per "EOPF-EOS SPECIALIZATION FOR SKYSAT PRODUCTS" 1.01. Run with
-`run_mission.py skysat`. Same Planet delivery as PlanetScope, so the same
-entry file and item-file rule; differences worth knowing, all in
+Per "EOPF-EOS SPECIALIZATION FOR SKYSAT PRODUCTS" 1.01 (draft v1.01C). Run
+with `run_mission.py skysat`. Same Planet delivery as PlanetScope, so the
+same entry file and item-file rule; differences worth knowing, all in
 `pylib/converters/skysat_json/`:
 
 - **Entry file**: the Planet item metadata `<item id>_metadata.json` of a
   `SkySatScene` or `SkySatCollect` item. All metadata come from the item JSON
   (Planet ships no asset XML for SkySat); the CRS comes from the GeoKeys of
-  the main GeoTIFF.
-- **Product type**: a `SkySatScene` is typed by its main image asset, first
-  match in `product_skysat.SCENE_ASSETS`: `_pansharpened` -> `L3_ORT_PSH`,
-  `_analytic[_SR|_dn]` -> `L3_ORT_MS_`, `_visual` -> `L3_ORTVMS_`,
-  `_panchromatic[_dn]` -> `L3_ORT_PAN`, `_basic_panchromatic[_dn]` ->
-  `L1BBDN_MSP` (the `_basic_analytic[_dn]` image, if present, is a second
-  measurements link), `_basic_analytic[_dn]` -> `L1BBDN_MS_`,
-  `_basic_l1a_panchromatic_dn` -> `L1ABDN_PAN`. A `SkySatCollect` is
-  `SYNORT_BDL`, one component per image kind found (visual, pansharpened,
-  analytic, panchromatic). operationalMode and wavelengths follow Tables 2/3
-  and 15/16.
-- **Bundle**: one acquisitionParameters entry, one measurements link and one
-  overview per component; overviews are `<EO name>_PSH3B.PNG`, `_PSH4B.PNG`,
-  `_MS.PNG`, `_PAN.PNG` (section 4).
-- **Overview**: rendered like PlanetScope (`<EO name>.PNG` next to the
-  manifest); a panchromatic image gives a grey overview. The packager stores
-  every PNG named by the manifest previews hrefs under `previews/overviews/`
-  (plural, as this specialization writes it).
+  the first ortho GeoTIFF.
+- **Product type**: bundles only (section 1.1). A `SkySatScene` item is
+  `SYNORT_BDL`, a `SkySatCollect` item `L3_ORT_BDL`. processingLevel and
+  processedLevel code `SYN` (Tables 16 / 17).
+- **Components**: one per image kind found, in `product_skysat.COMPONENTS`
+  order (Table 2 / Table 14): `_visual` (MS, VNIR + VIS), `_pansharpened`
+  (MS, VNIR + VIS + NIR), `_analytic[_sr|_dn]` (MS4B, VIS + NIR),
+  `_ortho_panchromatic` / `_panchromatic[_dn]` (PAN, VNIR); for a scene only, also
+  `_basic_analytic[_dn]` (MS4B), `_basic_panchromatic[_dn]` (PAN),
+  `_basic_l1a_panchromatic_dn` (PAN). One acquisitionParameters entry and
+  one measurements link per component.
+- **Overview**: ONE `<EO name>.PNG` (section 4 and the example; Table 19
+  says "two for bundle products", not followed), rendered from the visual
+  image when delivered, else from the first component (a panchromatic image
+  gives a grey overview). The packager stores it under
+  `previews/overviews/`.
 - **Manifest shapes chosen where the spec contradicts itself or is silent**:
-  one lineage process step, source per Table 19 (`sourceCitation.title` = the
-  entry file); processingLevel `1A`/`1B`/`3`, processedLevel code
-  `L1A`/`L1B`/`L3B`/`SYN`; `processingDate` written (mandatory in Table 18);
+  one lineage process step, source per Table 17 (`sourceCitation.title` =
+  the entry file); `processingDate` written (mandatory in Table 16);
   `endWavelength`, one entry per spectral range, discreteWavelengths = band
   centres (NIR 820 nm, the example says 870); `acrossTrackIncidenceAngle` =
   item `view_angle`; start = end = item `acquired`; link titles from Tables
-  22/23. `cloudCover` and `referenceSystemIdentifier` only when available.
+  20 / 21. `cloudCover` and `referenceSystemIdentifier` only when available
+  (a scene of basic images only has no CRS).
 - **Not yet validated on a real product**: synthetic fixtures only, see
   `skysat_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
 
@@ -379,8 +390,9 @@ Per "EOPF-EOS SPECIALIZATION FOR PLEIADES PRODUCTS" 1.01. Run with
   `1A`/`2`/`3`; `processingDate` = DIMAP `PRODUCTION_DATE`; `created` =
   conversion time; angles from the `Center` located values, each left out
   when absent; resolution = `RESAMPLING_SPACING`; wavelengths per Tables
-  15/16, the PSH NIR row taken as 775-915 nm (Table 15 repeats the VNIR
-  bounds there); link titles from Tables 21/22;
+  15/16, the PSH NIR row applied as written in Table 15 (480-820 nm,
+  discreteWavelengths 650 nm, per check report DAMPS.ACR.FCR.007 issue 2.1;
+  MS / bundle NIR stays 775-915 nm); link titles from Tables 21/22;
   `referenceSystemIdentifier` (EPSG URI from `PROJECTED_CRS_CODE`) for level
   2/3 only.
 - **Validated** on one real L3 PMS delivery (`TDS/PLEIADES/INBOX`) end to
@@ -667,3 +679,110 @@ knowing, all in `pylib/converters/cartosat_json/`:
   the tests use synthetic fixtures, see
   `cartosat_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`. The em3d name
   tokens and the `acv` / `num` / `qc` / `src` layers are not read.
+
+## IKONOS-2 specifics (`ikonos_json`)
+
+Per "EOPF-EOS SPECIALIZATION FOR IKONOS-2 PRODUCTS" 1.0. Run with
+`run_mission.py ikonos`; workspace `TDS/IKONOS/`. Differences worth knowing,
+all in `pylib/converters/ikonos_json/`:
+
+- **Entry file**: the GeoEye product metadata `po_<order>_metadata.txt`
+  (`=====` separated sections, `Key: Value` lines nested by indentation).
+  The images are `po_<order>_<band>_<component>.tif`: `pan`, and the MS
+  component as one 4-band `bgrn` / `msi` image or one image per band
+  (`blu`, `grn`, `red`, `nir`); several tiles are allowed.
+- **Native product**: every file of the entry folder tree (licence and world
+  files included), only the `po_<order>_*` files when the folder holds other
+  orders. Layout kept under `measurements/`. The shared rules live in
+  `ikonos_files.py` (no eoSip import), used by product class and packager.
+- **Product type**: only `L1_GEO_BDL` (Table 2): `Processing Level` must be
+  `Standard Geometrically Corrected` and `Image Type` a PAN/MSI bundle;
+  PAN and MS images are both required. Processing level `1`, code `L1`.
+  Package names `IK2_OPER_L1_GEO_BDL_<start>_<stop>_0000`.
+- **Bundle**: two `acquisitionParameters` entries, PAN (1 m) then MS4B (4 m),
+  same times (`Acquisition Date/Time`, to the minute or the second), orbit and
+  angles. `wavelengths` from Table 15 grouped as the table groups them (MS4B:
+  VIS 450-530, VNIR 520-610 + 640-720, NIR 760-860 nm), not as the example.
+- **Values the native metadata does not carry**: orbit number = cfg
+  `METADATA_ORBIT` (0) with a WARNING; orbit direction from the local solar
+  time of the pass (descending node at about 10:30); along / across track
+  incidence angles = incidence (90 - `Nominal Collection Elevation`) split by
+  the angle between `Nominal Collection Azimuth` and the ground track heading
+  of the 98.1 deg orbit at the scene latitude. Sun angles as delivered. All
+  four angles are mandatory (Table 12).
+- **Other values**: `cloudCover` mandatory (`Percent Cloud Cover`, else the mean
+  of `Percent Component Cloud Cover`); `processingDate` = `Creation Date`, else
+  the start of sensing; `referenceSystemIdentifier` = EPSG of the UTM WGS84
+  zone of the product, else EPSG:4326; footprint = the component corners, or
+  the product MBR when the product has several tiles.
+- **Overview**: the native browse (`*_ovr|_browse|_br.jpg`) as delivered, else
+  rendered from the MS images (R, G, B, first tile).
+- **Manifest shapes chosen where the spec contradicts itself**: listed at the
+  top of `json_emitter.py` (productType `L1_GEO_BDL`, not the example's
+  `OAT_GTC_1P`; preview type `image/png`; link titles as for the other
+  missions; lineage source `sourceCitation.title`).
+- **Not yet validated on a real product**: the specialization does not describe
+  the native format; synthetic fixtures only, see
+  `ikonos_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`, which lists what to
+  check first. Also run end to end (`run_mission.py ikonos`, convert +
+  package + move, one product as `.zip`) on the two synthetic products.
+
+## ALOS-1 Optical (PRISM) specifics (`alos1_json`)
+
+Per "EOPF-EOS Specialization for ALOS-1 Optical products" 1.0 (draft
+v1.0C, tracked changes accepted). Run with `run_mission.py alos1`;
+workspace `TDS/ALOS1/`. Two native layouts, two entry files, all in
+`pylib/converters/alos1_json/` (layouts and parsers in `alos1_files.py`, no
+eoSip import):
+
+- **PRISM Level 0 Stripline** (`product_alos1.py`): ESA ADEN archive folder
+  of one JAXA downlink segment (`AL1_OESR_PSM_OB<n>_0P_...`). Entry: the
+  scene inventory `IVPSM<...>.CSV` (one row per scene and view, 70 columns,
+  the columns read are listed in `alos1_files.py`). Next to it: the PRISM
+  channel status files `AL_PSM_<n>_..._STRP` (`KEY=VALUE;`), their data files
+  `..._<nnnn>.<nnn>`, telemetry, the delivery list `FRFTP*`, thumbnails
+  `TN*.jpg`. Every data file the STRP files list must be there at its size,
+  every file of the FRFTP list must be there.
+  - Product type `L0_MD1_PAN` / `L0_MD2_PAN` (native OB1 / OB2), processing
+    level `0`, code `L0`.
+  - Geometry `MultiPolygon`, one polygon per inventory row (scene and
+    view); acquisitionParameters = 1 + N (Tables 11, 12): entry 0 the strip
+    (first scene start, last scene stop, station `HEOC` -> `HAJ`, mode
+    `PAN`, 2.5 m, VNIR 520-770 nm, the sun angles of the middle scene),
+    then one reduced entry per scene in inventory order (polygon i = entry
+    i + 1). Processing date = STRP `GENERATION_DATE`.
+  - Overview: `.JPG` (Table 25, L0), the nadir-view thumbnails stacked in
+    time order (a scene without one = a black band).
+  - Quality: the inventory CSV, copied to `quality/` (`text/csv`).
+  - Measurements link: first data file of the lowest PRISM channel,
+    `application/octet-stream`.
+- **PRISM Level 1B scene** (`product_alos1_scene.py`): ESA archive package
+  `<P>.ZIP` (`AL1_OESR_PSM_OB<n>_11_...`), unpacked by the runner. Entry:
+  the archive metadata `<P>.MD.XML` (OGC EOP 2.1); next to it `<P>.QR.PDF` /
+  `.QR.XML` (quality reports), `<P>.SI.XML`, one browse PNG per view, and
+  `<P>/<scene id>/` the CEOS product of each view.
+  - Product type `L1BMD1_PAN` / `L1BMD2_PAN` (archive `PSM_OB1_11` /
+    `PSM_OB2_11`), processing level `1B`, code `L1B`.
+  - Geometry `Polygon` (archive footprint); one acquisitionParameters entry
+    with station (mandatory), the archive angles (sun, across-track
+    incidence); qualityInformation.qualityDegradation from the archive
+    (left out when absent).
+  - Lineage: converter step, then the Level 1B processing step before the
+    ESA repackaging (archive processor / version / centre / date; source =
+    the Level 0 product listed as auxiliary file).
+  - Overview: the nadir browse as `.PNG`; quality: QR.PDF + QR.XML copied to
+    `quality/`; measurements link: the VOL file of the nadir view.
+- **Common**: native product name (lineage citation) = the product folder
+  name (the ESA archive name); `measurements/` = the whole product folder,
+  layout kept; no `referenceSystemIdentifier` (raw / not geocoded products).
+  The spec readings are listed at the top of `json_emitter.py`.
+- **Validated**: the Level 1B path end to end (`run_mission.py alos1`,
+  unzip + convert + package + move) on one real package
+  (`AL1_OESR_PSM_OB2_11_20090619T071437_..._0001`); the Level 0 path
+  (extraction, manifest, overview) on one real product
+  (`AL1_OESR_PSM_OB2_0P_20070911T063033_..._0002`, 1155 files, 20.6 GB),
+  packaging on synthetic fixtures only. Tests use synthetic fixtures, see
+  `alos1_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
+- **Not supported yet** (no native sample): AVNIR-2 (`L0_OPT_MS_`,
+  `L1BRPC_MS_`, `L1CGEO_MS_`) and `L1CMD1_PAN`: the conversion fails with the
+  product type in the error.

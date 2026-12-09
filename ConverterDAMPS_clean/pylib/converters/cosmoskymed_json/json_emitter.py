@@ -46,6 +46,12 @@ TEMPLATE_PATH = Path(__file__).resolve().parent / "feature_template_csk.json"
 SPECTRAL_RANGE = "X"
 DISCRETE_WAVELENGTHS = [31.2284E-03]
 
+# spec Table 18: fixed processStep description (upper case, as written)
+SPEC_DESCRIPTION = "EOPF-EOS Converter for COSMO-SKYMED"
+# the specialization the converter implements: v1.01
+SPEC_TITLE = "EOPF-EOS Specialization for COSMO-SkyMed products"
+SPEC_EDITION = "1.01"
+
 # COSMO-SkyMed mission-fixed values - template slots constant for this
 # mission, shaped as a partial tree mirroring the template.
 MISSION_VALUES = {
@@ -62,9 +68,9 @@ MISSION_VALUES = {
         }],
         "productInformation": {
             "resourceLineage": [{"processStep": [{
-                "description": "EOPF-EOS Converter for COSMO-SkyMed",
-                "reference": {"title": "EOPF-EOS Specialization for COSMO-SkyMed products",
-                              "edition": "1.0"},
+                "description": SPEC_DESCRIPTION,
+                "reference": {"title": SPEC_TITLE,
+                              "edition": SPEC_EDITION},
                 "processingInformation": {"softwareReference": {
                     "title": "EOPF-EOS Converter for COSMO-SkyMed",
                     "edition": __version__}},

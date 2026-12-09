@@ -35,15 +35,14 @@ SSC_TEMPLATE = Path(__file__).resolve().parents[4] / "TDS" / "template" / "SSC-t
 
 # EO product names as the naming convention builds them
 # (<MMM>_<CCCC>_<TTTTTTTTTT>_<start>_<stop>_<bbvv>)
-PSH_EO_NAME = "SSC_OPER_L3_ORT_PSH_20180428T125611_20180428T125611_0001"
-PAN_EO_NAME = "SSC_OPER_L3_ORT_PAN_20190612T101530_20190612T101530_0001"
-MSP_EO_NAME = "SSC_OPER_L1BBDN_MSP_20160501T144606_20160501T144606_0001"
-L1A_EO_NAME = "SSC_OPER_L1ABDN_PAN_20160501T144606_20160501T144606_0001"
-BDL_EO_NAME = "SSC_OPER_SYNORT_BDL_20200619T094518_20200619T094518_0001"
+PSH_EO_NAME = "SSC_OPER_SYNORT_BDL_20180428T125611_20180428T125611_0001"
+PAN_EO_NAME = "SSC_OPER_SYNORT_BDL_20190612T101530_20190612T101530_0001"
+MSP_EO_NAME = "SSC_OPER_SYNORT_BDL_20160501T144606_20160501T144606_0001"
+L1A_EO_NAME = "SSC_OPER_SYNORT_BDL_20160501T144606_20160501T144606_0001"
+BDL_EO_NAME = "SSC_OPER_L3_ORT_BDL_20200619T094518_20200619T094518_0001"
 
-# the eight product types the specialization allows (Tables 1, 2 and 3)
-ALLOWED_PRODUCT_TYPES = {"L1ABDN_PAN", "L1BBDN_MS_", "L1BBDN_MSP", "L3_ORTVMS_",
-                         "L3_ORT_PSH", "L3_ORT_MS_", "L3_ORT_PAN", "SYNORT_BDL"}
+# the two product types the specialization allows (section 1.1, Table 1)
+ALLOWED_PRODUCT_TYPES = {"SYNORT_BDL", "L3_ORT_BDL"}
 
 VNIR = {"spectralRange": "VNIR", "startWavelength": 450e-9, "endWavelength": 900e-9,
         "discreteWavelengths": [675e-9]}
@@ -142,20 +141,21 @@ def test_pansharpened_scene_values(work):
     assert props["created"].endswith("Z") and len(props["created"]) == 24
     assert acq["platform"] == {"platformShortName": "SkySat", "orbitType": "LEO"}
     assert acq["instrument"] == {"instrumentShortName": "SkySat Camera", "sensorType": "OPTICAL"}
-    assert len(params) == 1
-    par = params[0]
-    assert par["beginningDateTime"] == par["endingDateTime"] == "2018-04-28T12:56:11.806Z"
-    assert par["acquisitionType"] == "NOMINAL"
-    assert par["operationalMode"] == "MS"
-    assert par["resolution"] == 0.5
-    assert par["wavelengths"] == [VNIR, VIS, NIR]
-    assert par["acquisitionAngles"] == {"illuminationAzimuthAngle": 33.3,
-                                        "illuminationElevationAngle": 44.1,
-                                        "acrossTrackIncidenceAngle": 0.7}
+    # the scene carries the visual and the pansharpened images: one entry
+    # each, in the specialization example's order
+    assert [p["operationalMode"] for p in params] == ["MS", "MS"]
+    assert [p["wavelengths"] for p in params] == [[VNIR, VIS], [VNIR, VIS, NIR]]
+    for par in params:
+        assert par["beginningDateTime"] == par["endingDateTime"] == "2018-04-28T12:56:11.806Z"
+        assert par["acquisitionType"] == "NOMINAL"
+        assert par["resolution"] == 0.5
+        assert par["acquisitionAngles"] == {"illuminationAzimuthAngle": 33.3,
+                                            "illuminationElevationAngle": 44.1,
+                                            "acrossTrackIncidenceAngle": 0.7}
 
     pinfo = props["productInformation"]
-    assert pinfo["productType"] == "L3_ORT_PSH"
-    assert pinfo["processingLevel"] == "3"
+    assert pinfo["productType"] == "SYNORT_BDL"
+    assert pinfo["processingLevel"] == "SYN"
     assert pinfo["processingDate"] == "2018-04-29T02:10:33.000Z"
     assert pinfo["cloudCover"] == 56.0
     assert pinfo["referenceSystemIdentifier"] == "http://www.opengis.net/def/crs/EPSG/0/32719"
@@ -173,24 +173,25 @@ def test_pansharpened_scene_values(work):
     assert step["reference"] == [{"title": "EOPF-EOS Specialization for SkySat products",
                                   "edition": "1.01"}]
     assert step["source"] == [{"sourceCitation": {"title": PSH_JSON.name},
-                               "processedLevel": {"code": "L3B"}}]
+                               "processedLevel": {"code": "SYN"}}]
     assert step["processingInformation"]["softwareReference"]["title"] == \
         "EOPF-EOS Converter for SkySat"
     assert step["output"] == [{"sourceCitation": {"title": "%s.ZIP" % PSH_EO_NAME}}]
 
     links = props["links"]
-    assert links["measurements"] == [{"href": "/measurements/%s_pansharpened.tif" % PSH_ID,
+    assert links["measurements"] == [{"href": "/measurements/%s_%s.tif" % (PSH_ID, kind),
                                       "type": "image/tiff", "title": "Native EO Product",
-                                      "category": "DATA"}]
+                                      "category": "DATA"} for kind in ("visual", "pansharpened")]
     assert links["previews"] == [{"href": "/previews/overviews/%s.PNG" % PSH_EO_NAME,
                                  "type": "image/png", "title": "Preview Image",
                                  "category": "OVERVIEW"}]
 
 
-def test_visual_asset_is_the_ortho_scene_overview_source():
+def test_visual_asset_is_the_overview_source():
     prod = product_skysat.Product_Skysat(str(PSH_JSON))
-    assert prod.components[0]["file"].endswith("_pansharpened.tif")
-    assert prod.components[0]["overview"].endswith("_visual.tif")
+    assert prod.overview_component["file"].endswith("_visual.tif")
+    prod = product_skysat.Product_Skysat(str(MSP_JSON))
+    assert prod.overview_component["file"].endswith("_basic_analytic_dn.tif")
 
 
 def test_ortho_panchromatic_scene(work):
@@ -202,7 +203,7 @@ def test_ortho_panchromatic_scene(work):
     assert par["wavelengths"] == [VNIR]
     assert par["acquisitionAngles"]["acrossTrackIncidenceAngle"] == 12.4
     pinfo = props["productInformation"]
-    assert pinfo["productType"] == "L3_ORT_PAN"
+    assert pinfo["productType"] == "SYNORT_BDL"
     assert pinfo["cloudCover"] == 3.0
     assert pinfo["referenceSystemIdentifier"] == "http://www.opengis.net/def/crs/EPSG/0/32632"
     assert props["links"]["measurements"][0]["href"] == \
@@ -210,36 +211,36 @@ def test_ortho_panchromatic_scene(work):
 
 
 def test_basic_panchromatic_multispectral_scene(work):
-    """Legacy per-asset sub-folders, level 1B, two measurements, no CRS, no
-    cloud cover, gsd as resolution, clockwise footprint turned
+    """Legacy per-asset sub-folders, basic analytic + panchromatic images,
+    no CRS, no cloud cover, gsd as resolution, clockwise footprint turned
     counter-clockwise."""
     prod, _, feature = _feature(MSP_JSON, MSP_EO_NAME, work)
     assert json_template.find_placeholders(feature) == []
     props = feature["properties"]
-    par = props["acquisitionInformation"][0]["acquisitionParameters"][0]
-    assert par["operationalMode"] == "MS"
-    assert par["wavelengths"] == [VNIR, VIS, NIR]
-    assert par["resolution"] == 0.86  # no pixel_resolution: gsd
+    params = props["acquisitionInformation"][0]["acquisitionParameters"]
+    assert [p["operationalMode"] for p in params] == ["MS4B", "PAN"]
+    assert [p["wavelengths"] for p in params] == [[VIS, NIR], [VNIR]]
+    assert params[0]["resolution"] == 0.86  # no pixel_resolution: gsd
 
     pinfo = props["productInformation"]
-    assert pinfo["productType"] == "L1BBDN_MSP"
-    assert pinfo["processingLevel"] == "1B"
+    assert pinfo["productType"] == "SYNORT_BDL"
+    assert pinfo["processingLevel"] == "SYN"
     assert "referenceSystemIdentifier" not in pinfo
     assert "cloudCover" not in pinfo
-    assert pinfo["resourceLineage"][0]["processStep"][0]["source"][0]["processedLevel"]["code"] == "L1B"
+    assert pinfo["resourceLineage"][0]["processStep"][0]["source"][0]["processedLevel"]["code"] == "SYN"
 
     ring = feature["geometry"]["coordinates"][0]
     area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:]))
     assert area > 0, "footprint must be counter-clockwise (RFC 7946)"
     assert [m["href"] for m in props["links"]["measurements"]] == [
-        "/measurements/basic_panchromatic_dn/%s_basic_panchromatic_dn.tif" % MSP_ID,
-        "/measurements/basic_analytic_dn/%s_basic_analytic_dn.tif" % MSP_ID]
+        "/measurements/basic_analytic_dn/%s_basic_analytic_dn.tif" % MSP_ID,
+        "/measurements/basic_panchromatic_dn/%s_basic_panchromatic_dn.tif" % MSP_ID]
     assert len(props["links"]["previews"]) == 1
     assert len(prod.files) == 5  # json + 2 tif + 2 rpc
 
 
 def test_basic_l1a_panchromatic_scene(work):
-    """Values of the specialization's L1ABDN_PAN example manifest."""
+    """Basic L1A panchromatic scene: one PAN component, raw frame."""
     _, _, feature = _feature(L1A_JSON, L1A_EO_NAME, work)
     assert json_template.find_placeholders(feature) == []
     props = feature["properties"]
@@ -252,11 +253,11 @@ def test_basic_l1a_panchromatic_scene(work):
                                         "acrossTrackIncidenceAngle": 35.1}
     assert props["date"] == "2016-05-01T14:46:06.806Z/2016-05-01T14:46:06.806Z"
     pinfo = props["productInformation"]
-    assert pinfo["productType"] == "L1ABDN_PAN"
-    assert pinfo["processingLevel"] == "1A"
+    assert pinfo["productType"] == "SYNORT_BDL"
+    assert pinfo["processingLevel"] == "SYN"
     assert pinfo["cloudCover"] == 56.0
     assert "referenceSystemIdentifier" not in pinfo
-    assert pinfo["resourceLineage"][0]["processStep"][0]["source"][0]["processedLevel"]["code"] == "L1A"
+    assert pinfo["resourceLineage"][0]["processStep"][0]["source"][0]["processedLevel"]["code"] == "SYN"
     assert feature["geometry"]["coordinates"][0][0] == [-66.44291264, -24.15261009]
 
 
@@ -274,8 +275,8 @@ def test_bundle_collect(work):
         assert p["acquisitionAngles"]["acrossTrackIncidenceAngle"] == 0.7
 
     pinfo = props["productInformation"]
-    assert pinfo["productType"] == "SYNORT_BDL"
-    assert pinfo["processingLevel"] == "3"
+    assert pinfo["productType"] == "L3_ORT_BDL"
+    assert pinfo["processingLevel"] == "SYN"
     assert pinfo["cloudCover"] == 5.0
     assert pinfo["referenceSystemIdentifier"] == "http://www.opengis.net/def/crs/EPSG/0/32633"
     assert pinfo["resourceLineage"][0]["processStep"][0]["source"][0]["processedLevel"]["code"] == "SYN"
@@ -284,8 +285,9 @@ def test_bundle_collect(work):
     assert [m["href"] for m in links["measurements"]] == [
         "/measurements/%s_%s.tif" % (BDL_ID, kind)
         for kind in ("visual", "pansharpened", "analytic", "panchromatic")]
-    assert [p["href"] for p in links["previews"]] == [
-        "/previews/overviews/%s_%s.PNG" % (BDL_EO_NAME, s) for s in ("PSH3B", "PSH4B", "MS", "PAN")]
+    assert links["previews"] == [{"href": "/previews/overviews/%s.PNG" % BDL_EO_NAME,
+                                 "type": "image/png", "title": "Preview Image",
+                                 "category": "OVERVIEW"}]
 
     # MultiPolygon -> bounding box of all rings, as a Polygon
     assert feature["geometry"] == {"type": "Polygon", "coordinates": [[
@@ -297,14 +299,27 @@ def test_bundle_with_missing_components(tmp_path, work):
     _, _, feature = _feature(entry, BDL_EO_NAME, work)
     params = feature["properties"]["acquisitionInformation"][0]["acquisitionParameters"]
     assert [p["operationalMode"] for p in params] == ["MS4B", "PAN"]
-    assert [p["href"][-7:] for p in feature["properties"]["links"]["previews"]] == ["_MS.PNG", "PAN.PNG"]
+    assert [p["href"] for p in feature["properties"]["links"]["previews"]] == [
+        "/previews/overviews/%s.PNG" % BDL_EO_NAME]
 
 
-@pytest.mark.parametrize("keep,typecode,mode,wavelengths", [
-    (("_visual",), "L3_ORTVMS_", "MS", [VIS]),
-    (("_analytic_dn",), "L3_ORT_MS_", "MS", [VIS, NIR]),
+def test_collect_ignores_basic_images(tmp_path, work):
+    """Basic (not ortho) images belong to SkySatScene bundles only."""
+    entry = _copy_item(BDL_ID, BDL_JSON.parent, tmp_path / "item", ("_panchromatic",))
+    shutil.copy(BDL_JSON.parent / ("%s_analytic.tif" % BDL_ID),
+                entry.parent / ("%s_basic_analytic_dn.tif" % BDL_ID))
+    _, _, feature = _feature(entry, BDL_EO_NAME, work)
+    params = feature["properties"]["acquisitionInformation"][0]["acquisitionParameters"]
+    assert [p["operationalMode"] for p in params] == ["PAN"]
+    assert [m["href"] for m in feature["properties"]["links"]["measurements"]] == [
+        "/measurements/%s_panchromatic.tif" % BDL_ID]
+
+
+@pytest.mark.parametrize("keep,mode,wavelengths", [
+    (("_visual",), "MS", [VNIR, VIS]),
+    (("_analytic_dn",), "MS4B", [VIS, NIR]),
 ])
-def test_other_ortho_scene_types(tmp_path, work, keep, typecode, mode, wavelengths):
+def test_other_ortho_scene_components(tmp_path, work, keep, mode, wavelengths):
     src = BDL_JSON.parent
     item = tmp_path / "item"
     item.mkdir()
@@ -319,17 +334,31 @@ def test_other_ortho_scene_types(tmp_path, work, keep, typecode, mode, wavelengt
         shutil.copy(src / ("%s%s.tif" % (BDL_ID, name)), item / ("%s%s.tif" % (scene_id, k)))
     _, _, out = _feature(item / ("%s_metadata.json" % scene_id), PSH_EO_NAME, work)
     assert json_template.find_placeholders(out) == []
-    par = out["properties"]["acquisitionInformation"][0]["acquisitionParameters"][0]
-    assert out["properties"]["productInformation"]["productType"] == typecode
-    assert par["operationalMode"] == mode
-    assert par["wavelengths"] == wavelengths
+    params = out["properties"]["acquisitionInformation"][0]["acquisitionParameters"]
+    assert out["properties"]["productInformation"]["productType"] == "SYNORT_BDL"
+    assert [(p["operationalMode"], p["wavelengths"]) for p in params] == [(mode, wavelengths)]
+    assert "referenceSystemIdentifier" in out["properties"]["productInformation"]
+
+
+def test_ortho_panchromatic_preferred_over_dn(tmp_path, work):
+    """Real scene deliveries name the calibrated ortho panchromatic asset
+    <id>_ortho_panchromatic.tif, next to <id>_panchromatic_dn.tif."""
+    pan = ORDER_DIR / ("%s_panchromatic_dn.tif" % PAN_ID)
+    item = tmp_path / "item"
+    item.mkdir()
+    shutil.copy(PAN_JSON, item / PAN_JSON.name)
+    shutil.copy(pan, item / pan.name)
+    shutil.copy(pan, item / ("%s_ortho_panchromatic.tif" % PAN_ID))
+    prod, _, feature = _feature(item / PAN_JSON.name, PAN_EO_NAME, work)
+    assert [m["href"] for m in feature["properties"]["links"]["measurements"]] == [
+        "/measurements/%s_ortho_panchromatic.tif" % PAN_ID]
 
 
 def test_basic_multispectral_scene(tmp_path, work):
     entry = _copy_item(MSP_ID, MSP_JSON.parent, tmp_path / "item", ("_basic_analytic_dn",))
     _, _, feature = _feature(entry, MSP_EO_NAME, work)
     par = feature["properties"]["acquisitionInformation"][0]["acquisitionParameters"][0]
-    assert feature["properties"]["productInformation"]["productType"] == "L1BBDN_MS_"
+    assert feature["properties"]["productInformation"]["productType"] == "SYNORT_BDL"
     assert par["operationalMode"] == "MS4B"
     assert par["wavelengths"] == [VIS, NIR]
     assert [m["href"] for m in feature["properties"]["links"]["measurements"]] == [
@@ -369,21 +398,15 @@ def test_panchromatic_overview_is_grey(tmp_path):
 
 
 def test_product_type_tables_are_the_specialization_ones():
-    scene_types = {row[1] for row in product_skysat.SCENE_ASSETS}
-    assert scene_types | {product_skysat.BUNDLE_TYPECODE} == ALLOWED_PRODUCT_TYPES
-    assert set(product_skysat.PRODUCT_TYPES) == scene_types
+    assert set(product_skysat.TYPECODES.values()) == ALLOWED_PRODUCT_TYPES
     for typecode in ALLOWED_PRODUCT_TYPES:
         assert len(typecode) == 10, typecode
-    for _, typecode, level, kind in product_skysat.SCENE_ASSETS:
-        assert level in product_skysat.PROCESSING_LEVEL
-        assert kind in product_skysat.IMAGE_KINDS
-        assert product_skysat.PRODUCT_TYPES[typecode][0] in product_skysat.OPERATIONAL_MODES
-    for kind, suffix, patterns, mode, ranges in product_skysat.BUNDLE_COMPONENTS:
+    assert product_skysat.PROCESSING_LEVEL == "SYN"
+    for kind, patterns, mode, ranges, ortho in product_skysat.COMPONENTS:
         assert kind in product_skysat.IMAGE_KINDS
         assert mode in product_skysat.OPERATIONAL_MODES
-    # band count of the spectral ranges = band count of the image kind,
-    # panchromatic aside (one VNIR band over the whole range)
-    for kind, suffix, patterns, mode, ranges in product_skysat.BUNDLE_COMPONENTS:
+        # band count of the spectral ranges = band count of the image kind,
+        # panchromatic aside (one VNIR band over the whole range)
         bands = sum(len(product_skysat.SPECTRAL_RANGES[r]) for r in ranges if r != 'VNIR')
         assert bands in (0, product_skysat.IMAGE_KINDS[kind][0]), kind
 
@@ -407,7 +430,7 @@ def test_item_without_image_is_rejected(tmp_path):
     item = tmp_path / "item"
     item.mkdir()
     (item / PSH_JSON.name).write_bytes(PSH_JSON.read_bytes())
-    with pytest.raises(Exception, match="no supported SkySat scene image asset"):
+    with pytest.raises(Exception, match="no supported SkySat image asset"):
         product_skysat.Product_Skysat(str(item / PSH_JSON.name))
 
 
@@ -449,10 +472,9 @@ def test_packager_builds_the_bundle_zip(tmp_path, work, monkeypatch):
         names = set(zf.namelist())
         assert all(i.compress_type == zipfile.ZIP_STORED for i in zf.infolist())
     assert "%s.JSON" % BDL_EO_NAME in names
-    assert {"previews/overviews/%s_%s.PNG" % (BDL_EO_NAME, s)
-            for s in ("PSH3B", "PSH4B", "MS", "PAN")} <= names
+    assert "previews/overviews/%s.PNG" % BDL_EO_NAME in names
     assert {"measurements/%s" % p.name for p in BDL_JSON.parent.iterdir()} <= names
-    assert len(names) == 1 + 4 + 6
+    assert len(names) == 1 + 1 + 6
 
 
 def test_sar_fields_and_other_missions_absent(work):

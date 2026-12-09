@@ -33,6 +33,8 @@ MISSIONS = {
     "rapideye": ("rapideye_json", "ingest_rapideye.cfg", "ingester_rapideye.py", "v101", "package_rapideye_zips.py"),
     "kompsat": ("kompsat_json", "ingest_kompsat.cfg", "ingester_kompsat.py", "v101", "package_kompsat_zips.py"),
     "cartosat": ("cartosat_json", "ingest_cartosat.cfg", "ingester_cartosat.py", "v101", "package_cartosat_zips.py"),
+    "ikonos": ("ikonos_json", "ingest_ikonos.cfg", "ingester_ikonos.py", "v101", "package_ikonos_zips.py"),
+    "alos1": ("alos1_json", "ingest_alos1.cfg", "ingester_alos1.py", "v101", "package_alos1_zips.py"),
 }
 
 
@@ -63,9 +65,12 @@ def native_of(citation, sp):
 def cited(entry, citations, sp):
     """True when one of the manifests cites entry: by its file name, by
     <folder>/<file name> when the name is not unique (RADARSAT-2
-    product.xml), or - entry being a delivery ZIP the mission ingests as it
-    is - by the name of a file inside it."""
+    product.xml), by the name of its folder (ALOS-1: the citation is the
+    native product folder), or - entry being a delivery ZIP the mission
+    ingests as it is - by the name of a file inside it."""
     if entry.name in citations or "%s/%s" % (entry.parent.name, entry.name) in citations:
+        return True
+    if entry.is_file() and entry.parent.name in citations:
         return True
     if native_archive(entry, sp) and entry.suffix.lower() == ".zip":
         return any(name in citations for name in spaces.archive_member_names(entry))

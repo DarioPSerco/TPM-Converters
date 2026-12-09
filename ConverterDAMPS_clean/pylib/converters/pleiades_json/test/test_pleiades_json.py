@@ -36,6 +36,9 @@ VIS = {"spectralRange": "VIS", "startWavelength": 450e-09, "endWavelength": 700e
        "discreteWavelengths": [490e-09, 550e-09, 660e-09]}
 NIR = {"spectralRange": "NIR", "startWavelength": 775e-09, "endWavelength": 915e-09,
        "discreteWavelengths": [845e-09]}
+# spec Table 15 PSH NIR row, as written (check report DAMPS.ACR.FCR.007 2.1)
+NIR_PSH = {"spectralRange": "NIR", "startWavelength": 480e-09, "endWavelength": 820e-09,
+           "discreteWavelengths": [650e-09]}
 
 LEVEL_XML = {"1A": "RASTER_SENSOR", "2": "RASTER_PROJECTED", "3": "RASTER_ORTHO"}
 PROJECTED_CRS = ("<Projected_CRS><PROJECTED_CRS_CODE>urn:ogc:def:crs:EPSG::32719"
@@ -199,9 +202,9 @@ def test_multispectral_primary_values(tmp_path):
     (("P",), "1A", "L1APRI_PAN", ["PAN"], [[VNIR]], "L1A"),
     (("P",), "3", "L3_ORT_PAN", ["PAN"], [[VNIR]], "L3"),
     (("MS",), "3", "L3_ORT_MS_", ["MS"], [[VIS, NIR]], "L3"),
-    (("PMS",), "1A", "L1APRI_PSH", ["MS"], [[VNIR, VIS, NIR]], "L1A"),
-    (("PMS",), "2", "L2_PRO_PSH", ["MS"], [[VNIR, VIS, NIR]], "L2"),
-    (("PMS",), "3", "L3_ORT_PSH", ["MS"], [[VNIR, VIS, NIR]], "L3"),
+    (("PMS",), "1A", "L1APRI_PSH", ["MS"], [[VNIR, VIS, NIR_PSH]], "L1A"),
+    (("PMS",), "2", "L2_PRO_PSH", ["MS"], [[VNIR, VIS, NIR_PSH]], "L2"),
+    (("PMS",), "3", "L3_ORT_PSH", ["MS"], [[VNIR, VIS, NIR_PSH]], "L3"),
     (("P", "MS"), "1A", "L1APRI_BDL", ["MS", "PAN"], [[VIS, NIR], [VNIR]], "L1A"),
     (("MS", "P"), "2", "L2_PRO_BDL", ["MS", "PAN"], [[VIS, NIR], [VNIR]], "L2"),
     (("P", "MS"), "3", "L3_ORT_BDL", ["MS", "PAN"], [[VIS, NIR], [VNIR]], "L3"),

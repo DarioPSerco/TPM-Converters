@@ -80,7 +80,7 @@
         {
           "processStep": [
             {
-              "description": "EOPF-EOS Converter for COSMO-SkyMed",
+              "description": "EOPF-EOS Converter for COSMO-SKYMED",
               "stepDateTime": {
                 "created": "2021-02-01T15:30:23.000Z"
               },
@@ -98,7 +98,7 @@
               "reference": [
                 {
                   "title": "EOPF-EOS Specialization for COSMO-SkyMed products",
-                  "edition": "1.0"
+                  "edition": "1.01"
                 }
               ],
               "source": [
@@ -114,7 +114,7 @@
               "processingInformation": {
                 "softwareReference": {
                   "title": "EOPF-EOS Converter for COSMO-SkyMed",
-                  "edition": "1.0.0"
+                  "edition": "1.1.1"
                 }
               },
               "output": [

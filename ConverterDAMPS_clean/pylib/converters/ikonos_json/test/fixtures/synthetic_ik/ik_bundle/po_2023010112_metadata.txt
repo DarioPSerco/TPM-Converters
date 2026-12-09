@@ -1,0 +1,95 @@
+Version Number: 2.0
+======================================================================
+Company Information
+   Address
+      GeoEye (SYNTHETIC)
+======================================================================
+Product Order Metadata
+   Creation Date: 01/02/23
+   Product Order Number: 2023010112
+   Customer Project Name: EOPF-EOS test
+   Ground Station ID: PGS
+   Product Order Area (Geographic Coordinates)
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1526100900 degrees
+      Longitude: -66.4429126400 degrees
+      Coordinate: 2
+      Latitude: -24.1512926300 degrees
+      Longitude: -66.3655104800 degrees
+      Coordinate: 3
+      Latitude: -24.2290437400 degrees
+      Longitude: -66.3639118600 degrees
+      Coordinate: 4
+      Latitude: -24.2303659700 degrees
+      Longitude: -66.4413608600 degrees
+   Sensor Type: Satellite
+   Processing Level: Standard Geometrically Corrected
+   Image Type: PAN/MSI
+   Interpolation Method: Cubic Convolution
+   Stereo: Mono
+   Mosaic: No
+   Map Projection: Universal Transverse Mercator
+      UTM Specific Parameters
+         Hemisphere: S
+         Zone Number: 19
+   Datum: WGS84
+   Product Order Pixel Size: 1.0000000000 meters
+   Product Media Format: GeoTIFF
+   Bits per Pixel per Band: 11 bits per pixel
+======================================================================
+Source Image Metadata
+   Number of Source Images: 1
+   Source Image ID: 2023010112131400000011606100
+   Product Image ID: 000
+   Sensor: IKONOS-2
+   Acquired Nominal GSD
+      Cross Scan: 0.84 meters
+      Along Scan: 0.86 meters
+   Scan Azimuth: 179.98 degrees
+   Scan Direction: Reverse
+   Nominal Collection Azimuth: 289.6532 degrees
+   Nominal Collection Elevation: 72.24323 degrees
+   Sun Angle Azimuth: 25.0 degrees
+   Sun Angle Elevation: 23.0 degrees
+   Acquisition Date/Time: 2023-01-01 12:13:14.8 GMT
+   Percent Cloud Cover: 22
+======================================================================
+Product Space Metadata
+   Number of Image Components: 1
+   Product MBR Geographic Coordinates
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1526100900 degrees
+      Longitude: -66.4429126400 degrees
+      Coordinate: 2
+      Latitude: -24.1512926300 degrees
+      Longitude: -66.3655104800 degrees
+      Coordinate: 3
+      Latitude: -24.2290437400 degrees
+      Longitude: -66.3639118600 degrees
+      Coordinate: 4
+      Latitude: -24.2303659700 degrees
+      Longitude: -66.4413608600 degrees
+======================================================================
+Product Component Metadata
+   Number of Components: 1
+   Component ID: 0000000
+   Product Image ID: 000
+   Component File Name: po_2023010112_pan_0000000.tif po_2023010112_bgrn_0000000.tif
+   Component Geographic Corner Coordinates
+      Number of Coordinates: 4
+      Coordinate: 1
+      Latitude: -24.1526100900 degrees
+      Longitude: -66.4429126400 degrees
+      Coordinate: 2
+      Latitude: -24.1512926300 degrees
+      Longitude: -66.3655104800 degrees
+      Coordinate: 3
+      Latitude: -24.2290437400 degrees
+      Longitude: -66.3639118600 degrees
+      Coordinate: 4
+      Latitude: -24.2303659700 degrees
+      Longitude: -66.4413608600 degrees
+   Percent Component Cloud Cover: 22
+======================================================================

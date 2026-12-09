@@ -19,7 +19,7 @@
         "instrumentShortName": "<instrumentShortName>",
         "sensorType": "<sensorType>"
       },
-      "acquisitionParameters": "<acquisition parameters array, one entry per component (spec Tables 11-16)>"
+      "acquisitionParameters": "<acquisition parameters array, one entry per component (spec Tables 10-14)>"
     }],
     "productInformation": {
       "size": "<native product size bytes (number)>",
@@ -66,8 +66,8 @@
       }]
     },
     "links": {
-      "measurements": "<measurements links array (spec Table 22)>",
-      "previews": "<previews links array (spec Table 23)>"
+      "measurements": "<measurements links array (spec Table 20)>",
+      "previews": "<previews links array (spec Table 21)>"
     }
   }
 }

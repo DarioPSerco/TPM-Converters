@@ -1,7 +1,12 @@
-__version__ = '1.1.0'
+__version__ = '1.1.1'
 
 EOSIP_CONVERTER_LIBRARY_VERSION_REQ = ">=1.1.0"
-VERSION_CHANGES = {}
+VERSION_CHANGES = {
+    '1.1.0': 'Start of version tracking',
+    '1.1.1': 'Check report DAMPS.ACR.FCR.005: preview re-oriented north up / east right '
+             '(ground range products were mirrored), processStep description in upper case '
+             'per spec Table 18, specialization edition 1.01',
+}
 
 def ensure_eosip_converter_version_is_valid(required_version):
     from packaging.version import Version

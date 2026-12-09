@@ -64,7 +64,7 @@ def package_one(mf):
     print("=> %s  (native %s, type %s, %d browse, canon %s)" % (out.name, native_id, ptype, len(bs), canon.name))
     with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED, allowZip64=True) as zf:
         zf.write(mf, "%s.JSON" % product)
-        zf.writestr("preview/overviews/%s.PNG" % product, png_bytes(canon))
+        zf.writestr("previews/overviews/%s.PNG" % product, png_bytes(canon))
         add_tree(zf, native, "measurements")
     print("   done  %.1f MB" % (out.stat().st_size / 1e6))
     return native

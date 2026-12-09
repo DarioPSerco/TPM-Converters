@@ -87,7 +87,7 @@
       ],
       "previews": [
         {
-          "href": "/preview/overviews/<product id>.PNG",
+          "href": "/previews/overviews/<product id>.PNG",
           "type": "image/png",
           "title": "Preview Image",
           "category": "OVERVIEW"

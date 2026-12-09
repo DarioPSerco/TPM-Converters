@@ -234,7 +234,7 @@ def build_layers(met, product, eo_product_name, native_product_name=None):
             "links": {
                 "measurements": [{"href": "/measurements/%s" % native_file if native_file else None,
                                   "type": _measurements_type(native_file)}],
-                "previews": [{"href": "/preview/overviews/%s.PNG" % eo_product_name}],
+                "previews": [{"href": "/previews/overviews/%s.PNG" % eo_product_name}],
             },
         },
     }

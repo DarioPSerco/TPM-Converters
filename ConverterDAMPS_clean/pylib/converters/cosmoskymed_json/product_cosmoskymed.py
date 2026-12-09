@@ -225,6 +225,7 @@ class Product_CosmoSkymed(Product_Directory):
         self.polarisations = []
         self.image_dataset = None
         self.quicklook_dataset = None
+        self.quicklook_attrs = {}
         # GeoTIFF delivery only: member names inside the .tgz
         self.members = []
         self.image_file = None
@@ -265,6 +266,7 @@ class Product_CosmoSkymed(Product_Directory):
                         continue
                     if name == QUICKLOOK_DATASET and self.quicklook_dataset is None:
                         self.quicklook_dataset = obj.name
+                        self.quicklook_attrs = {k: decode(v) for k, v in obj.attrs.items()}
                     elif CORNER_ATTRS[0] in obj.attrs and self.image_dataset is None:
                         self.image_dataset = obj.name
                         self.image_attrs = {k: decode(v) for k, v in obj.attrs.items()}
@@ -330,6 +332,7 @@ class Product_CosmoSkymed(Product_Directory):
             tag = str(node.tag)
             if tag == QUICKLOOK_DATASET and self.quicklook_dataset is None:
                 self.quicklook_dataset = tag
+                self.quicklook_attrs = attrs_of(node)
             elif tag in IMAGE_DATASETS and self.image_dataset is None:
                 candidate = attrs_of(node)
                 if CORNER_ATTRS[0] in candidate:
@@ -413,9 +416,13 @@ class Product_CosmoSkymed(Product_Directory):
         """Write the native quicklook as a PNG at destPath: the `S0n/QLK`
         HDF5 dataset, or the `<name>.QLK.tif` member of the .tgz delivery.
 
-        The quicklook keeps its native orientation (see the 'Quick Look
-        Lines/Columns Order' attributes); it is written as-is, with no
-        re-orientation."""
+        The quicklook is re-oriented to the map (north up, east right) with
+        the flips preview_flips() derives from the image geodetic corners:
+        a ground / slant range product keeps the acquisition geometry
+        (lines EARLY-LATE, columns NEAR-FAR), so a descending right-looking
+        or an ascending left-looking scene comes out mirrored east-west
+        otherwise. Geocoded products (NORTH-SOUTH / WEST-EAST) need no
+        flip."""
         from PIL import Image
 
         if self.native_format == FORMAT_HDF5:
@@ -440,10 +447,50 @@ class Product_CosmoSkymed(Product_Directory):
             if image.mode not in ("L", "RGB"):
                 image = Image.fromarray(self._to_uint8(np.asarray(image)))
 
+        flip_lines, flip_columns = self.preview_flips()
+        if flip_columns:
+            image = image.transpose(Image.FLIP_LEFT_RIGHT)
+        if flip_lines:
+            image = image.transpose(Image.FLIP_TOP_BOTTOM)
+        print((" #### quicklook orientation: flip lines=%s, flip columns=%s"
+               % (flip_lines, flip_columns)))
+
         image.save(destPath, "PNG")
         self.preview_path = destPath
         print((" #### quicklook written: %s" % destPath))
         return destPath
+
+    def preview_flips(self):
+        """(flip_lines, flip_columns) that bring the quicklook to north up /
+        east right.
+
+        The Top/Bottom Left/Right Geodetic Coordinates attributes are the
+        geodetic positions of the first / last line and column of the image
+        dataset. Columns are flipped when the left edge lies east of the
+        right edge, lines when the top edge lies south of the bottom edge.
+        When the quicklook declares a Lines / Columns Order different from
+        the image one, its axis is reversed with respect to the image
+        corners, so that flip is toggled."""
+        tl, tr, br, bl = [as_floats(self.need_attr(name))[:2] for name in CORNER_ATTRS]
+
+        def east_of(lon_a, lon_b):
+            # signed longitude step a -> b, safe across the antimeridian
+            return ((lon_b - lon_a + 180.0) % 360.0) - 180.0
+
+        step_east = (east_of(tl[1], tr[1]) + east_of(bl[1], br[1])) / 2.0
+        step_north = ((tl[0] + tr[0]) - (bl[0] + br[0])) / 2.0
+        flip_columns = step_east < 0
+        flip_lines = step_north < 0
+
+        for axis in ('Lines', 'Columns'):
+            image_order = self.attr('%s Order' % axis)
+            quicklook_order = self.quicklook_attrs.get('Quick Look %s Order' % axis)
+            if image_order and quicklook_order and                     str(image_order).strip().upper() != str(quicklook_order).strip().upper():
+                if axis == 'Lines':
+                    flip_lines = not flip_lines
+                else:
+                    flip_columns = not flip_columns
+        return flip_lines, flip_columns
 
     @staticmethod
     def _to_uint8(data):

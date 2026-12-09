@@ -24,7 +24,7 @@ VERSION = f"SkySat converter V:{__version__}"
 
 # EOPF-EOS package name reference, spec section "Package Format and Naming
 # Convention": <MMM>_<CCCC>_<TTTTTTTTTT>_<start>_<stop>_<vvvv>
-EO_REF_NAME = 'SSC_OPER_L3_ORT_PSH_20100527T231608_20100527T231908_0001'
+EO_REF_NAME = 'SSC_OPER_L3_ORT_BDL_20100527T231608_20100527T231908_0001'
 
 
 class ingester_skysat(ingester.Ingester):
@@ -49,7 +49,7 @@ class ingester_skysat(ingester.Ingester):
     # Build and write the JSON metadata manifest and the overview PNG(s)
     # (replaces XML/eoSIP output). The overviews are written next to the
     # manifest: SkySat delivers no browse image, so they are rendered from
-    # the item's GeoTIFFs (four for a SYNORT_BDL bundle) and the packager
+    # the item GeoTIFFs (one overview per product) and the packager
     # zips those files.
     #
     def _emit_json(self, processInfo):

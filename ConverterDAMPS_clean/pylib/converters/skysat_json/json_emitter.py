@@ -8,32 +8,35 @@ mission-agnostic generator. Output follows "EOPF-EOS SPECIALIZATION FOR
 SKYSAT PRODUCTS" 1.01 through its own placeholder template
 (``feature_template_ssc.json``) and matches ``TDS/template/SSC-template.json``.
 
-Spec readings encoded here:
-- lineage: ONE process step, the EOPF-EOS converter (Table 19). Its source
-  follows Table 19 (``sourceCitation.title`` + ``processedLevel.code``), not
+Spec readings encoded here (specialization 1.01, draft v1.01C):
+- product types: bundles only, ``SYNORT_BDL`` for a SkySatScene item and
+  ``L3_ORT_BDL`` for a SkySatCollect item (section 1.1).
+- lineage: ONE process step, the EOPF-EOS converter (Table 17). Its source
+  follows Table 17 (``sourceCitation.title`` + ``processedLevel.code``), not
   the example's ``citation``; ``common.json_template.lineage_citation``
   reads both.
 - the native product name is the item metadata file the conversion starts
   from (``<item id>_metadata.json``), as for PlanetScope, so the packager and
   the runner can find the native item again from the manifest.
-- processedLevel code (Table 19): ``L1A`` / ``L1B`` / ``L3B``, ``SYN`` for the
-  SkySat Collect bundle. processingLevel (Table 18): ``1A`` / ``1B`` / ``3``,
-  not the example's ``1``.
-- processingDate: mandatory in Table 18 although the examples leave it out.
-- acquisitionParameters: one entry per component - one outside the bundle,
-  one per image kind of the SYNORT_BDL bundle, in the example's order
-  (3-band pansharpened, 4-band pansharpened, 4-band analytic, panchromatic).
-- wavelengths: ``endWavelength`` as Table 14 and the examples spell it; one
-  entry per spectral range, start / end the outer bounds of its bands,
-  discreteWavelengths the band centres (the example's VIS entry:
-  450-695 nm, 482.5 / 555 / 650 nm).
+- processingLevel (Table 16) and processedLevel code (Table 17): ``SYN``,
+  the only allowed value (the example's ``1`` / ``L1A`` are leftovers).
+- processingDate: mandatory in Table 16 although the example leaves it out.
+- acquisitionParameters: one entry per component (image kind) of the
+  bundle, in the example's order (3-band pansharpened, 4-band
+  pansharpened, 4-band analytic, panchromatic, then the basic images of a
+  scene).
+- wavelengths: one entry per spectral range of Table 14, start / end the
+  outer bounds of its bands, discreteWavelengths the band centres (the
+  example's VIS entry: 450-695 nm, 482.5 / 555 / 650 nm; NIR 820 nm, the
+  example says 870).
 - acquisitionAngles: acrossTrackIncidenceAngle from the item view angle;
   the optional alongTrackIncidenceAngle is left out (not delivered).
-- links titles: Tables 22 / 23 (``Native EO Product`` / ``Preview Image``),
-  not the example's ``Native File`` / ``Product browse``. Previews sit in
-  ``/previews/overviews/`` (section 4) and keep the ``.PNG`` extension the
-  text asks for, also for the four bundle overviews.
-- cloudCover (Table 20, optional) and referenceSystemIdentifier (Table 17,
+- links: one measurements link per component image (Table 19: more than
+  one for a bundle), titles from Tables 20 / 21 (``Native EO Product`` /
+  ``Preview Image``), not the example's ``Native File`` / ``Product
+  browse``. ONE overview ``/previews/overviews/<package name>.PNG``
+  (section 4 and the example), although Table 19 says two for bundles.
+- cloudCover (Table 18, optional) and referenceSystemIdentifier (Table 15,
   geo-referenced products only) are written only when available.
 
 This replaces the XML / eoSIP .SIP.ZIP output stage. No XML / no eoSIP.
@@ -154,11 +157,11 @@ def build_layers(met, product, eo_product_name, native_product_name=None):
                     "category": "DATA",
                 } for m in measurements] or None,
                 "previews": [{
-                    "href": "/previews/overviews/%s%s.PNG" % (eo_product_name, c["previewSuffix"]),
+                    "href": "/previews/overviews/%s" % name,
                     "type": "image/png",
                     "title": "Preview Image",
                     "category": "OVERVIEW",
-                } for c in components] or None,
+                } for name in product.overview_names(eo_product_name)],
             },
         },
     }
