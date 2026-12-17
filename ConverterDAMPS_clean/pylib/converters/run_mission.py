@@ -32,6 +32,7 @@ MISSIONS = {
     "radarsat2": ("radarsat2_json", "ingest_radarsat2.cfg", "ingester_radarsat2.py", "v101", "package_radarsat2_zips.py"),
     "rapideye": ("rapideye_json", "ingest_rapideye.cfg", "ingester_rapideye.py", "v101", "package_rapideye_zips.py"),
     "kompsat": ("kompsat_json", "ingest_kompsat.cfg", "ingester_kompsat.py", "v101", "package_kompsat_zips.py"),
+    "spot": ("spot_json", "ingest_spot.cfg", "ingester_spot.py", "v101", "package_spot_zips.py"),
 }
 
 
@@ -63,10 +64,14 @@ def cited(entry, citations, sp):
     """True when one of the manifests cites entry: by its file name, by
     <folder>/<file name> when the name is not unique (RADARSAT-2
     product.xml), or - entry being a delivery ZIP the mission ingests as it
-    is - by the name of a file inside it."""
+    is - by the name of a file inside it, or by <ZIP name>/<path inside it>
+    (SPOT)."""
     if entry.name in citations or "%s/%s" % (entry.parent.name, entry.name) in citations:
         return True
     if native_archive(entry, sp) and entry.suffix.lower() == ".zip":
+        prefix = "%s/" % entry.name
+        if any(c.startswith(prefix) for c in citations):
+            return True
         return any(name in citations for name in spaces.archive_member_names(entry))
     return False
 
