@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<qualityReport xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:eop="http://www.opengis.net/eop/2.1" xmlns:gml="http://www.opengis.net/gml/3.2"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.eoportal.org/LTDP/QR/1.0" xmlns="http://www.eoportal.org/LTDP/QR/1.0">
+     <metadata>
+          <productQualityReportURL>SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A.TAR</productQualityReportURL>
+          <productQualityStatus>DEGRADED</productQualityStatus>
+          <productQualityDegradationTag>HighRfi</productQualityDegradationTag>
+          <platformShortName>SEASAT</platformShortName>
+          <instrumentShortName>SAR</instrumentShortName>
+          <productType>SEA_GEC_1P</productType>
+          <orbitNumber>963</orbitNumber>
+          <orbitDirection>ASCENDING</orbitDirection>
+          <productStartTime>1978-09-02T07:59:37Z</productStartTime>
+          <productStopTime>1978-09-02T07:59:51Z</productStopTime>
+          <creationTime>2014-10-05T04:51:04Z</creationTime>
+     </metadata>
+     <geolocal>
+          <wrsLatitudeGrid  codeSpace="">1056</wrsLatitudeGrid >
+          <wrsLongitudeGrid  codeSpace="">234</wrsLongitudeGrid >
+          <eop:Footprint gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_1">
+               <eop:multiExtentOf>
+                    <gml:MultiSurface gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_2">
+                         <gml:surfaceMember>
+                              <gml:Polygon gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_3">
+                                   <gml:exterior>
+                                        <gml:LinearRing>
+                                             <gml:posList>51.319725 -1.706141 51.281944 0.243153 50.089542 0.161897 50.125763 -1.738614 51.319725 -1.706141</gml:posList>
+                                        </gml:LinearRing>
+                                   </gml:exterior>
+                              </gml:Polygon>
+                         </gml:surfaceMember>
+                    </gml:MultiSurface>
+               </eop:multiExtentOf>
+          </eop:Footprint>
+          <wrsFootprint>
+               <eop:Footprint gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_4">
+                    <eop:multiExtentOf>
+                         <gml:MultiSurface gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_5">
+                              <gml:surfaceMember>
+                                   <gml:Polygon gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_6">
+                                        <gml:exterior>
+                                             <gml:LinearRing>
+                                                  <gml:posList>50.466260 0.237163 51.095607 -0.276638 50.704456 -1.571276 50.080288 -1.042356 50.466260 0.237163</gml:posList>
+                                             </gml:LinearRing>
+                                        </gml:exterior>
+                                   </gml:Polygon>
+                              </gml:surfaceMember>
+                         </gml:MultiSurface>
+                    </eop:multiExtentOf>
+               </eop:Footprint>
+          </wrsFootprint>
+          <geolocationConfidence>true</geolocationConfidence>
+          <geolocationCornerConfidence uom="km">0.05 0.05 0.05 0.05</geolocationCornerConfidence>
+     </geolocal>
+     <instrument>
+          <pixelCount>115589120</pixelCount>
+          <dopplerCentroid uom="Hz">-995.91</dopplerCentroid>
+          <dopplerFrequencyRateWithSlantRange uom="Hz/km">-7.6074</dopplerFrequencyRateWithSlantRange>
+          <incidenceAngle>
+               <nearRange uom="degrees">19.7</nearRange>
+               <midRange uom="degrees">24.8</midRange>
+               <farRange uom="degrees">28.9</farRange>
+          </incidenceAngle>
+          <saturated uom="%">0.06</saturated>
+          <rfi>
+               <qualityDegradation threshold="5.0%">true</qualityDegradation>
+               <meanRfiPower uom="%rawSignalPower">8.25</meanRfiPower>
+          </rfi>
+          <missingElement>
+               <qualityDegradation threshold="5.0%">false</qualityDegradation>
+               <totalLineNumber>0</totalLineNumber>
+          </missingElement>
+          <inputDataMean>15.78</inputDataMean>
+          <inputDataStd>3.79</inputDataStd>
+          <outputDataMean>235.74</outputDataMean>
+          <outputDataStd>123.71</outputDataStd>
+          <prfCodeChanges>0</prfCodeChanges>
+          <swstChanges>0</swstChanges>
+          <orbitStateVector>
+               <X uom="km">4461.011680</X>
+               <Y uom="km">-498.285640</Y>
+               <Z uom="km">5586.723900</Z>
+               <Vx uom="km/s">-5.472052</Vx>
+               <Vy uom="km/s">-3.425445</Vy>
+               <Vz uom="km/s">4.056463</Vz>
+               <time>1978-09-02T08:00:23.000Z</time>
+               <referenceSystem>ECR</referenceSystem>
+          </orbitStateVector>
+     </instrument>
+</qualityReport>

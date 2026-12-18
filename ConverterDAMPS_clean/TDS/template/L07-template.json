@@ -1,0 +1,214 @@
+{
+  "type": "Feature",
+  "id": "L07_OPER_L1_ORT_MSP_19990711T081637_19990711T081705_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          36.5815,
+          52.6681
+        ],
+        [
+          35.913,
+          51.0829
+        ],
+        [
+          38.4368,
+          50.7142
+        ],
+        [
+          39.1911,
+          52.2862
+        ],
+        [
+          36.5815,
+          52.6681
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "L07_OPER_L1_ORT_MSP_19990711T081637_19990711T081705_0000",
+    "date": "1999-07-11T08:16:37.000Z/1999-07-11T08:17:05.000Z",
+    "created": "2026-12-14T16:03:44.636Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "Landsat-7",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "ETM+",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "1999-07-11T08:16:37.000Z",
+            "endingDateTime": "1999-07-11T08:17:05.000Z",
+            "operationalMode": "MS",
+            "acquisitionStation": "FUI",
+            "resolution": 30.0,
+            "orbitNumber": 1263,
+            "orbitDirection": "DESCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 145.414,
+              "illuminationElevationAngle": 56.7824
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 5.2e-07,
+                "endWavelength": 9e-07,
+                "discreteWavelengths": [
+                  7.1e-07
+                ]
+              },
+              {
+                "spectralRange": "VIS",
+                "startWavelength": 4.5e-07,
+                "endWavelength": 6.9e-07,
+                "discreteWavelengths": [
+                  4.85e-07,
+                  5.7e-07,
+                  6.6e-07
+                ]
+              },
+              {
+                "spectralRange": "NIR",
+                "startWavelength": 7.7e-07,
+                "endWavelength": 9e-07,
+                "discreteWavelengths": [
+                  8.35e-07
+                ]
+              },
+              {
+                "spectralRange": "SWIR",
+                "startWavelength": 1.55e-06,
+                "endWavelength": 2.35e-06,
+                "discreteWavelengths": [
+                  1.65e-06,
+                  2.215e-06
+                ]
+              },
+              {
+                "spectralRange": "TIR",
+                "startWavelength": 1.04e-05,
+                "endWavelength": 1.25e-05,
+                "discreteWavelengths": [
+                  1.145e-05
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 826724893,
+      "productType": "L1_ORT_MSP",
+      "processingLevel": "1",
+      "processingDate": "2020-01-11T07:36:22.000Z",
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/32637",
+      "cloudCover": 12.0,
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for LANDSAT",
+              "stepDateTime": {
+                "created": "2026-12-14T16:03:44.636Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for LANDSAT 1-7 Products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783"
+                  },
+                  "processedLevel": {
+                    "code": "L1"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for LANDSAT",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "L07_OPER_L1_ORT_MSP_19990711T081637_19990711T081705_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783.TIFF/LE71770241999192FUI00_B1.TIF",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/L07_OPER_L1_ORT_MSP_19990711T081637_19990711T081705_0000_BID.PNG",
+          "type": "image/png",
+          "title": "Product browse Lower Resolution",
+          "category": "OVERVIEW"
+        },
+        {
+          "href": "/previews/overviews/L07_OPER_L1_ORT_MSP_19990711T081637_19990711T081705_0000_BIF.JPG",
+          "type": "image/jpeg",
+          "title": "Product browse Full Resolution",
+          "category": "OVERVIEW"
+        },
+        {
+          "href": "/previews/overviews/L07_OPER_L1_ORT_MSP_19990711T081637_19990711T081705_0000_BIQ.PNG",
+          "type": "image/png",
+          "title": "Product browse Quality Assessment Band",
+          "category": "OVERVIEW"
+        }
+      ],
+      "quality": [
+        {
+          "href": "/quality/LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783.QR.PDF",
+          "type": "application/pdf",
+          "title": "LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783.QR.PDF",
+          "category": "QUALITY"
+        },
+        {
+          "href": "/quality/LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783.QR.XML",
+          "type": "application/xml",
+          "title": "LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783.QR.XML",
+          "category": "QUALITY"
+        }
+      ]
+    }
+  }
+}

@@ -27,6 +27,11 @@ Le missioni supportate sono:
 - IRS-P5 (Cartosat-1) / IRS-P6: `cartosat`
 - IKONOS-2: `ikonos`
 - ALOS-1 (PRISM): `alos1`
+- ALOS-1 (PALSAR): `alos1sar`
+- Seasat: `seasat`
+- ALOS-2 (PALSAR-2): `alos2` (in `INBOX` va la cartella di consegna JAXA, o il suo ZIP)
+- Landsat 1-5, 7: `landsat`
+- Landsat 8, 9: `landsat8` (in `INBOX` va il `.tar` USGS)
 
 ## 2. Prerequisiti
 
@@ -126,6 +131,11 @@ Esempi di file di ingresso:
 | IRS-P5 / IRS-P6 | `<consegna>_oid.txt`; `em3d_*_dsm.tif`; `metadata.xml` (IRS-P6) |
 | IKONOS-2 | `po_<ordine>_metadata.txt` |
 | ALOS-1 (PRISM) | `IVPSM<...>.CSV` (L0); `<P>.MD.XML` (L1B) |
+| ALOS-1 (PALSAR) | `<P>.MD.XML` |
+| Seasat | `<P>.MD.XML` |
+| ALOS-2 (PALSAR-2) | `summary.txt` |
+| Landsat 1-7 | `<P>.MTR.XML` |
+| Landsat 8-9 | `<ID>_MTL.txt` |
 
 Esempio GeoEye:
 
@@ -955,3 +965,159 @@ Limiti noti:
   controllare lo spazio su disco.
 - Level 1B: la stazione (`eop:acquisitionStation`) e i report di qualita'
   sono obbligatori.
+
+## 22. ALOS-1 (PALSAR)
+
+Converter per i prodotti radar ALOS-1 PALSAR, secondo "EOPF-EOS
+Specialization for ALOS-1 PALSAR products" 1.0. Copiare il pacchetto ESA in
+`TDS\ALOS1SAR\INBOX` (lo ZIP cosi' com'e', oppure la cartella gia' estratta):
+
+```text
+TDS\ALOS1SAR\INBOX\AL1_OESA_FBD_RAW_0P_<...>_0002.ZIP
+    <P>.MD.XML                          file di ingresso
+    <P>.SI.XML, <P>.BI.PNG
+    <P>.CEOS\VOL-..., LED-..., IMG-HH-..., IMG-HV-..., TRL-...
+```
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py alos1sar
+```
+
+| Nativo | Tipo prodotto |
+|---|---|
+| FBS_RAW_0P / FBD_RAW_0P | `L0_BXF____` |
+| PLR_RAW_0P | `L0_PLR____` |
+| WB1_RAW_0P / WB2_RAW_0P | `L0_SC_____` |
+| <modo>_SLC_1P / _GEC_1P / _GDH_1P / _GRD_1P | `L1_BXF_SLC`, `L1_PLR_GEC`, `L1_SC__GRD`, ... (GDH -> GRD) |
+
+Limiti noti: i prodotti Stripline (`L0_<modo>_STL`) e il pacchetto di downlink
+grezzo `AL1_OESR_<modo>_DWL_0P` non sono supportati (il DWL finisce in
+`FAILEDSPACE`). Verificato end to end sui 13 pacchetti scena reali del TDS.
+
+## 23. Seasat
+
+Converter per i prodotti Seasat SAR, secondo "EOPF-EOS Specialization for
+Seasat products" 1.01. Copiare il pacchetto ESA in `TDS\SEASAT\INBOX`:
+
+```text
+TDS\SEASAT\INBOX\SE1_OPER_SEA_GEC_1P_<...>_B40A.ZIP
+    <P>.MD.XML                          file di ingresso
+    <P>.QR.XML, <P>.BI.PNG, <P>.BI.XML, <P>.SI.XML
+    <P>.TAR                             prodotto (GEC: GeoTIFF <P>.GTIF)
+```
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py seasat
+```
+
+Tipi prodotto: `SEA_RAW_0P` -> `L0_IM_____`, `SEA_PRI_1P` -> `L1_IM__PRI`,
+`SEA_SLC_1P` -> `L1_IM__SLC`, `SEA_GEC_1P` -> `L1_IM__GEC`. Il TAR viene
+estratto dentro `measurements\` al posto del TAR stesso.
+
+Limiti noti: rangeResolution e azimuthResolution sono il valore nominale
+25 m (il pacchetto non li contiene); un GEC senza codice EPSG nel GeoTIFF
+fallisce. Verificato end to end solo su un prodotto reale GEC.
+
+## 24. Landsat 1-7
+
+Converter per i prodotti Landsat 1-5 e 7 (MSS, TM, RBV, ETM+), secondo
+"EOPF-EOS Specialization for LANDSAT 1-7 Products" 1.0 (manuale
+DAMPS.SER.MAN.076, tool DAMPS.SER.TOO.072). Copiare il pacchetto ESA in
+`TDS\LANDSAT\INBOX`:
+
+```text
+TDS\LANDSAT\INBOX\LS07_RFUI_ETM_GTC_1P_<...>_8783.ZIP
+    <P>.MTR.XML                         file di ingresso
+    <P>.TIFF\                           prodotto USGS (bande GeoTIFF, *_MTL.txt)
+    <P>.BP.PNG, <P>.JPG, <P>.QA.PNG     browse
+    <P>.QR.XML, <P>.QR.PDF              quality report
+```
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py landsat
+```
+
+Tipi prodotto: MSS / TM -> `L0_____MS_`, `L1_GEO_MS_` (archivio GEO),
+`L1_ORT_MS_` (archivio GTC); RBV -> `L1_OPT_PAN`; ETM+ -> `L0_____MSP`,
+`L1_GEO_MSP`, `L1_ORT_MSP`. Nome pacchetto
+`L0<n>_OPER_<tipo>_<start>_<stop>_0000`.
+
+Nel pacchetto: tutto il nativo in `measurements\`, i browse rinominati
+`<id>_BID.PNG`, `<id>_BIF.JPG`, `<id>_BIQ.PNG` in `previews\overviews\`, il
+quality report in `quality\`.
+
+Limiti noti: verificato end to end su due prodotti reali (Landsat-2 MSS L1G,
+Landsat-7 ETM+ L1T); TM, RBV e Level 0 solo su fixture. Un prodotto senza
+quality report (`<P>.QR.*`) fallisce (link quality obbligatorio).
+
+## 25. Landsat 8
+
+Converter per i prodotti Landsat 8 e 9 (OLI, TIRS), secondo "EOPF-EOS
+Specialization for LANDSAT 8 Products" 1.0 (manuale DAMPS.SER.MAN.054, tool
+DAMPS.SER.TOO.050). Il nativo e' il prodotto USGS Collection 2 `<ID>.tar`:
+copiarlo cosi' com'e' in `TDS\LANDSAT8\INBOX` (il runner lo estrae):
+
+```text
+TDS\LANDSAT8\INBOX\LC08_L2SR_208039_20190329_20201016_02_T2.tar
+    <ID>_MTL.txt                        file di ingresso
+    <ID>_SR_B1.TIF ... <ID>_QA_*.TIF    bande
+    <ID>_ANG.txt, <ID>_SR_stac.json     effemeridi, footprint
+    <ID>_thumb_large.jpeg               browse
+```
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py landsat8
+```
+
+Tipi prodotto (da `PROCESSING_LEVEL` del MTL): L1GT / L1GS ->
+`L1_GEO_MSP`, L1TP -> `L1_ORT_MSP`, L2SP / L2SR -> `L2_SP__MSP`. Nome
+pacchetto `L0<8|9>_OPER_<tipo>_<t>_<t>_0000`.
+
+Nel pacchetto: tutto il nativo in `measurements\`, il browse
+`<id>_BID.JPG` in `previews\overviews\`; nessun link quality.
+
+Scelte di lettura (il prodotto USGS non ha questi dati):
+- inizio = fine acquisizione = ora centro scena (`SCENE_CENTER_TIME`);
+- `orbitNumber` = WRS path (orbita relativa; l'orbita assoluta manca);
+- `orbitDirection` dalle effemeridi di `<ID>_ANG.txt`;
+- stazione omessa se non nella lista ammessa (USGS `LGN`).
+
+Limiti noti: verificato end to end su un prodotto reale (Landsat-8 L2SR);
+Level 1 e Landsat 9 solo su fixture.
+
+## 26. ALOS-2 (PALSAR-2)
+
+Converter per i prodotti ALOS-2 PALSAR-2, secondo "EOPF-EOS Specialization
+for ALOS-2 Radar products" 1.0 (manuale DAMPS.SER.MAN.073, tool
+DAMPS.SER.TOO.069). Il nativo e' la cartella di consegna JAXA: copiarla (o il suo ZIP) in `TDS\ALOS2\INBOX`:
+
+```text
+TDS\ALOS2\INBOX\0000324259_001001_ALOS2269782120-190522\
+    summary.txt                         file di ingresso
+    IMG-HH-<...>.tif, IMG-HV-<...>.tif  immagini
+    BRS-HH-<...>.jpg, BRS-HV-<...>.jpg  browse
+    LUT-<pol>-<...>.txt, <...>.kml
+```
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py alos2
+```
+
+Tipi prodotto (dal product id JAXA, es. `FBDR1.5GPD`): SB -> `SL`, UB ->
+`SMF`, HB -> `SM`, FB -> `SMW`, WB / VB -> `SC`, WW -> `SCW`; livello 1.1 ->
+`L1_*_SLC`, 1.5 -> `L1_*_GRD`, 2.1 -> `L2_SC__GTC`, 3.1 -> `L3_*____`. Solo
+gli undici tipi della specializzazione sono accettati. Nome pacchetto
+`AL2_OPER_<tipo>_<start>_<stop>_0000`.
+
+Nel pacchetto: tutta la cartella in `measurements\`, il browse della prima
+polarizzazione convertito in `<id>.PNG` in `previews\overviews\`.
+
+Scelte di lettura (il prodotto JAXA non ha questi dati):
+- `incidenceAngle` calcolato dall'off-nadir (`Img_OffNadirAngle`), Terra
+  sferica, quota 628 km;
+- risoluzioni = valori nominali della Table 3;
+- `referenceSystemIdentifier` = EPSG:4326 quando il GeoTIFF non ha un
+  codice EPSG proiettato (stereografica polare JAXA, slant range).
+
+Limiti noti: verificato end to end su un prodotto reale (FBD Level 1.5
+GeoTIFF); altri modi, livelli e consegne CEOS solo su fixture.

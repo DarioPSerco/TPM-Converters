@@ -35,6 +35,11 @@ MISSIONS = {
     "cartosat": ("cartosat_json", "ingest_cartosat.cfg", "ingester_cartosat.py", "v101", "package_cartosat_zips.py"),
     "ikonos": ("ikonos_json", "ingest_ikonos.cfg", "ingester_ikonos.py", "v101", "package_ikonos_zips.py"),
     "alos1": ("alos1_json", "ingest_alos1.cfg", "ingester_alos1.py", "v101", "package_alos1_zips.py"),
+    "alos1sar": ("alos1sar_json", "ingest_alos1sar.cfg", "ingester_alos1sar.py", "v101", "package_alos1sar_zips.py"),
+    "alos2": ("alos2_json", "ingest_alos2.cfg", "ingester_alos2.py", "v101", "package_alos2_zips.py"),
+    "seasat": ("seasat_json", "ingest_seasat.cfg", "ingester_seasat.py", "v101", "package_seasat_zips.py"),
+    "landsat": ("landsat_json", "ingest_landsat.cfg", "ingester_landsat.py", "v101", "package_landsat_zips.py"),
+    "landsat8": ("landsat8_json", "ingest_landsat8.cfg", "ingester_landsat8.py", "v101", "package_landsat8_zips.py"),
 }
 
 
@@ -145,7 +150,7 @@ def short_entry(entry, alias):
 def convert(mission_dir, cfg, ingester, ver, sp):
     before = outspace_citations(sp)
     results = []  # (entry, unit, ok, detail)
-    spaces.expand_zips(sp)  # INBOX/*.zip|.tar.gz|.tgz -> TMPSPACE/STAGE_<n>/
+    spaces.expand_zips(sp)  # INBOX/*.zip|.tar.gz|.tgz|.tar -> TMPSPACE/STAGE_<n>/
     # an archive still sitting in INBOX failed to unpack: count it, do not hide it
     for zp in spaces.inbox_archives(sp):
         results.append((zp, None, False, "unzip failed, left in INBOX"))

@@ -1,0 +1,125 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<rep:metadataReport version="1.2" xsi:schemaLocation="http:/ngeo.eo.esa.int/schema/metadataReport IF-ngEO-MetadataReport.xsd" xmlns:rep="http:/ngeo.eo.esa.int/schema/metadataReport" xmlns:opt="http:/www.opengis.net/opt/2.0" xmlns:eop="http:/www.opengis.net/eop/2.0" xmlns:gml="http:/www.opengis.net/gml/3.2" xmlns:om="http:/www.opengis.net/om/2.0" xmlns:ows="http:/www.opengis.net/ows/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<rep:responsibleOrgName>SLAP 03.08</rep:responsibleOrgName>
+	<rep:reportType>ARCHIVING</rep:reportType>
+	<rep:dateTime>2020-01-11T08:38:26Z</rep:dateTime>
+	<eop:EarthObservation gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_1">
+		<om:phenomenonTime>
+			<gml:TimePeriod gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_2">
+				<gml:beginPosition>1999-07-11T08:16:37Z</gml:beginPosition>
+				<gml:endPosition>1999-07-11T08:17:05Z</gml:endPosition>
+			</gml:TimePeriod>
+		</om:phenomenonTime>
+		<om:resultTime>
+			<gml:TimeInstant gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_3">
+				<gml:timePosition>1999-07-11T08:17:05Z</gml:timePosition>
+			</gml:TimeInstant>
+		</om:resultTime>
+		<om:procedure>
+			<eop:EarthObservationEquipment gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_4">
+				<eop:platform>
+					<eop:Platform>
+						<eop:shortName>Landsat</eop:shortName>
+						<eop:serialIdentifier>7</eop:serialIdentifier>
+					</eop:Platform>
+				</eop:platform>
+				<eop:instrument>
+					<eop:Instrument>
+						<eop:shortName>ETM</eop:shortName>
+					</eop:Instrument>
+				</eop:instrument>
+				<eop:sensor>
+					<eop:Sensor>
+						<eop:sensorType>OPTICAL</eop:sensorType>
+						<eop:operationalMode>IM</eop:operationalMode>
+					</eop:Sensor>
+				</eop:sensor>
+				<eop:acquisitionParameters>
+					<eop:Acquisition>
+						<eop:orbitNumber>1263</eop:orbitNumber>
+						<eop:orbitDirection>DESCENDING</eop:orbitDirection>
+						<eop:wrsLongitudeGrid codeSpace="urn:esa:eop:Landsat:WRS2:relativeOrbits">177</eop:wrsLongitudeGrid>
+						<eop:wrsLatitudeGrid codeSpace="urn:esa:eop:Landsat:WRS2:frames">24</eop:wrsLatitudeGrid>
+						<eop:illuminationAzimuthAngle uom="deg">145.414</eop:illuminationAzimuthAngle>
+						<eop:illuminationZenithAngle uom="deg">33.2176</eop:illuminationZenithAngle>
+						<eop:illuminationElevationAngle uom="deg">56.7824</eop:illuminationElevationAngle>
+					</eop:Acquisition>
+				</eop:acquisitionParameters>
+			</eop:EarthObservationEquipment>
+		</om:procedure>
+		<om:observedProperty xsi:nil="true" nilReason="inapplicable"/>
+		<om:featureOfInterest>
+			<eop:Footprint gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_5">
+				<eop:multiExtentOf>
+					<gml:MultiSurface gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_6">
+						<gml:surfaceMember>
+							<gml:Polygon gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_7">
+								<gml:exterior>
+									<gml:LinearRing>
+										<gml:posList>52.6681 36.5815 51.0829 35.913 50.7142 38.4368 52.2862 39.1911 52.6681 36.5815</gml:posList>
+										<gml:boundingBox>52.651 35.8015 50.6743 35.9379 50.7144 39.185 52.694 39.1933 52.651 35.8015</gml:boundingBox>
+									</gml:LinearRing>
+								</gml:exterior>
+							</gml:Polygon>
+						</gml:surfaceMember>
+					</gml:MultiSurface>
+				</eop:multiExtentOf>
+			</eop:Footprint>
+		</om:featureOfInterest>
+		<om:result>
+			<opt:EarthObservationResult gml:id="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783_8">
+				<eop:product>
+					<eop:ProductInformation>
+						<eop:fileName>
+							<ows:ServiceReference xlink:href="LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783.ZIP" >
+								<ows:RequestMessage></ows:RequestMessage>
+							</ows:ServiceReference>
+						</eop:fileName>
+						<eop:version>SLA</eop:version>
+						<eop:size uom="bytes">339533448</eop:size>
+					</eop:ProductInformation>
+				</eop:product>
+				<opt:cloudCoverPercentage uom="%">12</opt:cloudCoverPercentage>
+			</opt:EarthObservationResult>
+		</om:result>
+		<eop:metaDataProperty>
+			<eop:EarthObservationMetaData>
+				<eop:identifier>LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783</eop:identifier>
+				<eop:parentIdentifier>LS07_RFUI_ETM_GTC_1P_19990711T081637_19990711T081705_001263_0177_0024_8783</eop:parentIdentifier>
+				<eop:acquisitionType>NOMINAL</eop:acquisitionType>
+				<eop:productType>ETM_GTC_1P</eop:productType>
+				<eop:status>ARCHIVED</eop:status>
+				<eop:productQualityDegradation uom="lost_lines">0.000</eop:productQualityDegradation>
+				<eop:processing>
+					<eop:ProcessingInformation>
+						<eop:processingMode>OFFLINE</eop:processingMode>
+					</eop:ProcessingInformation>
+				</eop:processing>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>upperLeft_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>0</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>upperRight_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>1</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>lowerLeft_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>0</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>lowerRight_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>2</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+			</eop:EarthObservationMetaData>
+		</eop:metaDataProperty>
+	</eop:EarthObservation>
+</rep:metadataReport>

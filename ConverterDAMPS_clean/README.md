@@ -20,7 +20,7 @@ writes to a flat `log/` or the repo root.
 
 | dir | role |
 |---|---|
-| `pylib/converters/{geoeye1,worldview,quickbird,iceye,pleiades,pneo,geosat,cosmoskymed,planetscope,radarsat1,terrasarx,skysat,dmc,radarsat2,rapideye,kompsat,cartosat,ikonos,alos1}_json/` | the nineteen converters (code + `ingest_*.cfg` + packager + tests) |
+| `pylib/converters/{geoeye1,worldview,quickbird,iceye,pleiades,pneo,geosat,cosmoskymed,planetscope,radarsat1,terrasarx,skysat,dmc,radarsat2,rapideye,kompsat,cartosat,ikonos,alos1,alos1sar,alos2,seasat,landsat,landsat8}_json/` | the twenty-four converters (code + `ingest_*.cfg` + packager + tests) |
 | `pylib/converters/common/` | mission-agnostic JSON template engine + `feature_template.json` + `spaces.py` |
 | `pylib/converters/run_mission.py` | one-command runner: convert + package + archive per mission |
 | `pylib/eoSip_converter/` | base ingester package — **pruned**: `data/shapefile/` (186 MB) and `proj/` (5 MB) removed, never touched in any trace |
@@ -49,7 +49,7 @@ native products into `TDS/<MISSION>/INBOX/` first (a raw `.zip` in INBOX is
 silently skipped), then:
 
 ```bash
-.venv/Scripts/python pylib/converters/run_mission.py <geoeye1|worldview|quickbird|iceye|pleiades|pneo|geosat|cosmoskymed|planetscope|radarsat1|terrasarx|skysat|dmc|radarsat2|rapideye|kompsat|cartosat|ikonos|alos1>
+.venv/Scripts/python pylib/converters/run_mission.py <geoeye1|worldview|quickbird|iceye|pleiades|pneo|geosat|cosmoskymed|planetscope|radarsat1|terrasarx|skysat|dmc|radarsat2|rapideye|kompsat|cartosat|ikonos|alos1|alos1sar|alos2|seasat|landsat|landsat8>
 ```
 
 The runner converts every INBOX product, packages the delivery ZIPs into
@@ -69,7 +69,7 @@ PYTHONPATH="pylib/xml_nodes/v101;pylib/converters" \
 
 | converter                                                | xml_nodes version on PYTHONPATH |
 |----------------------------------------------------------|---------------------------------|
-| geoeye1_json, worldview_json, quickbird_json, iceye_json, cosmoskymed_json, planetscope_json, radarsat1_json, terrasarx_json, skysat_json, dmc_json, radarsat2_json, rapideye_json, kompsat_json, cartosat_json, ikonos_json, alos1_json | `pylib/xml_nodes/v101` |
+| geoeye1_json, worldview_json, quickbird_json, iceye_json, cosmoskymed_json, planetscope_json, radarsat1_json, terrasarx_json, skysat_json, dmc_json, radarsat2_json, rapideye_json, kompsat_json, cartosat_json, ikonos_json, alos1_json, alos1sar_json, alos2_json, seasat_json, landsat_json, landsat8_json | `pylib/xml_nodes/v101` |
 | pleiades_json, pneo_json, geosat_json                    | `pylib/xml_nodes/v100`          |
 
 `v200` is used only by the geoeye1/worldview/quickbird test conftests.
@@ -88,9 +88,9 @@ The outer `pylib/eoSip_converter/` folder would shadow the installed
 .venv/Scripts/python -m pytest pylib/converters -q
 ```
 
-512 tests (GE1 3, WV 2, QB2 3, ICEYE 4, PL1 22, PNEO 28, GEOSAT 47, CSK 12, PSC 19, RS1 13,
-TSX 19, SSC 29, DMC 60, RS2 39, RE 37, KO 30, IR5 69, IK 36, AL1 40). The
-iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/cartosat/ikonos/alos1 suites read `TDS/template/*.json` via a relative
+654 tests (GE1 3, WV 2, QB2 3, ICEYE 4, PL1 22, PNEO 28, GEOSAT 47, CSK 12, PSC 19, RS1 13,
+TSX 19, SSC 29, DMC 60, RS2 39, RE 37, KO 30, IR5 69, IK 36, AL1 40, AL1SAR 29, AL2 35, SE1 19, LS 28, L8 26). The
+iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/cartosat/ikonos/alos1/alos1sar/alos2/seasat/landsat/landsat8 suites read `TDS/template/*.json` via a relative
 `parents[4]` hop — keep the tree depth as-is.
 
 ## Delivery-ZIP layout (all packagers)
@@ -120,6 +120,21 @@ resolve inside the ZIP — packagers copy the manifest verbatim, no rewrite.
 - ALOS-1 PRISM: Level 1B validated end to end on one real package, Level 0 on one
   real product (packaging on fixtures only); AVNIR-2 and L1C not supported yet; see
   its section below.
+- ALOS-1 PALSAR: validated end to end (`run_mission.py alos1sar`) on the 13
+  real scene packages of the TDS (FBS / FBD / PLR / WB1, RAW / SLC / GEC / GDH:
+  every scene product type of Table 2); Stripline products and the raw downlink
+  package (`AL1_OESR_FBD_DWL_0P`) not supported; see its section below.
+- Seasat: validated end to end (`run_mission.py seasat`) on one real package
+  (GEC Level 1); RAW / PRI / SLC on fixtures only; see its section below.
+- Landsat 1-7: validated end to end (`run_mission.py landsat`) on two real
+  packages (Landsat-2 MSS L1G, Landsat-7 ETM+ L1T); TM, RBV and Level 0 on
+  fixtures only; see its section below.
+- Landsat 8: validated end to end (`run_mission.py landsat8`) on one real
+  USGS Collection 2 product (L2SR `.tar`); Level 1 and Landsat 9 on
+  fixtures only; see its section below.
+- ALOS-2: validated end to end (`run_mission.py alos2`) on one real JAXA
+  delivery (FBD Level 1.5 GeoTIFF); the other modes / levels and CEOS
+  deliveries on fixtures only; see its section below.
 - COSMO-SkyMed validated end to end on two real TDS products: CSK HIMAGE
   DGM_B (Level 1B, HDF5 delivery) and CSK WIDEREGION GEC_B (Level 1C,
   GeoTIFF-in-`.tgz` delivery). Open points: no PINGPONG and no Second
@@ -786,3 +801,165 @@ eoSip import):
 - **Not supported yet** (no native sample): AVNIR-2 (`L0_OPT_MS_`,
   `L1BRPC_MS_`, `L1CGEO_MS_`) and `L1CMD1_PAN`: the conversion fails with the
   product type in the error.
+
+## ALOS-1 PALSAR specifics (`alos1sar_json`)
+
+Per "EOPF-EOS Specialization for ALOS-1 PALSAR products" 1.0 (draft v1.0C).
+Run with `run_mission.py alos1sar` (workspace `TDS/ALOS1SAR/`). A separate
+converter from `alos1_json` (Optical): other spec, other entry pattern; both
+name their packages `AL1_...`.
+
+- **Entry**: the ESA archive package `<P>.ZIP`, unpacked by the runner;
+  entry file `<P>.MD.XML` (OGC EOP 2.1 `sar:EarthObservation`), next to
+  `<P>.SI.XML`, the browse `<P>.BI.PNG` and the CEOS product `<P>.CEOS/`
+  (VOL, LED, IMG-<pol>, TRL). <P> = `AL1_<class>_<mode>_<kind>_<level>P_...`.
+- **Product type** (Table 2) from the archive product type: mode FBS / FBD ->
+  `BXF`, PLR -> `PLR`, WB1 / WB2 -> `SC`; `RAW_0P` -> Level 0 scene
+  (`L0_BXF____`, ...), `SLC_1P` / `GEC_1P` / `GRD_1P` -> `L1_<mode>_SLC|GEC|GRD`;
+  `GDH_1P` (the ESA archive name of the ground range detected product) -> `GRD`.
+  Stripline products (`L0_<mode>_STL`, MultiPolygon) are not supported: the
+  ESA archive delivers scenes. The raw downlink package `AL1_OESR_<mode>_DWL_0P`
+  (a whole pass, no scene, browse or CEOS product) is rejected as an unsupported
+  Level 0 product type and goes to FAILEDSPACE.
+- **Values**: polarisation from the archive metadata (else from the IMG file
+  names), checked against Table 2; station mapped to the Table 12 code (HA ->
+  `HAJ`, unknown codes written as is); incidence angle = archive across track
+  incidence; antennaLookDirection `RIGHT`; resolutions left out (optional, not
+  in the archive); `referenceSystemIdentifier` = EPSG:4326 (mandatory in
+  Table 17, the archive gives no product CRS); lineage = converter step +
+  archive processing step (processor / version / centre / date).
+- **Package**: `measurements/` = the whole package folder (href = the CEOS
+  VOL file, `application/octet-stream`); overview = the browse PNG.
+- **Validated**: end to end on the 13 real scene packages of the TDS (orbits
+  1438, 1712, 2032, 3125), one manifest per product type of Table 2 except the
+  Stripline ones. Tests use a
+  synthetic fixture, see `alos1sar_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
+
+## Seasat specifics (`seasat_json`)
+
+Per "EOPF-EOS Specialization for Seasat products" 1.01 (draft, 09/12/2026). Run
+with `run_mission.py seasat` (workspace `TDS/SEASAT/`).
+
+- **Entry**: the ESA archive package `<P>.ZIP`, unpacked by the runner;
+  entry file `<P>.MD.XML`, next to `<P>.QR.XML`, `<P>.BI.PNG` / `.BI.XML`,
+  `<P>.SI.XML` and the product `<P>.TAR` (GEC: the GeoTIFF `<P>.GTIF`).
+- **Product type** (Table 2): `SEA_RAW_0P` -> `L0_IM_____`, `SEA_PRI_1P` ->
+  `L1_IM__PRI`, `SEA_SLC_1P` -> `L1_IM__SLC`, `SEA_GEC_1P` -> `L1_IM__GEC`;
+  processingLevel `0` / `1` (Table 16, schema enum); lineage processedLevel
+  code `L0` / `L1` (Table 17).
+- **Values**: Table 10 fixed values checked against the archive metadata;
+  incidence angle = quality report mid range (else min / max mean);
+  `referenceSystemIdentifier` = EPSG URI of the GeoTIFF ProjectedCSTypeGeoKey,
+  mandatory for GEC (missing = error); rangeResolution / azimuthResolution =
+  nominal 25 m (mandatory, not in the archive: to confirm).
+- **Package**: the TAR is expanded into `measurements/` in place of itself
+  (spec section 3: native product uncompressed), streamed, no temp copy;
+  href = the GeoTIFF, `image/tiff`; overview = the browse PNG, title
+  `Previews Image` (Table 21).
+- **Validated**: end to end on
+  `SE1_OPER_SEA_GEC_1P_19780902T075937_..._B40A` (0.23 GB, EPSG:32630).
+  Tests use a synthetic fixture, see
+  `seasat_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
+
+## Landsat 1-7 specifics (`landsat_json`)
+
+"EOPF-EOS Specialization for LANDSAT 1-7 Products" 1.0 (v1.0C), Landsat 1-5
+and 7 (MSS, TM, RBV, ETM+). Run with `run_mission.py landsat` (workspace
+`TDS/LANDSAT/`). Landsat 8-9: `landsat8_json`, below.
+
+- **Entry**: the ESA archive package `<P>.ZIP`, unpacked by the runner;
+  entry file the archive metadata report `<P>.MTR.XML`, next to the USGS
+  product folder `<P>.TIFF/` (band GeoTIFFs, `<scene>_MTL.txt`), the browses
+  `<P>.BP.PNG` / `<P>.JPG` / `<P>.QA.PNG` and the quality report
+  `<P>.QR.XML` / `<P>.QR.PDF`.
+- **Product type**: from the archive product type `<instr>_<kind>_<level>P`
+  (kind `GEO` -> `L1_GEO_*`, `GTC` -> `L1_ORT_*`, else the MTL `DATA_TYPE`:
+  L1G / L1GS / L1GT -> GEO, L1T / L1TP -> ORT). MSS / TM: `L0_____MS_`,
+  `L1_GEO_MS_`, `L1_ORT_MS_`; RBV: `L1_OPT_PAN`; ETM+: `L0_____MSP`,
+  `L1_GEO_MSP`, `L1_ORT_MSP`. Package name
+  `L0<n>_OPER_<type>_<start>_<stop>_0000`.
+- **Values**: times, orbit, footprint, sun angles, acquisition type from
+  the archive report; station, grid cell size (resolution), processing
+  date, cloud cover from the MTL; `referenceSystemIdentifier` = EPSG of the
+  first band GeoTIFF (else MTL UTM zone), mandatory except Level 0;
+  operational mode MS4B (MSS), MS7B (TM), PAN (RBV), MS (ETM+);
+  wavelengths grouped per spectral range as the spec examples.
+- **Package**: the whole native package in `measurements/` (href = first
+  band GeoTIFF of the MTL, `image/tiff`); previews `<id>_BID.PNG`,
+  `<id>_BIF.JPG`, `<id>_BIQ.PNG` in `previews/overviews/`; the quality
+  report again in `quality/` (`application/xml`, `application/pdf`: the
+  package has no CSV). A package without quality report fails.
+- **Validated**: end to end on
+  `LS02_RFUI_MSS_GEO_1P_19780522T063948_..._CF26` (0.09 GB, EPSG:32638) and
+  `LS07_RFUI_ETM_GTC_1P_19990711T081637_..._8783` (0.83 GB, EPSG:32637).
+  Tests use synthetic fixtures, see
+  `landsat_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
+
+## Landsat 8 specifics (`landsat8_json`)
+
+"EOPF-EOS Specialization for LANDSAT 8 Products" 1.0 (v1.0C), Landsat 8 and
+9 (OLI, TIRS). Run with `run_mission.py landsat8` (workspace
+`TDS/LANDSAT8/`).
+
+- **Entry**: the USGS Collection 2 product `<ID>.tar` (e.g.
+  `LC08_L2SR_208039_20190329_20201016_02_T2.tar`), unpacked by the runner
+  into `<ID>/` (`.tar` is a staged archive suffix, `common/spaces.py`);
+  entry file `<ID>_MTL.txt`. No ESA archive report.
+- **Product type**: from the MTL `PROCESSING_LEVEL`: L1GT / L1GS ->
+  `L1_GEO_MSP`, L1TP -> `L1_ORT_MSP`, L2SP / L2SR -> `L2_SP__MSP`. Package
+  name `L0<8|9>_OPER_<type>_<t>_<t>_0000`.
+- **Values**: begin = end = `DATE_ACQUIRED` + `SCENE_CENTER_TIME` (the
+  product has no start / stop); `orbitNumber` = `WRS_PATH` (no absolute
+  orbit in the product; agreed reading); `orbitDirection` from the
+  `<ID>_ANG.txt` ephemeris (ECEF Z decreasing = DESCENDING), else the WRS-2
+  row (1-122 descending); acquisitionType `NOMINAL`; station
+  `STATION_ID` only when in the allowed list (USGS `LGN` is not: left
+  out); sun angles, cloud cover, grid cell size, `DATE_PRODUCT_GENERATED`
+  from the MTL; footprint from the STAC item `<ID>_SR_stac.json`, else the
+  MTL corners; `referenceSystemIdentifier` = EPSG of the first band
+  GeoTIFF (else MTL UTM zone). One acquisitionInformation entry per
+  instrument of `SENSOR_ID` (OLI_TIRS: OLI MS + TIRS MS2B).
+- **Package**: the whole product in `measurements/` (href = first band
+  GeoTIFF of the MTL); one preview `<id>_BID.JPG` from
+  `<ID>_thumb_large.jpeg` (no thermal / quality browse in the product); no
+  quality link (no quality report).
+- **Validated**: end to end on
+  `LC08_L2SR_208039_20190329_20201016_02_T2` (0.7 GB, EPSG:32628). Level 1
+  and Landsat 9 on fixtures only. Tests use a synthetic fixture, see
+  `landsat8_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
+
+## ALOS-2 specifics (`alos2_json`)
+
+"EOPF-EOS Specialization for ALOS-2 Radar products" 1.0 (draft v1.0C),
+ALOS-2 PALSAR-2. Run with `run_mission.py alos2` (workspace `TDS/ALOS2/`).
+
+- **Entry**: the JAXA delivery folder `<order>_<nnnnnn>_<scene id>/` (or its
+  ZIP), entry file `summary.txt`; next to it `IMG-<pol>-*.tif` (GeoTIFF; a
+  CEOS delivery has `IMG-<pol>-*` and `VOL-*`), `BRS-<pol>-*.jpg`,
+  `LUT-<pol>-*.txt`, `*.kml`. The product checks `Lbi_Satellite="ALOS2"`.
+- **Product type**: from the JAXA product id `<mode><pol><look><level>...`
+  (e.g. `FBDR1.5GPD`): mode SB -> `SL`, UB -> `SMF`, HB -> `SM`, FB ->
+  `SMW`, WB / VB -> `SC`, WW -> `SCW`; level 1.1 -> `L1_*_SLC`, 1.5 ->
+  `L1_*_GRD`, 2.1 -> `L2_SC__GTC`, 3.1 -> `L3_*____`; only the eleven
+  product types of the specialization are accepted. processingLevel = first
+  digit; processedLevel code `L1.1` / `L1.5` / `L2.1` / `L3.1`. Package name
+  `AL2_OPER_<type>_<start>_<stop>_0000`.
+- **Values**: times (scene start / end), footprint (image scene corners),
+  processing date (`Odi_SiteDateTime`) from `summary.txt`; orbitNumber from
+  the scene id (`ALOS2<orbit:5><frame:4>`); look direction, polarisation
+  mode and orbit direction from the product id; polarisation channels from
+  the `IMG-<pol>-*` files; resolution / range / azimuth resolution = Table 3
+  nominal values (ScanSAR nominal: 100 m WB, 60 m VB); incidenceAngle
+  derived from `Img_OffNadirAngle` (sin i = (R + h) / R sin off-nadir,
+  R 6371 km, h 628 km: 39.7 -> 44.57; agreed reading, the product has no
+  incidence angle); wavelengths L, [0.2384035];
+  `referenceSystemIdentifier` = EPSG projected CRS of the image GeoTIFF,
+  else EPSG:4326 (JAXA polar stereographic / slant range have no EPSG
+  code; agreed reading).
+- **Package**: the whole delivery folder in `measurements/` (href = first
+  image GeoTIFF, `IMG-HH-*` first, `image/tiff`; CEOS: the `VOL-*` file,
+  `application/octet-stream`); preview `<id>.PNG` from the first browse,
+  title "Product browse"; one lineage step (Table 18).
+- **Validated**: end to end on `0000324259_001001_ALOS2269782120-190522`
+  (FBDR1.5GPD, 0.65 GB). Tests use a synthetic fixture, see
+  `alos2_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.

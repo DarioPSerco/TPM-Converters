@@ -66,7 +66,7 @@ MISSION_VALUES = {
             "resourceLineage": [{"processStep": [{
                 "description": "EOPF-EOS Converter for RADARSAT-1",
                 "reference": {"title": "EOPF-EOS Specialization for RADARSAT-1 products",
-                              "edition": "1.0"},
+                              "edition": "1.01"},
                 "processingInformation": {"softwareReference": {
                     "title": "EOPF-EOS Converter for RADARSAT-1",
                     "edition": __version__}},

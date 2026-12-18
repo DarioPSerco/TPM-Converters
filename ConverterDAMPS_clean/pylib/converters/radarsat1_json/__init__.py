@@ -1,7 +1,11 @@
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 
 EOSIP_CONVERTER_LIBRARY_VERSION_REQ = ">=1.1.0"
-VERSION_CHANGES = {}
+VERSION_CHANGES = {
+    '1.0.0': 'First issue',
+    '1.0.1': 'Check report DAMPS.ACR.FCR.008: specialization edition 1.01 in '
+             'resourceLineage[0].processStep[0].reference[0].edition',
+}
 
 def ensure_eosip_converter_version_is_valid(required_version):
     from packaging.version import Version

@@ -145,6 +145,16 @@ def test_wide_sgf_values(tmp_path):
         (-2.394, 14.038), (-1.145, 14.288), (-2.118, 12.743), (-0.877, 12.995)}
 
 
+def test_lineage_fixed_values_per_spec(tmp_path):
+    """Check report DAMPS.ACR.FCR.008: reference[0].edition is the version of
+    the specialisation document implemented by the converter, 1.01."""
+    _, _, feature = _feature(SGF_VOL, tmp_path)
+    step = feature["properties"]["productInformation"]["resourceLineage"][0]["processStep"][0]
+    assert step["description"] == "EOPF-EOS Converter for RADARSAT-1"
+    assert step["reference"][0]["title"] == "EOPF-EOS Specialization for RADARSAT-1 products"
+    assert step["reference"][0]["edition"] == "1.01"
+
+
 def test_wide_slc_values(tmp_path):
     _, _, feature = _feature(SLC_VOL, tmp_path)
     acq = _acq(feature)

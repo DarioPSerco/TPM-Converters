@@ -1,0 +1,194 @@
+{
+  "type": "Feature",
+  "id": "AL1_OPER_L0_BXF_____20060502T155150_20060502T155206_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -42.56269,
+          79.344462
+        ],
+        [
+          -45.199544,
+          78.723175
+        ],
+        [
+          -42.734091,
+          78.328843
+        ],
+        [
+          -40.0487,
+          78.928373
+        ],
+        [
+          -42.56269,
+          79.344462
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "AL1_OPER_L0_BXF_____20060502T155150_20060502T155206_0000",
+    "date": "2006-05-02T15:51:50.430Z/2006-05-02T15:52:06.830Z",
+    "created": "2026-12-09T11:25:02.179Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "ALOS-1",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "PALSAR",
+          "sensorType": "RADAR"
+        },
+        "acquisitionParameters": [
+          {
+            "beginningDateTime": "2006-05-02T15:51:50.430Z",
+            "endingDateTime": "2006-05-02T15:52:06.830Z",
+            "acquisitionType": "NOMINAL",
+            "operationalMode": "BXF",
+            "antennaLookDirection": "RIGHT",
+            "polarisationMode": "D",
+            "polarisationChannels": "HH, HV",
+            "acquisitionAngles": {
+              "incidenceAngle": 11.475
+            },
+            "orbitDirection": "DESCENDING",
+            "wavelengths": [
+              {
+                "spectralRange": "L",
+                "discreteWavelengths": [
+                  0.236057
+                ]
+              }
+            ],
+            "acquisitionStation": "HAJ",
+            "orbitNumber": 1438
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 350214942,
+      "productType": "L0_BXF____",
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/4326",
+      "processingDate": "2016-07-27T15:12:31.000Z",
+      "processingLevel": "0",
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for ALOS-1",
+              "stepDateTime": {
+                "created": "2026-12-09T11:25:02.179Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for ALOS-1 PALSAR products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002"
+                  },
+                  "processedLevel": {
+                    "code": "L0"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for ALOS-1",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "AL1_OPER_L0_BXF_____20060502T155150_20060502T155206_0000.ZIP"
+                  }
+                }
+              ]
+            },
+            {
+              "description": "ALOS_IPF v04.16p7, processing at ESR",
+              "stepDateTime": {
+                "created": "2016-07-27T15:12:31.000Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "ESR",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for ALOS-1 PALSAR products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "ALOS_IPF",
+                  "edition": "v04.16p7"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002.CEOS/VOL-ALPSRP014381975-H1.0__D",
+          "type": "application/octet-stream",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/AL1_OPER_L0_BXF_____20060502T155150_20060502T155206_0000.PNG",
+          "type": "image/png",
+          "title": "Preview Image",
+          "category": "OVERVIEW"
+        }
+      ]
+    }
+  }
+}

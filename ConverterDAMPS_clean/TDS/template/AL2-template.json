@@ -1,0 +1,153 @@
+{
+  "type": "Feature",
+  "id": "AL2_OPER_L1_SMW_GRD_20190522T173642_20190522T173652_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -75.247,
+          74.369
+        ],
+        [
+          -75.701,
+          73.772
+        ],
+        [
+          -73.759,
+          73.651
+        ],
+        [
+          -73.237,
+          74.245
+        ],
+        [
+          -75.247,
+          74.369
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "AL2_OPER_L1_SMW_GRD_20190522T173642_20190522T173652_0000",
+    "date": "2019-05-22T17:36:42.727Z/2019-05-22T17:36:52.727Z",
+    "created": "2026-12-15T08:35:34.705Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "ALOS-2",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "PALSAR-2",
+          "sensorType": "RADAR"
+        },
+        "acquisitionParameters": [
+          {
+            "beginningDateTime": "2019-05-22T17:36:42.727Z",
+            "endingDateTime": "2019-05-22T17:36:52.727Z",
+            "acquisitionType": "NOMINAL",
+            "operationalMode": "SMW",
+            "antennaLookDirection": "RIGHT",
+            "polarisationMode": "D",
+            "polarisationChannels": "HH, HV",
+            "resolution": 10.0,
+            "rangeResolution": 9.1,
+            "azimuthResolution": 5.3,
+            "acquisitionAngles": {
+              "incidenceAngle": 44.57
+            },
+            "orbitNumber": 26978,
+            "orbitDirection": "DESCENDING",
+            "wavelengths": [
+              {
+                "spectralRange": "L",
+                "discreteWavelengths": [
+                  0.2384035
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 647754785,
+      "productType": "L1_SMW_GRD",
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/4326",
+      "processingDate": "2020-01-09T06:25:52.000Z",
+      "processingLevel": "1",
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for ALOS-2",
+              "stepDateTime": {
+                "created": "2026-12-15T08:35:34.705Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for ALOS-2 Radar products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "0000324259_001001_ALOS2269782120-190522"
+                  },
+                  "processedLevel": {
+                    "code": "L1.5"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for ALOS-2",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "AL2_OPER_L1_SMW_GRD_20190522T173642_20190522T173652_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/IMG-HH-ALOS2269782120-190522-FBDR1.5GPD.tif",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/AL2_OPER_L1_SMW_GRD_20190522T173642_20190522T173652_0000.PNG",
+          "type": "image/png",
+          "title": "Product browse",
+          "category": "OVERVIEW"
+        }
+      ]
+    }
+  }
+}

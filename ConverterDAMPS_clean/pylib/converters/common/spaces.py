@@ -10,7 +10,8 @@ from pathlib import Path
 SPACE_KEYS = ("INBOX", "TMPSPACE", "OUTSPACE", "DONESPACE", "FAILEDSPACE")
 
 # delivery archives expand_zips unpacks when they sit directly in INBOX
-ARCHIVE_SUFFIXES = (".zip", ".tar.gz", ".tgz")
+# (.tar: the USGS Landsat 8-9 deliveries)
+ARCHIVE_SUFFIXES = (".zip", ".tar.gz", ".tgz", ".tar")
 
 
 def extended_path(p):
@@ -140,7 +141,7 @@ def find_entries(spaces):
 
 
 def archive_suffix(path):
-    """Archive suffix of path (.zip, .tar.gz, .tgz) or None."""
+    """Archive suffix of path (.zip, .tar.gz, .tgz, .tar) or None."""
     lowered = path.name.lower()
     return next((s for s in ARCHIVE_SUFFIXES if lowered.endswith(s)), None)
 
@@ -197,7 +198,7 @@ def _extract(zp, dest):
 
 
 def expand_zips(spaces):
-    """Unpack every delivery archive (.zip, .tar.gz, .tgz) sitting directly
+    """Unpack every delivery archive (.zip, .tar.gz, .tgz, .tar) sitting directly
     in INBOX into its own TMPSPACE/STAGE_<n>/ so the folder-based converters
     see a normal native unit. The original archive is moved next to the unit
     in the STAGE folder; move_unit deletes it on success (DONESPACE gets only
