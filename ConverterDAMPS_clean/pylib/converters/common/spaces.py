@@ -100,13 +100,20 @@ def find_native(marker_name, spaces):
 def find_native_archive(member_name, spaces):
     """Locate the native delivery ZIP holding a file named member_name (the
     manifest's source citation of the missions that ingest the delivery ZIP
-    as it is: PLEIADES, PNEO, GEOSAT). Returns the ZIP path."""
+    as it is: PLEIADES, PNEO, GEOSAT). Returns the ZIP path.
+    A citation <delivery ZIP name>/<path inside it> names the delivery ZIP
+    itself (SPOT: every SPOT-1 to 5 delivery holds a metadata.dim)."""
     roots = search_roots(spaces)
+    delivery, sep, _ = member_name.replace("\\", "/").partition("/")
+    by_name = sep and delivery.lower().endswith(".zip")
     for label, root in roots:
         for zp in sorted(root.rglob("*")):
             if not (zp.is_file() and zp.suffix.lower() == ".zip"):
                 continue
-            if member_name in archive_member_names(zp):
+            if by_name:
+                if zp.name == delivery:
+                    return zp
+            elif member_name in archive_member_names(zp):
                 return zp
     raise FileNotFoundError(
         "no delivery ZIP holding %s; searched: %s"

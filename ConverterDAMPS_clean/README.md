@@ -20,7 +20,7 @@ writes to a flat `log/` or the repo root.
 
 | dir | role |
 |---|---|
-| `pylib/converters/{geoeye1,worldview,quickbird,iceye,pleiades,pneo,geosat,cosmoskymed,planetscope,radarsat1,terrasarx,skysat,dmc,radarsat2,rapideye,kompsat,cartosat,ikonos,alos1,alos1sar,alos2,seasat,landsat,landsat8}_json/` | the twenty-four converters (code + `ingest_*.cfg` + packager + tests) |
+| `pylib/converters/{geoeye1,worldview,quickbird,iceye,pleiades,pneo,geosat,cosmoskymed,planetscope,radarsat1,terrasarx,skysat,dmc,radarsat2,rapideye,kompsat,cartosat,ikonos,alos1,alos1sar,alos2,seasat,landsat,landsat8,spot}_json/` | the twenty-five converters (code + `ingest_*.cfg` + packager + tests) |
 | `pylib/converters/common/` | mission-agnostic JSON template engine + `feature_template.json` + `spaces.py` |
 | `pylib/converters/run_mission.py` | one-command runner: convert + package + archive per mission |
 | `pylib/eoSip_converter/` | base ingester package — **pruned**: `data/shapefile/` (186 MB) and `proj/` (5 MB) removed, never touched in any trace |
@@ -49,7 +49,7 @@ native products into `TDS/<MISSION>/INBOX/` first (a raw `.zip` in INBOX is
 silently skipped), then:
 
 ```bash
-.venv/Scripts/python pylib/converters/run_mission.py <geoeye1|worldview|quickbird|iceye|pleiades|pneo|geosat|cosmoskymed|planetscope|radarsat1|terrasarx|skysat|dmc|radarsat2|rapideye|kompsat|cartosat|ikonos|alos1|alos1sar|alos2|seasat|landsat|landsat8>
+.venv/Scripts/python pylib/converters/run_mission.py <geoeye1|worldview|quickbird|iceye|pleiades|pneo|geosat|cosmoskymed|planetscope|radarsat1|terrasarx|skysat|dmc|radarsat2|rapideye|kompsat|cartosat|ikonos|alos1|alos1sar|alos2|seasat|landsat|landsat8|spot>
 ```
 
 The runner converts every INBOX product, packages the delivery ZIPs into
@@ -69,7 +69,7 @@ PYTHONPATH="pylib/xml_nodes/v101;pylib/converters" \
 
 | converter                                                | xml_nodes version on PYTHONPATH |
 |----------------------------------------------------------|---------------------------------|
-| geoeye1_json, worldview_json, quickbird_json, iceye_json, cosmoskymed_json, planetscope_json, radarsat1_json, terrasarx_json, skysat_json, dmc_json, radarsat2_json, rapideye_json, kompsat_json, cartosat_json, ikonos_json, alos1_json, alos1sar_json, alos2_json, seasat_json, landsat_json, landsat8_json | `pylib/xml_nodes/v101` |
+| geoeye1_json, worldview_json, quickbird_json, iceye_json, cosmoskymed_json, planetscope_json, radarsat1_json, terrasarx_json, skysat_json, dmc_json, radarsat2_json, rapideye_json, kompsat_json, cartosat_json, ikonos_json, alos1_json, alos1sar_json, alos2_json, seasat_json, landsat_json, landsat8_json, spot_json | `pylib/xml_nodes/v101` |
 | pleiades_json, pneo_json, geosat_json                    | `pylib/xml_nodes/v100`          |
 
 `v200` is used only by the geoeye1/worldview/quickbird test conftests.
@@ -88,9 +88,9 @@ The outer `pylib/eoSip_converter/` folder would shadow the installed
 .venv/Scripts/python -m pytest pylib/converters -q
 ```
 
-654 tests (GE1 3, WV 2, QB2 3, ICEYE 4, PL1 22, PNEO 28, GEOSAT 47, CSK 12, PSC 19, RS1 13,
-TSX 19, SSC 29, DMC 60, RS2 39, RE 37, KO 30, IR5 69, IK 36, AL1 40, AL1SAR 29, AL2 35, SE1 19, LS 28, L8 26). The
-iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/cartosat/ikonos/alos1/alos1sar/alos2/seasat/landsat/landsat8 suites read `TDS/template/*.json` via a relative
+735 tests (GE1 3, WV 2, QB2 3, ICEYE 4, PL1 22, PNEO 28, GEOSAT 47, CSK 16, PSC 19, RS1 14,
+TSX 19, SSC 29, DMC 60, RS2 39, RE 37, KO 30, IR5 69, IK 36, AL1 40, AL1SAR 32, AL2 35, SE1 19, LS 28, L8 26, SPOT 78). The
+iceye/pleiades/pneo/geosat/cosmoskymed/planetscope/skysat/dmc/rapideye/kompsat/cartosat/ikonos/alos1/alos1sar/alos2/seasat/landsat/landsat8/spot suites read `TDS/template/*.json` via a relative
 `parents[4]` hop — keep the tree depth as-is.
 
 ## Delivery-ZIP layout (all packagers)
@@ -963,3 +963,79 @@ ALOS-2 PALSAR-2. Run with `run_mission.py alos2` (workspace `TDS/ALOS2/`).
 - **Validated**: end to end on `0000324259_001001_ALOS2269782120-190522`
   (FBDR1.5GPD, 0.65 GB). Tests use a synthetic fixture, see
   `alos2_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.
+
+## SPOT-1 to SPOT-7 specifics (`spot_json`)
+
+Per "EOPF-EOS Specialization for SPOT products" 1.02, one converter for
+SPOT-1 to SPOT-7. Run with `run_mission.py spot`; workspace `TDS/SPOT/`.
+Differences worth knowing, all in `pylib/converters/spot_json/`:
+
+- **Entry file**: the delivery `.ZIP` itself, dropped in INBOX and read as it
+  is (cfg `FILES_EXTPATTERN` `.zip`, not unpacked by `run_mission`). A ZIP
+  whose only file is itself an archive (an inner ZIP of any name, a `.tgz` /
+  `.tar.gz`) is a wrapper: its content is the native product
+  (`spot_files.py`, no eoSip import, shared by product class and packager).
+  Exactly one delivery format must be recognised:
+  - SPOT Scene DIMAP 1.1 (`scene01/metadata.dim`, METADATA_PROFILE
+    `SPOTSCENE_1A` / `1B` / `2A`), SPOT-1 to 5;
+  - SPOTView (one `METADATA.DIM` per map tile), SPOT-4 / 5;
+  - Take5 XML (`HEADER/LEVEL` `N1_TUILE` / `N2A`), SPOT-4 / 5;
+  - European orthoimage 2O (`metadata.xml` + the `metadata.dim` of its
+    source scene + `imagery.bil`), SPOT-4 / 5;
+  - DIMAP v2 (`DIM_SPOT6_*` / `DIM_SPOT7_*` per component, `STRIP_DS_*`
+    lineage documents), SPOT-6 / 7.
+- **Product type** (Tables 2 / 3), from mission, level and kind. SPOT-1 to
+  5: `L1APRI_` / `L1BGEO_` / `L2APRO_` / `L3_ORT_` + `PAN` / `MS_` / `PSH`,
+  and `L1CORT_MS_` (Take5 `N1_TUILE`, SPOT-4 / 5 only); SPOTView and 2O are
+  level 3, Take5 `N2A` is `L2APRO_MS_`. SPOT-6 / 7: `L1APRI_` / `L2_PRO_` /
+  `L3_ORT_` by DATASET_TYPE (SENSOR / PROJECTED / ORTHO) + `PAN` / `MS_` /
+  `PSH` (PMS) / `BDL` (P + MS of one strip), only the combinations of
+  Table 3.
+- **Stereo** (SPOT-6 / 7): 2 or 3 strips of the same area (overlapping
+  footprints) of the same level and CRS, all P + MS bundles (Table 3) or
+  all one pansharpened (PMS) image -> `L1ASTERBDL` / `L2_STERBDL` /
+  `L3_STR_BDL`. Strips of different areas, more than 3 strips, stereo of
+  single PAN or MS images and strips mixing the two forms fail.
+- **Components**: one `acquisitionParameters` entry, one measurements link
+  and one overview per component, each entry with its own times, angles,
+  resolution and orbit. Bundle: PAN then MS (Table 3 operational mode
+  order). Stereo: strips by acquisition time, PAN then MS in each. The first
+  component gives the lineage citation, footprint, cloud cover and
+  processing date; for stereo the footprint is the convex hull of the strip
+  footprints and the cloud cover the largest MS or pansharpened value.
+- **Package name counter**: `<bbvv>` = `00` + a counter from `00`. Two
+  deliveries building the same name (the same scene delivered twice, e.g.
+  flat and in its Take5 `.tar.gz`) get `00`, `01`, ... in processing order.
+  Registry `TDS/SPOT/spot_names.json` (cfg `SPOT_NAME_REGISTRY`), {delivery
+  ZIP name: package name}: a delivery converted again gets its name back; a
+  delivery whose metadata now builds another name fails ("its metadata
+  changed": rename its registry entry). Keep the file with the outputs.
+- **Lineage citation**: `<delivery ZIP name>/<metadata document path>`; the
+  packager and the runner find the delivery ZIP by that name
+  (`common.spaces.find_native_archive`).
+- **Values**: times from SCENE_CENTER_TIME (Scene, begin = end),
+  IMAGING_DATE / IMAGING_TIME (SPOTView), DATE_PDV (Take5), the earliest /
+  latest located TIME (DIMAP v2). Resolution: XDIM (2A, SPOTView), the
+  nominal value per mission and SENSOR_CODE (1A / 1B), XCELLRES (2O),
+  RESOLUTION (Take5), RESAMPLING_SPACING (DIMAP v2). Orbit: number from
+  REVOLUTION_NUMBER (Scene, no direction), number and direction from
+  STRIP_DS (DIMAP v2). Angles each written when present: Scene
+  INCIDENCE_ANGLE as across-track incidence, DIMAP v2 centre along /
+  across-track incidence, Take5 sun angles only (elevation 90 - THETA_S).
+  `referenceSystemIdentifier` only for a geo-referenced product (EPSG code,
+  `UTM<zone><N|S>`, 2O `European` -> EPSG:3035). `cloudCover` only when
+  delivered (DIMAP v2).
+- **Overviews**: the native quicklook (SPOTView tiles joined west to east;
+  Take5 `N2A` the `ORTHO_SURF_CORR_PENTE` one), else built from the image
+  (Take5 tile without quicklook, 2O BIL image). Names `<ID>.PNG`,
+  `<ID>_PAN.PNG` + `<ID>_MS.PNG` (bundle), `<ID>_<n>_PAN.PNG` +
+  `<ID>_<n>_MS.PNG` (stereo strip n), `<ID>_<n>.PNG` (pansharpened stereo
+  strip n).
+- **Manifest shapes**: the section 1-5 tables; the section 6 JSON examples
+  contain errors and are not followed where they differ. Full list at the
+  top of `json_emitter.py`. Edition `1.02`.
+- **Validated** end to end (`run_mission.py spot`) on 57 real deliveries
+  (SPOT-1 to 7: Scene 1A / 1B / 2A flat and wrapped, SPOTView, Take5
+  `N1_TUILE` / `N2A`, 2O, DIMAP v2 single, bundle, stereo, tri-stereo and
+  pansharpened stereo). The tests use synthetic fixtures, see
+  `spot_json/test/fixtures/SYNTHETIC_FIXTURE_NOTE.md`.

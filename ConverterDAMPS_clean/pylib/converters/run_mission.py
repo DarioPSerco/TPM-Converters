@@ -40,6 +40,7 @@ MISSIONS = {
     "seasat": ("seasat_json", "ingest_seasat.cfg", "ingester_seasat.py", "v101", "package_seasat_zips.py"),
     "landsat": ("landsat_json", "ingest_landsat.cfg", "ingester_landsat.py", "v101", "package_landsat_zips.py"),
     "landsat8": ("landsat8_json", "ingest_landsat8.cfg", "ingester_landsat8.py", "v101", "package_landsat8_zips.py"),
+    "spot": ("spot_json", "ingest_spot.cfg", "ingester_spot.py", "v101", "package_spot_zips.py"),
 }
 
 
@@ -72,12 +73,16 @@ def cited(entry, citations, sp):
     <folder>/<file name> when the name is not unique (RADARSAT-2
     product.xml), by the name of its folder (ALOS-1: the citation is the
     native product folder), or - entry being a delivery ZIP the mission
-    ingests as it is - by the name of a file inside it."""
+    ingests as it is - by the name of a file inside it, or by
+    <ZIP name>/<path inside it> (SPOT)."""
     if entry.name in citations or "%s/%s" % (entry.parent.name, entry.name) in citations:
         return True
     if entry.is_file() and entry.parent.name in citations:
         return True
     if native_archive(entry, sp) and entry.suffix.lower() == ".zip":
+        prefix = "%s/" % entry.name
+        if any(c.startswith(prefix) for c in citations):
+            return True
         return any(name in citations for name in spaces.archive_member_names(entry))
     return False
 

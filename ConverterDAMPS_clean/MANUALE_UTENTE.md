@@ -32,6 +32,7 @@ Le missioni supportate sono:
 - ALOS-2 (PALSAR-2): `alos2` (in `INBOX` va la cartella di consegna JAXA, o il suo ZIP)
 - Landsat 1-5, 7: `landsat`
 - Landsat 8, 9: `landsat8` (in `INBOX` va il `.tar` USGS)
+- SPOT-1 ... SPOT-7: `spot` (in `INBOX` va lo ZIP di consegna così com'è)
 
 ## 2. Prerequisiti
 
@@ -108,7 +109,7 @@ Il dataset può essere copiato in `INBOX` come cartella estratta oppure come arc
 
 Un `.zip` posto direttamente in `INBOX` viene estratto dal runner all'inizio dello stage `convert`, in `TMPSPACE\STAGE_<nome zip>\`. Se lo ZIP contiene una sola cartella, quella cartella è il dataset; altrimenti i file vengono raccolti in `STAGE_<nome zip>\<nome zip>\`. A fine run in `DONESPACE` finisce solo il dataset estratto: l'archivio originale viene cancellato. Se la conversione o il packaging falliscono, l'archivio originale viene invece spostato in `FAILEDSPACE` insieme al dataset estratto. Uno ZIP corrotto resta in `INBOX` e il runner stampa `unzip: ... FAILED`. Se lo ZIP estratto non contiene nessun file di ingresso (per esempio uno ZIP che contiene altri ZIP), il dataset non viene convertito né segnalato come failure: resta in `TMPSPACE\STAGE_<nome zip>\` e va controllato a mano.
 
-PLEIADES, PNEO e GEOSAT usano già lo ZIP come formato nativo: per queste missioni lo ZIP non viene estratto.
+PLEIADES, PNEO, GEOSAT e SPOT usano già lo ZIP come formato nativo: per queste missioni lo ZIP non viene estratto.
 
 Copiare l'intera cartella del prodotto (o il suo ZIP), mantenendo i file nativi e i file metadata.
 
@@ -136,6 +137,7 @@ Esempi di file di ingresso:
 | ALOS-2 (PALSAR-2) | `summary.txt` |
 | Landsat 1-7 | `<P>.MTR.XML` |
 | Landsat 8-9 | `<ID>_MTL.txt` |
+| SPOT-1 ... SPOT-7 | lo ZIP di consegna (`*.zip`) |
 
 Esempio GeoEye:
 
@@ -178,6 +180,7 @@ Sostituire `geoeye1` con la missione desiderata:
 ..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py cartosat
 ..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py ikonos
 ..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py alos1
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py spot
 ```
 
 È possibile usare anche `py` se l'ambiente globale contiene tutte le dipendenze:
@@ -1121,3 +1124,81 @@ Scelte di lettura (il prodotto JAXA non ha questi dati):
 
 Limiti noti: verificato end to end su un prodotto reale (FBD Level 1.5
 GeoTIFF); altri modi, livelli e consegne CEOS solo su fixture.
+
+## 27. SPOT-1 ... SPOT-7
+
+Un solo converter per SPOT-1 ... SPOT-7, secondo "EOPF-EOS Specialization for
+SPOT products" 1.02. Il file d'ingresso e' lo ZIP di consegna, da copiare
+cosi' com'e' in `TDS\SPOT\INBOX`: non viene estratto. Uno ZIP che contiene
+un solo file, a sua volta archivio (ZIP interno, `.tgz` / `.tar.gz`), e' un
+involucro: il prodotto nativo e' il suo contenuto. Per esempio:
+
+```text
+TDS\SPOT\INBOX\
+  SP1_OPER_HRV__P__1A_20050411T111120_20050411T111129_000020_0036_0260.ZIP
+  SP5_OPER_HRG_XS__1A_20150915T152132_N16-467_W091-382_7071.ZIP   (.tar.gz interno)
+  SP6_OPER_NAO_P_S_1A_20211218T041900_N27-908_E090-134_0001.ZIP   (tri-stereo)
+```
+
+Lo ZIP deve contenere esattamente uno dei formati di consegna:
+
+| Formato | Missioni | Metadata letto |
+|---|---|---|
+| SPOT Scene DIMAP 1.1 (1A / 1B / 2A) | SPOT-1 ... 5 | `scene01\metadata.dim` |
+| SPOTView | SPOT-4 / 5 | `METADATA.DIM` di ogni tile |
+| Take5 (`N1_TUILE` / `N2A`) | SPOT-4 / 5 | XML Take5 |
+| Ortoimmagine europea 2O | SPOT-4 / 5 | `metadata.xml` + `metadata.dim` |
+| DIMAP v2 | SPOT-6 / 7 | `DIM_SPOT6_*` / `DIM_SPOT7_*` per componente |
+
+Conversione completa:
+
+```powershell
+..\..\.venv\Scripts\python.exe pylib\converters\run_mission.py spot
+```
+
+Risultato:
+
+- `TDS\SPOT\OUTSPACE\<ID>.JSON`, il manifest;
+- `TDS\SPOT\PRODUCTS\<ID>.ZIP`, il delivery: manifest, prodotto nativo in
+  `measurements/` e overview PNG in `previews/overviews/`;
+- `TDS\SPOT\DONESPACE\<nome zip>`, lo ZIP di consegna.
+
+### Tipo prodotto
+
+| Missione | Prodotto | Tipo prodotto |
+|---|---|---|
+| SPOT-1 ... 5 | Scene 1A / 1B / 2A | `L1APRI_` / `L1BGEO_` / `L2APRO_` + `PAN` / `MS_` / `PSH` |
+| SPOT-1 ... 5 | SPOTView, 2O | `L3_ORT_` + `PAN` / `MS_` / `PSH` |
+| SPOT-4 / 5 | Take5 `N1_TUILE` / `N2A` | `L1CORT_MS_` / `L2APRO_MS_` |
+| SPOT-6 / 7 | DATASET_TYPE SENSOR / PROJECTED / ORTHO | `L1APRI_` / `L2_PRO_` / `L3_ORT_` + `PAN` / `MS_` / `PSH` / `BDL` |
+| SPOT-6 / 7 | stereo / tri-stereo (bundle P + MS o pansharpened) | `L1ASTERBDL` / `L2_STERBDL` / `L3_STR_BDL` |
+
+Sono accettate solo le combinazioni delle Tabelle 2 e 3 della
+specializzazione. Un bundle (`BDL`) ha le componenti PAN e MS della stessa
+strip; uno stereo ha 2 o 3 strip della stessa area, dello stesso livello e
+sistema di riferimento, tutte bundle P + MS oppure tutte una sola immagine
+pansharpened (PMS). Nel manifest c'e' una voce
+per componente, prima PAN poi MS (per lo stereo: strip in ordine di
+acquisizione). Gli overview si chiamano `<ID>.PNG`, `<ID>_PAN.PNG` +
+`<ID>_MS.PNG` (bundle), `<ID>_<n>_PAN.PNG` + `<ID>_<n>_MS.PNG` (strip n di
+uno stereo), `<ID>_<n>.PNG` (strip n di uno stereo pansharpened).
+
+### Contatore e registro dei nomi
+
+Le ultime quattro cifre del nome, `<bbvv>`, sono `00` + un contatore che
+parte da `00`. Due consegne che producono lo stesso nome (per esempio la
+stessa scena consegnata in chiaro e dentro un `.tar.gz`) ricevono `00`,
+`01`, ... nell'ordine di elaborazione. I nomi assegnati sono registrati in
+`TDS\SPOT\spot_names.json` ({nome ZIP di consegna: nome del pacchetto}):
+una consegna convertita di nuovo riprende il suo nome. Se i metadati di
+una consegna producono ora un nome diverso, la conversione fallisce con
+"its metadata changed": correggere a mano la sua voce nel registro. Il file
+va conservato insieme ai risultati.
+
+Limiti noti:
+
+- Consegne DIMAP v2 con strip di aree diverse (multi-strip), con piu' di 3
+  strip, stereo di singole immagini PAN o MS, o stereo che mescolano strip
+  bundle e strip pansharpened falliscono: la Tabella 3 non ha un tipo
+  prodotto per loro.
+- Uno ZIP senza nessun formato riconosciuto, o con piu' di uno, fallisce.
