@@ -1,0 +1,217 @@
+{
+  "type": "Feature",
+  "id": "L08_OPER_L2_SP__MSP_20190329T114110_20190329T114110_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -18.235497338382746,
+          31.350571852503666
+        ],
+        [
+          -18.670792661950184,
+          29.62448139521092
+        ],
+        [
+          -16.80228140546261,
+          29.25189338081903
+        ],
+        [
+          -16.33288883814105,
+          30.978217547742766
+        ],
+        [
+          -18.235497338382746,
+          31.350571852503666
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "L08_OPER_L2_SP__MSP_20190329T114110_20190329T114110_0000",
+    "date": "2019-03-29T11:41:10.962Z/2019-03-29T11:41:10.962Z",
+    "created": "2026-12-14T16:23:46.521Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "Landsat-8",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "OLI",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "2019-03-29T11:41:10.962Z",
+            "endingDateTime": "2019-03-29T11:41:10.962Z",
+            "operationalMode": "MS",
+            "resolution": 30.0,
+            "orbitNumber": 208,
+            "orbitDirection": "DESCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 136.04421135,
+              "illuminationElevationAngle": 55.13191254
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 5e-07,
+                "endWavelength": 6.8e-07,
+                "discreteWavelengths": [
+                  5.9e-07
+                ]
+              },
+              {
+                "spectralRange": "VIS",
+                "startWavelength": 4.3e-07,
+                "endWavelength": 6.7e-07,
+                "discreteWavelengths": [
+                  4.4e-07,
+                  4.8e-07,
+                  5.6e-07,
+                  6.55e-07
+                ]
+              },
+              {
+                "spectralRange": "NIR",
+                "startWavelength": 8.5e-07,
+                "endWavelength": 8.8e-07,
+                "discreteWavelengths": [
+                  8.65e-07
+                ]
+              },
+              {
+                "spectralRange": "SWIR",
+                "startWavelength": 1.36e-06,
+                "endWavelength": 2.29e-06,
+                "discreteWavelengths": [
+                  1.37e-06,
+                  1.61e-06,
+                  2.2e-06
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "platform": {
+          "platformShortName": "Landsat-8",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "TIRS",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "2019-03-29T11:41:10.962Z",
+            "endingDateTime": "2019-03-29T11:41:10.962Z",
+            "operationalMode": "MS2B",
+            "resolution": 30.0,
+            "orbitNumber": 208,
+            "orbitDirection": "DESCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 136.04421135,
+              "illuminationElevationAngle": 55.13191254
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "TIR",
+                "startWavelength": 1.06e-05,
+                "endWavelength": 1.25e-05,
+                "discreteWavelengths": [
+                  1.09e-05,
+                  1.2e-05
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 675497346,
+      "productType": "L2_SP__MSP",
+      "processingLevel": "2",
+      "processingDate": "2020-10-16T05:22:15.000Z",
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/32628",
+      "cloudCover": 13.94,
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for LANDSAT",
+              "stepDateTime": {
+                "created": "2026-12-14T16:23:46.521Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for LANDSAT 8 Products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "LC08_L2SR_208039_20190329_20201016_02_T2"
+                  },
+                  "processedLevel": {
+                    "code": "L2"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for LANDSAT",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "L08_OPER_L2_SP__MSP_20190329T114110_20190329T114110_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B1.TIF",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/L08_OPER_L2_SP__MSP_20190329T114110_20190329T114110_0000_BID.JPG",
+          "type": "image/jpeg",
+          "title": "Product browse Default Quicklook",
+          "category": "OVERVIEW"
+        }
+      ]
+    }
+  }
+}

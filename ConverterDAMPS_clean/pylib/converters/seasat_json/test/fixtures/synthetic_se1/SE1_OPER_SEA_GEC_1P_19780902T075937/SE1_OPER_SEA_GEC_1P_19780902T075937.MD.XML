@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<sar:EarthObservation gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_1" xmlns:eop="http://www.opengis.net/eop/2.1" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:om="http://www.opengis.net/om/2.0" xmlns:ows="http://www.opengis.net/ows/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sar="http://www.opengis.net/sar/2.1">
+     <om:phenomenonTime>
+          <gml:TimePeriod gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_2">
+               <gml:beginPosition>1978-09-02T07:59:37Z</gml:beginPosition>
+               <gml:endPosition>1978-09-02T07:59:51Z</gml:endPosition>
+          </gml:TimePeriod>
+     </om:phenomenonTime>
+     <om:resultTime>
+          <gml:TimeInstant gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_3">
+               <gml:timePosition>2014-10-05T04:51:04Z</gml:timePosition>
+          </gml:TimeInstant>
+     </om:resultTime>
+     <om:procedure>
+          <eop:EarthObservationEquipment gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_4">
+               <eop:platform>
+                    <eop:Platform>
+                         <eop:shortName>Seasat</eop:shortName>
+                         <eop:serialIdentifier>1</eop:serialIdentifier>
+                    </eop:Platform>
+               </eop:platform>
+               <eop:instrument>
+                    <eop:Instrument>
+                         <eop:shortName>SAR</eop:shortName>
+                         <eop:description>Synthetic Aperture Radar</eop:description>
+                    </eop:Instrument>
+               </eop:instrument>
+               <eop:sensor>
+                    <eop:Sensor>
+                         <eop:sensorType>RADAR</eop:sensorType>
+                         <eop:operationalMode>IM</eop:operationalMode>
+                    </eop:Sensor>
+               </eop:sensor>
+               <eop:acquisitionParameters>
+                    <sar:Acquisition>
+                         <eop:orbitNumber>963</eop:orbitNumber>
+                         <eop:lastOrbitNumber>963</eop:lastOrbitNumber>
+                         <eop:orbitDirection>ASCENDING</eop:orbitDirection>
+                         <eop:wrsLongitudeGrid  codeSpace="">234</eop:wrsLongitudeGrid >
+                         <eop:wrsLatitudeGrid  codeSpace="">1056</eop:wrsLatitudeGrid >
+                         <eop:ascendingNodeDate>1978-09-02T07:44:59Z</eop:ascendingNodeDate>
+                         <eop:ascendingNodeLongitude uom="degrees">21.368014</eop:ascendingNodeLongitude>
+                         <eop:startTimeFromAscendingNode uom="milliseconds">878033</eop:startTimeFromAscendingNode>
+                         <eop:completionTimeFromAscendingNode uom="milliseconds">890153</eop:completionTimeFromAscendingNode>
+                         <eop:orbitDuration uom="milliseconds">6045287</eop:orbitDuration>
+                         <sar:polarisationMode>S</sar:polarisationMode>
+                         <sar:polarisationChannels>HH</sar:polarisationChannels>
+                         <sar:antennaLookDirection>RIGHT</sar:antennaLookDirection>
+                         <sar:minimumIncidenceAngle uom="degrees">19.7</sar:minimumIncidenceAngle>
+                         <sar:maximumIncidenceAngle uom="degrees">28.9</sar:maximumIncidenceAngle>
+                         <sar:incidenceAngleVariation uom="degrees">9.1</sar:incidenceAngleVariation>
+                    </sar:Acquisition>
+               </eop:acquisitionParameters>
+          </eop:EarthObservationEquipment>
+     </om:procedure>
+     <om:observedProperty xsi:nil="true" nilReason="inapplicable"/>
+     <om:featureOfInterest>
+          <eop:Footprint gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_5">
+               <eop:multiExtentOf>
+                    <gml:MultiSurface gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_6">
+                         <gml:surfaceMember>
+                              <gml:Polygon gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_7">
+                                   <gml:exterior>
+                                        <gml:LinearRing>
+                                             <gml:posList>51.319725 -1.706141 51.281944 0.243153 50.089542 0.161897 50.125763 -1.738614 51.319725 -1.706141</gml:posList>
+                                        </gml:LinearRing>
+                                   </gml:exterior>
+                              </gml:Polygon>
+                         </gml:surfaceMember>
+                    </gml:MultiSurface>
+               </eop:multiExtentOf>
+               <eop:centerOf>
+                    <gml:Point gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_8">
+                         <gml:pos>50.7 -0.7</gml:pos>
+                    </gml:Point>
+               </eop:centerOf>
+          </eop:Footprint>
+     </om:featureOfInterest>
+     <om:result>
+          <eop:EarthObservationResult gml:id="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A_9">
+               <eop:product>
+                    <eop:ProductInformation>
+                         <eop:referenceSystemIdentifier codeSpace="">UNIVERSAL_TRANSVERSE_MERCATOR</eop:referenceSystemIdentifier>
+                         <eop:fileName>
+                              <ows:ServiceReference xlink:href="SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A.ZIP">
+                                   <ows:RequestMessage xlmns="http://www.opengis.net/ows/2.0"></ows:RequestMessage>
+                              </ows:ServiceReference>
+                         </eop:fileName>
+                         <eop:version>1.3.6</eop:version>
+                         <eop:size uom="bytes">231198720</eop:size>
+                         <eop:timeliness>NOMINAL</eop:timeliness>
+                    </eop:ProductInformation>
+               </eop:product>
+          </eop:EarthObservationResult>
+     </om:result>
+     <eop:metaDataProperty>
+          <eop:EarthObservationMetaData>
+               <eop:identifier>SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A</eop:identifier>
+               <eop:acquisitionType>NOMINAL</eop:acquisitionType>
+               <eop:productType>SEA_GEC_1P</eop:productType>
+               <eop:status>ARCHIVED</eop:status>
+               <eop:productQualityDegradationQuotationMode>AUTOMATIC</eop:productQualityDegradationQuotationMode>
+               <eop:productQualityStatus>DEGRADED</eop:productQualityStatus>
+               <eop:productQualityReportURL>SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A.QR.XML</eop:productQualityReportURL>
+               <eop:processing>
+                    <eop:ProcessingInformation>
+                         <eop:processingCenter>ESR</eop:processingCenter>
+                         <eop:processingDate>2014-10-05T04:51:04Z</eop:processingDate>
+                         <eop:processorVersion>1.3.6</eop:processorVersion>
+                         <eop:processingLevel>other: L2</eop:processingLevel>
+                         <eop:nativeProductFormat>TIFF</eop:nativeProductFormat>
+                         <eop:processingMode>OFFLINE</eop:processingMode>
+                    </eop:ProcessingInformation>
+               </eop:processing>
+               <eop:vendorSpecific>
+                    <eop:SpecificInformation>
+                         <eop:localAttribute>numberOrbitsInCycle</eop:localAttribute>
+                         <eop:localValue>243</eop:localValue>
+                    </eop:SpecificInformation>
+               </eop:vendorSpecific>
+          </eop:EarthObservationMetaData>
+     </eop:metaDataProperty>
+</sar:EarthObservation>

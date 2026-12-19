@@ -1,0 +1,153 @@
+{
+  "type": "Feature",
+  "id": "SE1_OPER_L1_IM__GEC_19780902T075937_19780902T075951_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -1.706141,
+          51.319725
+        ],
+        [
+          -1.738614,
+          50.125763
+        ],
+        [
+          0.161897,
+          50.089542
+        ],
+        [
+          0.243153,
+          51.281944
+        ],
+        [
+          -1.706141,
+          51.319725
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "SE1_OPER_L1_IM__GEC_19780902T075937_19780902T075951_0000",
+    "date": "1978-09-02T07:59:37.000Z/1978-09-02T07:59:51.000Z",
+    "created": "2026-12-09T11:27:35.240Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "Seasat",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "SAR",
+          "sensorType": "RADAR"
+        },
+        "acquisitionParameters": [
+          {
+            "beginningDateTime": "1978-09-02T07:59:37.000Z",
+            "endingDateTime": "1978-09-02T07:59:51.000Z",
+            "acquisitionType": "NOMINAL",
+            "operationalMode": "IM",
+            "polarisationMode": "S",
+            "polarisationChannels": "HH",
+            "antennaLookDirection": "RIGHT",
+            "rangeResolution": 25.0,
+            "azimuthResolution": 25.0,
+            "resolution": 25.0,
+            "acquisitionAngles": {
+              "incidenceAngle": 24.8
+            },
+            "orbitNumber": 963,
+            "orbitDirection": "ASCENDING",
+            "wavelengths": [
+              {
+                "spectralRange": "L",
+                "discreteWavelengths": [
+                  0.233
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 233587017,
+      "productType": "L1_IM__GEC",
+      "processingDate": "2014-10-05T04:51:04.000Z",
+      "processingLevel": "1",
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for Seasat",
+              "stepDateTime": {
+                "created": "2026-12-09T11:27:35.240Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for Seasat products",
+                  "edition": "1.01"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A"
+                  },
+                  "processedLevel": {
+                    "code": "L1"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for Seasat",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "SE1_OPER_L1_IM__GEC_19780902T075937_19780902T075951_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/32630"
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A.GTIF",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/SE1_OPER_L1_IM__GEC_19780902T075937_19780902T075951_0000.PNG",
+          "type": "image/png",
+          "title": "Previews Image",
+          "category": "OVERVIEW"
+        }
+      ]
+    }
+  }
+}

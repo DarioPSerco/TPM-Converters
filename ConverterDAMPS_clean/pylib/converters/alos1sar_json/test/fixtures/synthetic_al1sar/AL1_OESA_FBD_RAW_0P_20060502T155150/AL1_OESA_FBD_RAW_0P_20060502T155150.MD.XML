@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sar:EarthObservation gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_1" xmlns:eop="http://www.opengis.net/eop/2.1" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:om="http://www.opengis.net/om/2.0" xmlns:ows="http://www.opengis.net/ows/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sar="http://www.opengis.net/sar/2.1">
+     <om:phenomenonTime>
+          <gml:TimePeriod gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_2">
+               <gml:beginPosition>2006-05-02T15:51:50.430Z</gml:beginPosition>
+               <gml:endPosition>2006-05-02T15:52:06.830Z</gml:endPosition>
+          </gml:TimePeriod>
+     </om:phenomenonTime>
+     <om:resultTime>
+          <gml:TimeInstant gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_3">
+               <gml:timePosition>2016-07-27T15:12:31Z</gml:timePosition>
+          </gml:TimeInstant>
+     </om:resultTime>
+     <om:procedure>
+          <eop:EarthObservationEquipment gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_4">
+               <eop:platform>
+                    <eop:Platform>
+                         <eop:shortName>ALOS</eop:shortName>
+                    </eop:Platform>
+               </eop:platform>
+               <eop:instrument>
+                    <eop:Instrument>
+                         <eop:shortName>PALSAR</eop:shortName>
+                    </eop:Instrument>
+               </eop:instrument>
+               <eop:sensor>
+                    <eop:Sensor>
+                         <eop:sensorType>RADAR</eop:sensorType>
+                         <eop:operationalMode>FBD</eop:operationalMode>
+                         <eop:swathIdentifier>S09.9</eop:swathIdentifier>
+                    </eop:Sensor>
+               </eop:sensor>
+               <eop:acquisitionParameters>
+                    <sar:Acquisition>
+                         <eop:orbitNumber>001438</eop:orbitNumber>
+                         <eop:orbitDirection>DESCENDING</eop:orbitDirection>
+                         <eop:wrsLongitudeGrid codeSpace="ALOS RSP">475</eop:wrsLongitudeGrid>
+                         <eop:wrsLatitudeGrid codeSpace="ALOS RSP">1970</eop:wrsLatitudeGrid>
+                         <eop:startTimeFromAscendingNode uom="milliseconds">1614069</eop:startTimeFromAscendingNode>
+                         <eop:completionTimeFromAscendingNode uom="milliseconds">1630469</eop:completionTimeFromAscendingNode>
+                         <eop:illuminationAzimuthAngle uom="degrees">199.00</eop:illuminationAzimuthAngle>
+                         <eop:illuminationElevationAngle uom="degrees">26.00</eop:illuminationElevationAngle>
+                         <eop:acrossTrackIncidenceAngle uom="degrees">11.475</eop:acrossTrackIncidenceAngle>
+                         <sar:polarisationMode>D</sar:polarisationMode>
+                         <sar:polarisationChannels>HH, HV</sar:polarisationChannels>
+                    </sar:Acquisition>
+               </eop:acquisitionParameters>
+          </eop:EarthObservationEquipment>
+     </om:procedure>
+     <om:observedProperty xsi:nil="true" nilReason="inapplicable"/>
+     <om:featureOfInterest>
+          <eop:Footprint gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_5">
+               <eop:multiExtentOf>
+                    <gml:MultiSurface gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_6">
+                         <gml:surfaceMember>
+                              <gml:Polygon gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_7">
+                                   <gml:exterior>
+                                        <gml:LinearRing>
+                                             <gml:posList>79.344462 -42.562690 78.723175 -45.199544 78.328843 -42.734091 78.928373 -40.048700 79.344462 -42.562690</gml:posList>
+                                        </gml:LinearRing>
+                                   </gml:exterior>
+                              </gml:Polygon>
+                         </gml:surfaceMember>
+                    </gml:MultiSurface>
+               </eop:multiExtentOf>
+               <eop:centerOf>
+                    <gml:Point gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_8">
+                         <gml:pos>78.8 -42.6</gml:pos>
+                    </gml:Point>
+               </eop:centerOf>
+          </eop:Footprint>
+     </om:featureOfInterest>
+     <om:result>
+          <eop:EarthObservationResult gml:id="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002_9">
+               <eop:product>
+                    <eop:ProductInformation>
+                         <eop:fileName>
+                              <ows:ServiceReference xlink:href="AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002.ZIP">
+                                   <ows:RequestMessage xlmns="http://www.opengis.net/ows/2.0"></ows:RequestMessage>
+                              </ows:ServiceReference>
+                         </eop:fileName>
+                         <eop:version>v04.16p7</eop:version>
+                         <eop:size uom="bytes">345731844</eop:size>
+                         <eop:timeliness>NOMINAL</eop:timeliness>
+                    </eop:ProductInformation>
+               </eop:product>
+          </eop:EarthObservationResult>
+     </om:result>
+     <eop:metaDataProperty>
+          <eop:EarthObservationMetaData>
+               <eop:identifier>AL1_OESA_FBD_RAW_0P_20060502T155150_20060502T155206_001438_0475_1970_0002</eop:identifier>
+               <eop:acquisitionType>NOMINAL</eop:acquisitionType>
+               <eop:productType>FBD_RAW_0P</eop:productType>
+               <eop:status>ARCHIVED</eop:status>
+               <eop:downlinkedTo>
+                    <eop:DownlinkInformation>
+                         <eop:acquisitionStation>HA</eop:acquisitionStation>
+                    </eop:DownlinkInformation>
+               </eop:downlinkedTo>
+               <eop:processing>
+                    <eop:ProcessingInformation>
+                         <eop:processingCenter>ESR</eop:processingCenter>
+                         <eop:processingDate>2016-07-27T15:12:31Z</eop:processingDate>
+                         <eop:processorName>ALOS_IPF</eop:processorName>
+                         <eop:nativeProductFormat>CEOS</eop:nativeProductFormat>
+                         <eop:auxiliaryDataSetFileName>AUX_LPS_AXVXXX20000101_000000_21000101_000000_20090101_000000.xml</eop:auxiliaryDataSetFileName>
+                         <eop:auxiliaryDataSetFileName>AL1_OPER_AUX_POR_AX_20060502T000000_20060502T235959_0000.AUX</eop:auxiliaryDataSetFileName>
+                         <eop:auxiliaryDataSetFileName>AL1_OPER_AUX_POI_AX_20060502T000000_20060502T235959_0000.AUX</eop:auxiliaryDataSetFileName>
+                         <eop:processingMode>OFFLINE</eop:processingMode>
+                    </eop:ProcessingInformation>
+               </eop:processing>
+               <eop:vendorSpecific>
+                    <eop:SpecificInformation>
+                         <eop:localAttribute>REVCorrection</eop:localAttribute>
+                         <eop:localValue>0</eop:localValue>
+                    </eop:SpecificInformation>
+               </eop:vendorSpecific>
+               <eop:vendorSpecific>
+                    <eop:SpecificInformation>
+                         <eop:localAttribute>baselinePerpendicularOffset</eop:localAttribute>
+                         <eop:localValue>3.51343e+00</eop:localValue>
+                    </eop:SpecificInformation>
+               </eop:vendorSpecific>
+          </eop:EarthObservationMetaData>
+     </eop:metaDataProperty>
+</sar:EarthObservation>

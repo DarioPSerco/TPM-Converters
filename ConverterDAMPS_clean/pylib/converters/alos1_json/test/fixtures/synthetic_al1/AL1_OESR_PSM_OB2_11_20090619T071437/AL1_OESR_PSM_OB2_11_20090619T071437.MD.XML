@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<opt:EarthObservation xmlns:opt="http://www.opengis.net/opt/2.1" xmlns:eop="http://www.opengis.net/eop/2.1" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:om="http://www.opengis.net/om/2.0" xmlns:ows="http://www.opengis.net/ows/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" gml:id="AL1_OESR_PSM_OB2_11_20090619T071437_1">
+  <om:phenomenonTime><gml:TimePeriod gml:id="AL1_OESR_PSM_OB2_11_20090619T071437_2">
+    <gml:beginPosition>2009-06-19T07:14:37.470Z</gml:beginPosition>
+    <gml:endPosition>2009-06-19T07:14:42.650Z</gml:endPosition>
+  </gml:TimePeriod></om:phenomenonTime>
+  <om:procedure><eop:EarthObservationEquipment gml:id="AL1_OESR_PSM_OB2_11_20090619T071437_4">
+    <eop:platform><eop:Platform><eop:shortName>ALOS</eop:shortName></eop:Platform></eop:platform>
+    <eop:instrument><eop:Instrument><eop:shortName>PRISM</eop:shortName></eop:Instrument></eop:instrument>
+    <eop:sensor><eop:Sensor><eop:sensorType>OPTICAL</eop:sensorType><eop:operationalMode>OB2</eop:operationalMode></eop:Sensor></eop:sensor>
+    <eop:acquisitionParameters><eop:Acquisition>
+      <eop:orbitNumber>018120</eop:orbitNumber>
+      <eop:orbitDirection>DESCENDING</eop:orbitDirection>
+      <eop:wrsLongitudeGrid codeSpace="ALOS RSP">223</eop:wrsLongitudeGrid>
+      <eop:wrsLatitudeGrid codeSpace="ALOS RSP">3365</eop:wrsLatitudeGrid>
+      <eop:illuminationAzimuthAngle uom="deg">56.000</eop:illuminationAzimuthAngle>
+      <eop:illuminationElevationAngle uom="deg">68</eop:illuminationElevationAngle>
+      <eop:acrossTrackIncidenceAngle uom="deg">0.00</eop:acrossTrackIncidenceAngle>
+    </eop:Acquisition></eop:acquisitionParameters>
+  </eop:EarthObservationEquipment></om:procedure>
+  <om:featureOfInterest><eop:Footprint gml:id="AL1_OESR_PSM_OB2_11_20090619T071437_5"><eop:multiExtentOf><gml:MultiSurface gml:id="AL1_OESR_PSM_OB2_11_20090619T071437_6"><gml:surfaceMember><gml:Polygon gml:id="AL1_OESR_PSM_OB2_11_20090619T071437_7"><gml:exterior><gml:LinearRing>
+    <gml:posList>11.934 50.491 11.625 50.424 11.486 51.080 11.795 51.147 11.934 50.491</gml:posList>
+  </gml:LinearRing></gml:exterior></gml:Polygon></gml:surfaceMember></gml:MultiSurface></eop:multiExtentOf></eop:Footprint></om:featureOfInterest>
+  <eop:metaDataProperty><eop:EarthObservationMetaData>
+    <eop:identifier>AL1_OESR_PSM_OB2_11_20090619T071437</eop:identifier>
+    <eop:acquisitionType>NOMINAL</eop:acquisitionType>
+    <eop:productType>PSM_OB2_11</eop:productType>
+    <eop:status>ARCHIVED</eop:status>
+    <eop:downlinkedTo><eop:DownlinkInformation><eop:acquisitionStation codeSpace="urn:esa:eop:ALOS:facility">HAJ</eop:acquisitionStation></eop:DownlinkInformation></eop:downlinkedTo>
+    <eop:productQualityDegradation uom="%">0</eop:productQualityDegradation>
+    <eop:processing><eop:ProcessingInformation>
+      <eop:processingCenter codeSpace="urn:esa:eop:ALOS:facility">ESR</eop:processingCenter>
+      <eop:processingDate>2015-09-21T18:26:08.809Z</eop:processingDate>
+      <eop:processorName>ALOS Converter</eop:processorName>
+      <eop:processorVersion>1.4.4</eop:processorVersion>
+      <eop:auxiliaryDataSetFileName>AL1_OESR_PSM_OB2_0P_20090619T071437_20090619T071442_018120_0223_0002.ZIP</eop:auxiliaryDataSetFileName>
+      <eop:auxiliaryDataSetFileName>AL1_OPER_AUX_POI_AX_20090619T000000_20090619T235959_0000.AUX</eop:auxiliaryDataSetFileName>
+    </eop:ProcessingInformation></eop:processing>
+  </eop:EarthObservationMetaData></eop:metaDataProperty>
+</opt:EarthObservation>

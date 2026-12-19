@@ -1,0 +1,126 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<rep:metadataReport version="1.2" xsi:schemaLocation="http:/ngeo.eo.esa.int/schema/metadataReport IF-ngEO-MetadataReport.xsd" xmlns:rep="http:/ngeo.eo.esa.int/schema/metadataReport" xmlns:opt="http:/www.opengis.net/opt/2.0" xmlns:eop="http:/www.opengis.net/eop/2.0" xmlns:gml="http:/www.opengis.net/gml/3.2" xmlns:om="http:/www.opengis.net/om/2.0" xmlns:ows="http:/www.opengis.net/ows/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<rep:responsibleOrgName>SLAP 03.08</rep:responsibleOrgName>
+	<rep:reportType>ARCHIVING</rep:reportType>
+	<rep:dateTime>2019-05-09T03:46:09Z</rep:dateTime>
+	<eop:EarthObservation gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_1">
+		<om:phenomenonTime>
+			<gml:TimePeriod gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_2">
+				<gml:beginPosition>1978-05-22T06:39:48Z</gml:beginPosition>
+				<gml:endPosition>1978-05-22T06:40:18Z</gml:endPosition>
+			</gml:TimePeriod>
+		</om:phenomenonTime>
+		<om:resultTime>
+			<gml:TimeInstant gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_3">
+				<gml:timePosition>1978-05-22T06:40:18Z</gml:timePosition>
+			</gml:TimeInstant>
+		</om:resultTime>
+		<om:procedure>
+			<eop:EarthObservationEquipment gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_4">
+				<eop:platform>
+					<eop:Platform>
+						<eop:shortName>Landsat</eop:shortName>
+						<eop:serialIdentifier>2</eop:serialIdentifier>
+					</eop:Platform>
+				</eop:platform>
+				<eop:instrument>
+					<eop:Instrument>
+						<eop:shortName>MSS</eop:shortName>
+					</eop:Instrument>
+				</eop:instrument>
+				<eop:sensor>
+					<eop:Sensor>
+						<eop:sensorType>OPTICAL</eop:sensorType>
+						<eop:operationalMode>IM</eop:operationalMode>
+					</eop:Sensor>
+				</eop:sensor>
+				<eop:acquisitionParameters>
+					<eop:Acquisition>
+						<eop:orbitNumber>16954</eop:orbitNumber>
+						<eop:orbitDirection>DESCENDING</eop:orbitDirection>
+						<eop:wrsLongitudeGrid codeSpace="urn:esa:eop:Landsat:WRS1:relativeOrbits">183</eop:wrsLongitudeGrid>
+						<eop:wrsLatitudeGrid codeSpace="urn:esa:eop:Landsat:WRS1:frames">27</eop:wrsLatitudeGrid>
+						<eop:illuminationAzimuthAngle uom="deg">124.886</eop:illuminationAzimuthAngle>
+						<eop:illuminationZenithAngle uom="deg">37.4682</eop:illuminationZenithAngle>
+						<eop:illuminationElevationAngle uom="deg">52.5318</eop:illuminationElevationAngle>
+					</eop:Acquisition>
+				</eop:acquisitionParameters>
+			</eop:EarthObservationEquipment>
+		</om:procedure>
+		<om:observedProperty xsi:nil="true" nilReason="inapplicable"/>
+		<om:featureOfInterest>
+			<eop:Footprint gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_5">
+				<eop:multiExtentOf>
+					<gml:MultiSurface gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_6">
+						<gml:surfaceMember>
+							<gml:Polygon gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_7">
+								<gml:exterior>
+									<gml:LinearRing>
+										<gml:posList>48.3094 46.0183 46.7 45.3687 46.3311 47.6365 47.9294 48.352 48.3094 46.0183</gml:posList>
+										<gml:boundingBox>48.3138 45.3798 46.3615 45.366 46.3159 48.2508 48.2649 48.3727 48.3138 45.3798</gml:boundingBox>
+									</gml:LinearRing>
+								</gml:exterior>
+							</gml:Polygon>
+						</gml:surfaceMember>
+					</gml:MultiSurface>
+				</eop:multiExtentOf>
+			</eop:Footprint>
+		</om:featureOfInterest>
+		<om:result>
+			<opt:EarthObservationResult gml:id="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26_8">
+				<eop:product>
+					<eop:ProductInformation>
+						<eop:fileName>
+							<ows:ServiceReference xlink:href="LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26.ZIP" >
+								<ows:RequestMessage></ows:RequestMessage>
+							</ows:ServiceReference>
+						</eop:fileName>
+						<eop:version>SLA</eop:version>
+						<eop:size uom="bytes">44172306</eop:size>
+					</eop:ProductInformation>
+				</eop:product>
+				<opt:cloudCoverPercentage uom="%">65</opt:cloudCoverPercentage>
+				<opt:cloudCoverPercentageQuotationMode>MANUAL</opt:cloudCoverPercentageQuotationMode>
+			</opt:EarthObservationResult>
+		</om:result>
+		<eop:metaDataProperty>
+			<eop:EarthObservationMetaData>
+				<eop:identifier>LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26</eop:identifier>
+				<eop:parentIdentifier>LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26</eop:parentIdentifier>
+				<eop:acquisitionType>NOMINAL</eop:acquisitionType>
+				<eop:productType>MSS_GEO_1P</eop:productType>
+				<eop:status>ARCHIVED</eop:status>
+				<eop:productQualityDegradation uom="lost_lines">0.000</eop:productQualityDegradation>
+				<eop:processing>
+					<eop:ProcessingInformation>
+						<eop:processingMode>OFFLINE</eop:processingMode>
+					</eop:ProcessingInformation>
+				</eop:processing>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>upperLeft_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>1</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>upperRight_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>8</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>lowerLeft_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>7</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+				<eop:vendorSpecific>
+					<eop:SpecificInformation>
+						<eop:localAttribute>lowerRight_Cloud_Vote</eop:localAttribute>
+						<eop:localValue>8</eop:localValue>
+					</eop:SpecificInformation>
+				</eop:vendorSpecific>
+			</eop:EarthObservationMetaData>
+		</eop:metaDataProperty>
+	</eop:EarthObservation>
+</rep:metadataReport>

@@ -1,0 +1,189 @@
+{
+  "type": "Feature",
+  "id": "L02_OPER_L1_GEO_MS__19780522T063948_19780522T064018_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          46.0183,
+          48.3094
+        ],
+        [
+          45.3687,
+          46.7
+        ],
+        [
+          47.6365,
+          46.3311
+        ],
+        [
+          48.352,
+          47.9294
+        ],
+        [
+          46.0183,
+          48.3094
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "L02_OPER_L1_GEO_MS__19780522T063948_19780522T064018_0000",
+    "date": "1978-05-22T06:39:48.000Z/1978-05-22T06:40:18.000Z",
+    "created": "2026-12-14T16:03:37.391Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "Landsat-2",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "MSS",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "acquisitionType": "NOMINAL",
+            "beginningDateTime": "1978-05-22T06:39:48.000Z",
+            "endingDateTime": "1978-05-22T06:40:18.000Z",
+            "operationalMode": "MS4B",
+            "acquisitionStation": "FUI",
+            "resolution": 60.0,
+            "orbitNumber": 16954,
+            "orbitDirection": "DESCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 124.886,
+              "illuminationElevationAngle": 52.5318
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VIS",
+                "startWavelength": 5e-07,
+                "endWavelength": 7e-07,
+                "discreteWavelengths": [
+                  5.5e-07,
+                  6.5e-07
+                ]
+              },
+              {
+                "spectralRange": "NIR",
+                "startWavelength": 7e-07,
+                "endWavelength": 1.1e-06,
+                "discreteWavelengths": [
+                  7.5e-07,
+                  9.5e-07
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 94718972,
+      "productType": "L1_GEO_MS_",
+      "processingLevel": "1",
+      "processingDate": "2019-05-09T01:45:31.000Z",
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/32638",
+      "cloudCover": 65.0,
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for LANDSAT",
+              "stepDateTime": {
+                "created": "2026-12-14T16:03:37.391Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for LANDSAT 1-7 Products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26"
+                  },
+                  "processedLevel": {
+                    "code": "L1"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for LANDSAT",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "L02_OPER_L1_GEO_MS__19780522T063948_19780522T064018_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26.TIFF/LM21830271978142FUI00_B4.TIF",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/L02_OPER_L1_GEO_MS__19780522T063948_19780522T064018_0000_BID.PNG",
+          "type": "image/png",
+          "title": "Product browse Lower Resolution",
+          "category": "OVERVIEW"
+        },
+        {
+          "href": "/previews/overviews/L02_OPER_L1_GEO_MS__19780522T063948_19780522T064018_0000_BIF.JPG",
+          "type": "image/jpeg",
+          "title": "Product browse Full Resolution",
+          "category": "OVERVIEW"
+        },
+        {
+          "href": "/previews/overviews/L02_OPER_L1_GEO_MS__19780522T063948_19780522T064018_0000_BIQ.PNG",
+          "type": "image/png",
+          "title": "Product browse Quality Assessment Band",
+          "category": "OVERVIEW"
+        }
+      ],
+      "quality": [
+        {
+          "href": "/quality/LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26.QR.PDF",
+          "type": "application/pdf",
+          "title": "LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26.QR.PDF",
+          "category": "QUALITY"
+        },
+        {
+          "href": "/quality/LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26.QR.XML",
+          "type": "application/xml",
+          "title": "LS02_RFUI_MSS_GEO_1P_19780522T063948_19780522T064018_016954_0183_0027_CF26.QR.XML",
+          "category": "QUALITY"
+        }
+      ]
+    }
+  }
+}

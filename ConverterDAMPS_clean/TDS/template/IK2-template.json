@@ -1,0 +1,196 @@
+{
+  "type": "Feature",
+  "id": "IK2_OPER_L1_GEO_BDL_20230101T121314_20230101T121417_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -66.44291264,
+          -24.15261009
+        ],
+        [
+          -66.44136086,
+          -24.23036597
+        ],
+        [
+          -66.36391186,
+          -24.22904374
+        ],
+        [
+          -66.36551048,
+          -24.15129263
+        ],
+        [
+          -66.44291264,
+          -24.15261009
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "IK2_OPER_L1_GEO_BDL_20230101T121314_20230101T121417_0000",
+    "date": "2023-01-01T12:13:14.800Z/2023-01-01T12:13:14.800Z",
+    "created": "2026-11-18T10:00:00.000Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "IKONOS-2",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "OSA",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "beginningDateTime": "2023-01-01T12:13:14.800Z",
+            "endingDateTime": "2023-01-01T12:13:14.800Z",
+            "acquisitionType": "NOMINAL",
+            "operationalMode": "PAN",
+            "resolution": 1.0,
+            "orbitDirection": "DESCENDING",
+            "orbitNumber": 0,
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25.0,
+              "illuminationElevationAngle": 23.0,
+              "acrossTrackIncidenceAngle": 17.4633,
+              "alongTrackIncidenceAngle": -3.4237
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 4.5e-07,
+                "endWavelength": 9e-07,
+                "discreteWavelengths": [
+                  6.75e-07
+                ]
+              }
+            ]
+          },
+          {
+            "beginningDateTime": "2023-01-01T12:13:14.800Z",
+            "endingDateTime": "2023-01-01T12:13:14.800Z",
+            "acquisitionType": "NOMINAL",
+            "operationalMode": "MS4B",
+            "resolution": 4.0,
+            "orbitDirection": "DESCENDING",
+            "orbitNumber": 0,
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25.0,
+              "illuminationElevationAngle": 23.0,
+              "acrossTrackIncidenceAngle": 17.4633,
+              "alongTrackIncidenceAngle": -3.4237
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VIS",
+                "startWavelength": 4.5e-07,
+                "endWavelength": 5.3e-07,
+                "discreteWavelengths": [
+                  4.9e-07
+                ]
+              },
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 5.2e-07,
+                "endWavelength": 7.2e-07,
+                "discreteWavelengths": [
+                  5.65e-07,
+                  6.8e-07
+                ]
+              },
+              {
+                "spectralRange": "NIR",
+                "startWavelength": 7.6e-07,
+                "endWavelength": 8.6e-07,
+                "discreteWavelengths": [
+                  8.1e-07
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 11702,
+      "productType": "L1_GEO_BDL",
+      "referenceSystemIdentifier": "http://www.opengis.net/def/crs/EPSG/0/32719",
+      "cloudCover": 22.0,
+      "processingDate": "2023-01-02T00:00:00.000Z",
+      "processingLevel": "1",
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for IKONOS",
+              "stepDateTime": {
+                "created": "2026-11-18T10:00:00.000Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for IKONOS products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "po_2023010112_metadata.txt"
+                  },
+                  "processedLevel": {
+                    "code": "L1"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "EOPF-EOS Converter for IKONOS",
+                  "edition": "1.0.0"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "IK2_OPER_L1_GEO_BDL_20230101T121314_20230101T121417_0000.ZIP"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/po_2023010112_pan_0000000.tif",
+          "type": "image/tiff",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/IK2_OPER_L1_GEO_BDL_20230101T121314_20230101T121417_0000.PNG",
+          "type": "image/png",
+          "title": "Preview Image",
+          "category": "OVERVIEW"
+        }
+      ]
+    }
+  }
+}

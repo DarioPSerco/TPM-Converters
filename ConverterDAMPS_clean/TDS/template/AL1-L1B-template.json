@@ -1,0 +1,214 @@
+{
+  "type": "Feature",
+  "id": "AL1_OPER_L1BMD2_PAN_20230101T121314_20230101T121417_0000",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -66.44291264,
+          -24.15261009
+        ],
+        [
+          -66.44136086,
+          -24.23036597
+        ],
+        [
+          -66.36391186,
+          -24.22904374
+        ],
+        [
+          -66.36551048,
+          -24.15129263
+        ],
+        [
+          -66.44291264,
+          -24.15261009
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "status": "ACQUIRED",
+    "title": "AL1_OPER_L1BMD2_PAN_20230101T121314_20230101T121417_0000",
+    "date": "2016-05-01T14:46:06.800Z/2016-05-01T14:46:06.800Z",
+    "created": "2021-02-01T15:30:23.000Z",
+    "acquisitionInformation": [
+      {
+        "platform": {
+          "platformShortName": "ALOS-1",
+          "orbitType": "LEO"
+        },
+        "instrument": {
+          "instrumentShortName": "PRISM",
+          "sensorType": "OPTICAL"
+        },
+        "acquisitionParameters": [
+          {
+            "acquisitionType": "NOMINAL",
+            "acquisitionStation": "HAJ",
+            "beginningDateTime": "2016-05-01T14:46:06.800Z",
+            "endingDateTime": "2016-05-01T14:46:06.800Z",
+            "operationalMode": "PAN",
+            "resolution": 2.5,
+            "orbitNumber": 53,
+            "orbitDirection": "ASCENDING",
+            "acquisitionAngles": {
+              "illuminationAzimuthAngle": 25,
+              "illuminationElevationAngle": 230,
+              "acrossTrackIncidenceAngle": 20.2,
+              "alongTrackIncidenceAngle": 15.5
+            },
+            "wavelengths": [
+              {
+                "spectralRange": "VNIR",
+                "startWavelength": 5.2e-07,
+                "endWavelength": 7.7e-07,
+                "discreteWavelengths": [
+                  6.45e-07
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "productInformation": {
+      "size": 627642676,
+      "productType": "L1BMD2_PAN",
+      "timeliness": "NOMINAL",
+      "processingDate": "2020-05-01T14:46:06.800Z",
+      "processingLevel": "1B",
+      "resourceLineage": [
+        {
+          "processStep": [
+            {
+              "description": "EOPF-EOS Converter for ALOS-1",
+              "stepDateTime": {
+                "created": "2021-02-01T15:30:23.000Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "EOF-EOS External Data Handling",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for ALOS-1 Optical products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "<Native product name>"
+                  },
+                  "processedLevel": {
+                    "code": "L1B"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "<EOPF-EOS Converter name>",
+                  "edition": "<EOPF-EOS Converter version>"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "AL1_OPER_L1BMD2_PAN_20230101T121314_20230101T121417_0000.ZIP"
+                  }
+                }
+              ]
+            },
+            {
+              "description": "<ALOS-1 processor name and description>",
+              "stepDateTime": {
+                "created": "2015-09-21T18:26:08.809Z"
+              },
+              "processor": [
+                {
+                  "role": "processor",
+                  "party": [
+                    {
+                      "name": "<processing centre>",
+                      "type": "CI_Organisation"
+                    }
+                  ]
+                }
+              ],
+              "reference": [
+                {
+                  "title": "EOPF-EOS Specialization for ALOS-1 Optical products",
+                  "edition": "1.0"
+                }
+              ],
+              "source": [
+                {
+                  "sourceCitation": {
+                    "title": "<Stripline product name>"
+                  }
+                }
+              ],
+              "processingInformation": {
+                "softwareReference": {
+                  "title": "<ALOS processor name>",
+                  "edition": "<ALOS processor version>"
+                }
+              },
+              "output": [
+                {
+                  "sourceCitation": {
+                    "title": "<Native product name>"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "qualityInformation": {
+        "qualityDegradation": 33
+      }
+    },
+    "links": {
+      "measurements": [
+        {
+          "href": "/measurements/<native_product>",
+          "type": "application/octet-stream",
+          "title": "Native EO Product",
+          "category": "DATA"
+        }
+      ],
+      "previews": [
+        {
+          "href": "/previews/overviews/AL1_OPER_L1BMD2_PAN_20230101T121314_20230101T121417_0000.PNG",
+          "type": "image/png",
+          "title": "Preview Image",
+          "category": "OVERVIEW"
+        }
+      ],
+      "quality": [
+        {
+          "href": "/quality/<native>.QR.PDF",
+          "type": "application/pdf",
+          "title": "<native>.QR.PDF",
+          "category": "QUALITY"
+        },
+        {
+          "href": "/quality/<native>.QR.XML",
+          "type": "application/xml",
+          "title": "<native>.QR.XML",
+          "category": "QUALITY"
+        }
+      ]
+    }
+  }
+}

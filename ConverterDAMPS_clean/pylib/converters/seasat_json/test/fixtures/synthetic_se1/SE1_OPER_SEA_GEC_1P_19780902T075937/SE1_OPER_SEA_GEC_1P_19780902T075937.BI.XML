@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<rep:browseReport version="1.1" xmlns:rep="http://ngeo.eo.esa.int/schema/browseReport" xmlns:opt="http://www.opengis.net/opt/2.0" xmlns:eop="http://www.opengis.net/eop/2.1" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:om="http://www.opengis.net/om/2.0" xmlns:ows="http://www.opengis.net/ows/2.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sar="http://www.opengis.net/sar/2.1">
+     <rep:responsibleOrgName>ESR</rep:responsibleOrgName>
+     <rep:dateTime>2014-10-05T04:51:04Z</rep:dateTime>
+     <rep:browseType>SEA_GEC_BP</rep:browseType>
+     <rep:browse>
+          <rep:fileName>SE1_OPER_SEA_GEC_1P_19780902T075937_19780902T075951_000963_0234_1056_B40A.BI</rep:fileName>
+          <rep:imageType>PNG</rep:imageType>
+          <rep:referenceSystemIdentifier>EPSG:4326</rep:referenceSystemIdentifier>
+          <rep:footprint nodeNumber="5">
+               <rep:colRowList>0 0 2175 0 2175 2175 0 2175 0 0</rep:colRowList>
+               <rep:coordList>50.089542 0.161897 51.281944 0.243153 51.319725 -1.706141 50.125763 -1.738614 50.089542 0.161897</rep:coordList>
+          </rep:footprint>
+          <rep:startTime>1978-09-02T07:59:37Z</rep:startTime>
+          <rep:endTime>1978-09-02T07:59:51Z</rep:endTime>
+     </rep:browse>
+</rep:browseReport>

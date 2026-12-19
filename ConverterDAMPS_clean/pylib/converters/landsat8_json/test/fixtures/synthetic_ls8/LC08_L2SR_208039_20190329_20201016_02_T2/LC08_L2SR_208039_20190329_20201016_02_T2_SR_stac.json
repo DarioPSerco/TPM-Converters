@@ -1,0 +1,444 @@
+{
+    "type": "Feature",
+    "stac_version": "1.0.0",
+    "stac_extensions": [
+        "https://landsat.usgs.gov/stac/landsat-extension/v1.1.1/schema.json",
+        "https://stac-extensions.github.io/view/v1.0.0/schema.json",
+        "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+        "https://stac-extensions.github.io/file/v1.0.0/schema.json",
+        "https://stac-extensions.github.io/eo/v1.0.0/schema.json",
+        "https://stac-extensions.github.io/alternate-assets/v1.1.0/schema.json",
+        "https://stac-extensions.github.io/storage/v1.0.0/schema.json"
+    ],
+    "id": "LC08_L2SR_208039_20190329_20201016_02_T2_SR",
+    "description": "Landsat Collection 2 Level-2 Surface Reflectance Product",
+    "bbox": [
+        -18.670792661950184,
+        29.25189338081903,
+        -16.33288883814105,
+        31.350571852503666
+    ],
+    "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+            [
+                [
+                    -18.235497338382746,
+                    31.350571852503666
+                ],
+                [
+                    -18.670792661950184,
+                    29.62448139521092
+                ],
+                [
+                    -16.80228140546261,
+                    29.25189338081903
+                ],
+                [
+                    -16.33288883814105,
+                    30.978217547742766
+                ],
+                [
+                    -18.235497338382746,
+                    31.350571852503666
+                ]
+            ]
+        ]
+    },
+    "properties": {
+        "datetime": "2019-03-29T11:41:10.962342Z",
+        "eo:cloud_cover": 13.94,
+        "view:sun_azimuth": 136.04421135,
+        "view:sun_elevation": 55.13191254,
+        "platform": "LANDSAT_8",
+        "instruments": [
+            "OLI",
+            "TIRS"
+        ],
+        "view:off_nadir": 0,
+        "landsat:cloud_cover_land": -1.0,
+        "landsat:wrs_type": "2",
+        "landsat:wrs_path": "208",
+        "landsat:wrs_row": "039",
+        "landsat:scene_id": "LC82080392019088LGN00",
+        "landsat:collection_category": "T2",
+        "landsat:collection_number": "02",
+        "landsat:correction": "L2SR",
+        "proj:epsg": 32628,
+        "proj:shape": [
+            7901,
+            7771
+        ],
+        "proj:transform": [
+            30.0,
+            0.0,
+            142785.0,
+            0.0,
+            -30.0,
+            3473415.0
+        ]
+    },
+    "assets": {
+        "thumbnail": {
+            "title": "Thumbnail image",
+            "type": "image/jpeg",
+            "roles": [
+                "thumbnail"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_thumb_small.jpeg",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_thumb_small.jpeg"
+                }
+            },
+            "file:checksum": "1340e22552adeb93d4e5394826ab21a545839b47590386e382682c173aabb49979110c755056394ec06ffce465816c867c69f8b7c8327b3a23b904d5957bc26d69c0"
+        },
+        "reduced_resolution_browse": {
+            "title": "Reduced resolution browse image",
+            "type": "image/jpeg",
+            "roles": [
+                "overview"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_thumb_large.jpeg",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_thumb_large.jpeg"
+                }
+            },
+            "file:checksum": "134091e8c2d2a0ac3ea9ef0c13a42122ad4f8f96a207d4dc032a9311649e9ea9b1ba3273d53367502c8999bdf11e1510da031cf9eea383673fa0345187e8c2703d05"
+        },
+        "index": {
+            "title": "HTML index page",
+            "type": "text/html",
+            "roles": [
+                "metadata"
+            ],
+            "href": "https://landsatlook.usgs.gov/stac-browser/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2"
+        },
+        "coastal": {
+            "title": "Coastal/Aerosol Band (B1)",
+            "description": "Collection 2 Level-2 Coastal/Aerosol Band (B1) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B1",
+                    "common_name": "coastal",
+                    "gsd": 30,
+                    "center_wavelength": 0.44
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B1.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B1.TIF"
+                }
+            },
+            "file:checksum": "1340e35b28d5a3541511500c2882d4a124bb90da3cc275c344b91c7cdc98564db90b7fd3d59fb4d021e1ea6bd7fc7daaf62217a52cdd01f140b580a04cb390b98ba5"
+        },
+        "blue": {
+            "title": "Blue Band (B2)",
+            "description": "Collection 2 Level-2 Blue Band (B2) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B2",
+                    "common_name": "blue",
+                    "gsd": 30,
+                    "center_wavelength": 0.48
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B2.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B2.TIF"
+                }
+            },
+            "file:checksum": "13407bd9e1d642ee672df09c4b1561425fadf47c0e0851314d5f890e21f99f7d532de21290ce7fbd7f9496d0649a41e22e45affc2192fd52387383f84269fb3e90e8"
+        },
+        "green": {
+            "title": "Green Band (B3)",
+            "description": "Collection 2 Level-2 Green Band (B3) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B3",
+                    "common_name": "green",
+                    "gsd": 30,
+                    "center_wavelength": 0.56
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B3.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B3.TIF"
+                }
+            },
+            "file:checksum": "13400ee95b0e63a5cd13736d16ce2e73a00526624c37e00e2b5d761ecb9743c5725693e93f25be721eb31c1075f9f640121049ac2fb4dbf926e34f482fd5fb3da223"
+        },
+        "red": {
+            "title": "Red Band (B4)",
+            "description": "Collection 2 Level-2 Red Band (B4) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B4",
+                    "common_name": "red",
+                    "gsd": 30,
+                    "center_wavelength": 0.65
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B4.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B4.TIF"
+                }
+            },
+            "file:checksum": "1340c9054bf7dca9b811845aee45999330c10a7f51932964ea00625590d3c732f0006980cf66e74687fc307c7b9d5ad21b3867bd0439b098e337a234888fe140b3da"
+        },
+        "nir08": {
+            "title": "Near Infrared Band 0.8 (B5)",
+            "description": "Collection 2 Level-2 Near Infrared Band 0.8 (B5) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data",
+                "reflectance"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B5",
+                    "common_name": "nir08",
+                    "gsd": 30,
+                    "center_wavelength": 0.86
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B5.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B5.TIF"
+                }
+            },
+            "file:checksum": "134060cbea727855385df3ddb2750bf2b67024b68a2eb9513a08220ecc1815809bd72a0c4b7b177322850ec358c08c73aa0fa346dd75731532e4fd80b058deec6ca2"
+        },
+        "swir16": {
+            "title": "Short-wave Infrared Band 1.6 (B6)",
+            "description": "Collection 2 Level-2 Short-wave Infrared Band 1.6 (B6) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data",
+                "reflectance"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B6",
+                    "common_name": "swir16",
+                    "gsd": 30,
+                    "center_wavelength": 1.6
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B6.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B6.TIF"
+                }
+            },
+            "file:checksum": "134085528e8441fef762e235323905280fca230316c1157b8b2dd610cf7acf121aac961a62ed40d7761b1ceb1617f153f3a12925cf2065992ab34c75073754983940"
+        },
+        "swir22": {
+            "title": "Short-wave Infrared Band 2.2 (B7)",
+            "description": "Collection 2 Level-2 Short-wave Infrared Band 2.2 (B7) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "data",
+                "reflectance"
+            ],
+            "eo:bands": [
+                {
+                    "name": "B7",
+                    "common_name": "swir22",
+                    "gsd": 30,
+                    "center_wavelength": 2.2
+                }
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B7.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_B7.TIF"
+                }
+            },
+            "file:checksum": "134046df844d1aa19527c779b34848b6cc1a90cf22c89758c7870571d774b3a23424af2b97357236b46c3806bacbc9c1db4844f5cd0d3bac7c2a6fdfbe7fcd5f0fe4"
+        },
+        "qa_aerosol": {
+            "title": "Aerosol Quality Analysis Band",
+            "description": "Collection 2 Level-2 Aerosol Quality Analysis Band (ANG) Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "metadata",
+                "data-mask",
+                "water-mask"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_QA_AEROSOL.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_QA_AEROSOL.TIF"
+                }
+            },
+            "file:checksum": "13405fd91e47e0868f1d51a8e15eb3dd97068c7745074a1c87058450c1ebae4282f6f6f5ff1c9aa9c50f8c6bd724fc3ec19153b470a4342daa4845825f087571184c"
+        },
+        "ANG.txt": {
+            "title": "Angle Coefficients File",
+            "description": "Collection 2 Level-2 Angle Coefficients File (ANG)",
+            "type": "text/plain",
+            "roles": [
+                "metadata"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_ANG.txt",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_ANG.txt"
+                }
+            },
+            "file:checksum": "134012a99e43211b06c94b362090d8207a67d8aa9dd93e752345b494b38fef60885b277d8d856a2d9addf656f3f78f3e9a586c273c65c72d1a22fc4e0fefd2b3b4c3"
+        },
+        "MTL.txt": {
+            "title": "Product Metadata File",
+            "description": "Collection 2 Level-2 Product Metadata File (MTL)",
+            "type": "text/plain",
+            "roles": [
+                "metadata"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_MTL.txt",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_MTL.txt"
+                }
+            },
+            "file:checksum": "1340018d902338a3c250dae45dadb9ef61bc82678abbb9cc8b1eda82cf15caccea78cc184493fbdf13b90397486d0f3b7e4ed0fc1f65c90ce615f031d7d82eaf0dcd"
+        },
+        "MTL.xml": {
+            "title": "Product Metadata File (xml)",
+            "description": "Collection 2 Level-1 Product Metadata File (xml)",
+            "type": "application/xml",
+            "roles": [
+                "metadata"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_MTL.xml",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_MTL.xml"
+                }
+            },
+            "file:checksum": "1340b9264a9412a1af6539f34cfb9e9486429a884aad49710f9797c482e2f15b0248a4ec81e52187db7f23023c2090c64658c6c1d19617cded25cade5f76c17cee20"
+        },
+        "MTL.json": {
+            "title": "Product Metadata File (json)",
+            "description": "Collection 2 Level-2 Product Metadata File (json)",
+            "type": "application/json",
+            "roles": [
+                "metadata"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_MTL.json",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_MTL.json"
+                }
+            },
+            "file:checksum": "1340341633b948117216b87d00cf68ebbb34c29a6cc937607b3a413daf1d15148bff3335c1e7c7a5ab79a41329e956b26057ecb0c08ab1f2efebfef095c729f145b4"
+        },
+        "qa_pixel": {
+            "title": "Pixel Quality Assessment Band",
+            "description": "Collection 2 Level-2 Pixel Quality Assessment Band Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "cloud",
+                "cloud-shadow",
+                "snow-ice",
+                "water-mask"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_QA_PIXEL.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_QA_PIXEL.TIF"
+                }
+            },
+            "file:checksum": "1340ea82edd97ffbd0d3f3b48b6d597ed239604aba9402f223bd5c1262b392894a8dbbf979b725de93d1af0e780c2e2473a32bca3e5f6bb6c80681c13f7796ed72c6"
+        },
+        "qa_radsat": {
+            "title": "Radiometric Saturation Quality Assessment Band",
+            "description": "Collection 2 Level-2 Radiometric Saturation Quality Assessment Band Surface Reflectance",
+            "type": "image/vnd.stac.geotiff; cloud-optimized=true",
+            "roles": [
+                "saturation"
+            ],
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_QA_RADSAT.TIF",
+            "alternate": {
+                "s3": {
+                    "storage:platform": "AWS",
+                    "storage:requester_pays": true,
+                    "href": "s3://usgs-landsat/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_QA_RADSAT.TIF"
+                }
+            },
+            "file:checksum": "134078097353d8946a67cb87e27faea8d98e696a9921a88dbf3f61412a4b8c62c72165e102741e33d51b22c83bb3777abc26d7b26d5ffa7d0504063d8e642d3f2d16"
+        }
+    },
+    "links": [
+        {
+            "rel": "root",
+            "href": "https://landsatlook.usgs.gov/data/catalog.json"
+        },
+        {
+            "rel": "parent",
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/catalog.json"
+        },
+        {
+            "rel": "collection",
+            "href": "https://landsatlook.usgs.gov/data/collection02/landsat-c2l2-sr.json"
+        },
+        {
+            "rel": "self",
+            "href": "https://landsatlook.usgs.gov/data/collection02/level-2/standard/oli-tirs/2019/208/039/LC08_L2SR_208039_20190329_20201016_02_T2/LC08_L2SR_208039_20190329_20201016_02_T2_SR_stac.json"
+        }
+    ],
+    "collection": "landsat-c2l2-sr"
+}
